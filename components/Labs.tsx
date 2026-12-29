@@ -164,7 +164,7 @@ function AtomLab() {
       <ul className="facts"><li><span>আধান</span><b>{net === 0 ? "নিরপেক্ষ" : `${net > 0 ? "+" : "−"}${bn(Math.abs(net))} ${holds(a.p, a.e) ? "আয়ন" : ", এমন হয় না"}`.replace(" ,", ",")}</b></li><li><span>নিউক্লিয়াস</span><b>{calm ? (a.p === 20 && a.n === 28 ? "প্রায় স্থায়ী" : "স্থায়ী") : real ? "তেজস্ক্রিয়" : "গড়েই ওঠে না"}</b></li><li><span>ইলেকট্রন সাজানো</span><b>{shells.length ? bn(shells.join(", ")) : "নেই"}</b></li></ul>
       <div className="steps"><Step name="প্রোটন" n={a.p} max={LIMIT.p} add={(k) => add("p", k)} /><Step name="নিউট্রন" n={a.n} max={LIMIT.n} add={(k) => add("n", k)} /><Step name="ইলেকট্রন" n={a.e} max={LIMIT.e} add={(k) => add("e", k)} /></div>
       <div className="choices"><button disabled={a.p <= 1} onClick={() => jump(a.p - 1)}>আগের মৌল</button><button disabled={a.p >= 20} onClick={() => jump(a.p + 1)}>পরের মৌল</button></div>
-      <p className="hint">{calm ? "প্রোটন বদলালে মৌল বদলায়। নিউট্রন বদলালে আইসোটোপ, ইলেকট্রন বদলালে আয়ন।" : real ? "নিউক্লিয়াসটা তেজস্ক্রিয়। কণা ছেড়ে একসময় অন্য মৌলে বদলে যায়, তাই কাঁপছে।" : "প্রোটন আর নিউট্রনের এই জোট এক মুহূর্তও একসঙ্গে থাকতে পারে না।"}</p>
+      <p className="hint">{calm ? "প্রোটন বদলালে মৌল বদলায়। নিউট্রন বদলালে আইসোটোপ, ইলেকট্রন বদলালে আয়ন।" : real ? "নিউক্লিয়াসটা তেজস্ক্রিয়। একসময় নিজে থেকেই অন্য মৌলে বদলে যায়, তাই ছবিতে কাঁপছে।" : "প্রোটন আর নিউট্রনের এই জোট এক মুহূর্তও একসঙ্গে থাকতে পারে না।"}</p>
       {view}
       <p className="hint">নিচের থালা থেকে কণা টেনে পরমাণুতে ছাড়ো। এটা সহজ ছবি: আসল নিউক্লিয়াস অনেক ছোট, আর ইলেকট্রন গ্রহের মতো গোল পথে ঘোরে না।</p>
     </LabStage>
@@ -263,7 +263,7 @@ function PartialLab() {
   ]);
   const big = found ? "চূড়া!" : top ? `${signed(a)} আর ${signed(b)}` : `ঢাল ${signed(v)}`;
   const small = top ? `${found ? "দুটো ঢালই ০" : "x আর y-এর ঢাল"}, উচ্চতা ${h} মিটার` : v ? `${step} বাড়লে ধাপে ${bn(Math.abs(v))} মিটার হারে ${v > 0 ? "উঠছে" : "নামছে"}` : `${step}-এর দিকে এখানে একদম সমতল`;
-  const hint = top ? "পানি নামে দুই ঢালের উল্টো দিকে, সবচেয়ে খাড়া পথে। দুটোই ০ হলে এখানে চূড়া।" : `${step === "x" ? "y" : "x"} আটকে রেখে পাহাড়টা কেটেছি। কাটা মুখের রেখাটা এখানে যত খাড়া, সেটাই ∂f/∂${step}।`;
+  const hint = top ? "ধীরে নামা পানি চলে সবচেয়ে খাড়া পথে, দুই ঢালের উল্টো দিকে। এখানে দুটোই ০ শুধু চূড়ায়।" : `${step === "x" ? "y" : "x"} আটকে রেখে পাহাড়টা কেটেছি। কাটা মুখের রেখাটা এখানে যত খাড়া, সেটাই ∂f/∂${step}।`;
   const press = () => { if (top) return setPour(pour + 1); setSpot(step === "x" ? [-3, after(HELD_Y, y)] : [after(HELD_X, x), -4]); };
   return (
     <LabStage subject="math" make={makeHill} cheer={cheer} label={`পাহাড়ে x ${signed(x)}, y ${signed(y)}, উচ্চতা ${h} মিটার। ${big}, ${small}`} p={{ step, x, y, pour, set: (i, j) => setSpot([i, j]) }}>
