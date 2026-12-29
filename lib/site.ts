@@ -90,6 +90,10 @@ export const LABS = [
   { id: "pendulum", subject: "physics" as SubjectId, name: "দোলক", blurb: "সুতার দৈর্ঘ্য আর অভিকর্ষ বদলে দোলনকাল দেখো।" },
   { id: "fraction", subject: "math" as SubjectId, name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },
   { id: "genes", subject: "biology" as SubjectId, name: "মটরশুঁটির জিন", blurb: "দুটি গাছের জিন বেছে দেখো, সন্তান লম্বা না খাটো।" },
+  { id: "atom", subject: "chemistry" as SubjectId, name: "পরমাণু বানাও", blurb: "প্রোটন, নিউট্রন, ইলেকট্রন বসিয়ে মৌল তৈরি করো।" },
+  { id: "cannon", subject: "physics" as SubjectId, name: "কামানের নিশানা", blurb: "কোণ আর বেগ বেছে গোলা ছোড়ো, লক্ষ্যে লাগাও।" },
+  { id: "wheel", subject: "math" as SubjectId, name: "সাইনের চাকা", blurb: "চাকা ঘোরাও, sin আর cos নিজেই ঢেউ হয়ে যাবে।" },
+  { id: "forest", subject: "biology" as SubjectId, name: "বাঘ আর হরিণ", blurb: "বাঘ, হরিণ, ঘাস। একজনকে সরাও, দেখো পুরো বনের কী হয়।" },
 ] as const;
 export type LabId = (typeof LABS)[number]["id"];
 

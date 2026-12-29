@@ -13,8 +13,10 @@ export type State = {
   enrolled: Record<string, number>;
   done: Record<string, number>;
   scores: Record<string, number>;
+  /** ল্যাবের শেষ করা চ্যালেঞ্জ: "ph/0" */
+  goals: string[];
 };
-const EMPTY: State = { name: "", level: "", cart: [], saved: [], enrolled: {}, done: {}, scores: {} };
+const EMPTY: State = { name: "", level: "", cart: [], saved: [], enrolled: {}, done: {}, scores: {}, goals: [] };
 const KEY = "banglay-biggan-v1";
 
 let cache: State | null = null;
@@ -67,6 +69,7 @@ export const actions = {
     scores: { ...s.scores, [id]: Math.max(pct, s.scores[id] ?? 0) },
     done: pct >= QUIZ_PASS ? { ...s.done, [id]: s.done[id] ?? Date.now() } : s.done,
   })),
+  goal: (id: string) => write((s) => (s.goals.includes(id) ? {} : { goals: [...s.goals, id] })),
   reset: () => write(() => EMPTY),
 };
 

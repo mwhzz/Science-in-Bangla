@@ -42,6 +42,11 @@ export default function Home() {
 
       <Tubes counts={counts} />
 
+      <section className="block">
+        <div className="block-head"><h2>ল্যাবে ঢোকো, নিজের হাতে চালাও</h2><Link className="link" href="/labs/">ল্যাবের পাতায় যাও<Icon name="arrow" /></Link></div>
+        <LabPlayground />
+      </section>
+
       <section className="block"><div className="block-head"><h2>চারটি বিষয়, অনেকগুলো শাখা</h2></div>
         <div className="grid">{SUBJECTS.map((s) => <SubjectCard key={s.id} subject={s} />)}</div>
       </section>
@@ -49,11 +54,6 @@ export default function Home() {
       <section className="block"><CourseTabs courses={LITE} /></section>
 
       <section className="block"><div className="block-head"><h2>আগে নিজে ভাবো, তারপর উত্তর দেখো</h2></div><Wonder /></section>
-
-      <section className="block">
-        <div className="block-head"><h2>পড়ার আগে হাতে করে দেখো</h2><Link className="link" href="/labs/">ল্যাবের পাতায় যাও<Icon name="arrow" /></Link></div>
-        <LabPlayground />
-      </section>
 
       <section className="block grid">
         <div className="card c5"><h2 style={{ marginBottom: 14 }}>একটা কোর্স যেভাবে চলে</h2>

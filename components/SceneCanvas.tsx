@@ -52,7 +52,7 @@ export function SceneCanvas({ scene, calm = false }: { scene: string; calm?: boo
     redraw.current = () => { if (still.matches) run(); };
     const move = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const b = box.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - 0.5; ty = (e.clientY - b.top) / b.height - 0.5; };
     const size = new ResizeObserver(measure), view = new IntersectionObserver((all) => { const e = all[all.length - 1]; seen = e.isIntersecting; if (calm && touch) live = e.intersectionRatio > 0.9; run(); }, { threshold: [0, 0.9] });
-    const card = calm ? (box.matches(".cover") ? box : box.closest("article")) : null, wake = () => { live = true; run(); }, rest = () => { live = !!card?.matches(":hover, :has(:focus-visible)"); };
+    const card = calm ? (box.matches(".cover, .labtab") ? box : box.closest("article")) : null, wake = () => { live = true; run(); }, rest = () => { live = !!card?.matches(":hover, :has(:focus-visible)"); };
     if (card && !touch) { card.addEventListener("pointerenter", wake); card.addEventListener("pointerleave", rest); card.addEventListener("focusin", wake); card.addEventListener("focusout", rest); }
     size.observe(box); size.observe(art); view.observe(box);
     box.addEventListener("pointermove", move, { passive: true }); document.addEventListener("visibilitychange", run); still.addEventListener("change", run);
