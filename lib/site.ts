@@ -102,6 +102,7 @@ export const LABS = [
   { id: "tea", subject: "math" as SubjectId, branch: "অন্তরক সমীকরণ", name: "চায়ের কাপ", blurb: "গরম চা কত দ্রুত ঠান্ডা হয়, আর কেন ধীরে হয়ে আসে?" },
   { id: "matrix", subject: "math" as SubjectId, branch: "লিনিয়ার অ্যালজেব্রা", name: "ম্যাট্রিক্সের জাদু", blurb: "চারটা সংখ্যা দিয়ে ছবি ঘোরাও, বাঁকাও, উল্টাও।" },
   { id: "newton", subject: "math" as SubjectId, branch: "নিউমেরিক্যাল", name: "আন্দাজ থেকে √২", blurb: "ভুল আন্দাজ থেকে শুরু, কয়েক ধাপেই প্রায় নিখুঁত।" },
+  { id: "fourier", subject: "math" as SubjectId, branch: "ফুরিয়ার বিশ্লেষণ", name: "ঢেউয়ের রেসিপি", blurb: "সরল ঢেউ জোড়া দিয়ে চৌকো ঢেউ বানাও, আবার ভেঙে দেখো। কানেও শোনো।" },
   { id: "satellite", subject: "math" as SubjectId, branch: "কন্ট্রোল থিওরি", name: "স্যাটেলাইট সামলাও", blurb: "ধাক্কায় ঘুরে গেলে স্যাটেলাইট কীভাবে আবার স্থির হয়?" },
   { id: "genes", subject: "biology" as SubjectId, branch: "বংশগতি", name: "মটরশুঁটির জিন", blurb: "দুটি গাছের জিন বেছে দেখো, সন্তান লম্বা না খাটো।" },
   { id: "forest", subject: "biology" as SubjectId, branch: "বাস্তুতন্ত্র", name: "বাঘ আর হরিণ", blurb: "বাঘ, হরিণ, ঘাস। একজনকে সরাও, দেখো পুরো বনের কী হয়।" },

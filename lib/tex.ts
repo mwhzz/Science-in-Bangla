@@ -25,11 +25,20 @@ export function rich(s: string): string {
   return esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\u0001(\d+)\u0001/g, (_, i) => math[+i]);
 }
 
+// লম্বা ফর্মুলা ফোনে একটু ছোট করে লিখি, নইলে ডান দিকে কেটে যায়
+const wide = (html: string) => {
+  const seen = html.split('class="katex-html"')[1] ?? "";
+  return seen.replace(/<[^>]*>/g, "").replace(/[\s\u200b]/g, "").length > 23;
+};
+
 /** পুরো পাঠ: অনুচ্ছেদ, "- " তালিকা আর আলাদা লাইনের ফর্মুলা */
 export const prose = (s: string) =>
   s.split(/\n{2,}/).map((b) => {
     const eq = b.match(/^\$\$([^$]+)\$\$$/);
-    if (eq) return `<div class="eq">${tex(eq[1], true)}</div>`;
+    if (eq) {
+      const html = tex(eq[1], true);
+      return `<div class="eq${wide(html) ? " long" : ""}">${html}</div>`;
+    }
     if (b.startsWith("- ")) return `<ul>${b.split("\n").map((l) => `<li><div>${rich(l.replace(/^- /, ""))}</div></li>`).join("")}</ul>`;
     return `<p>${rich(b)}</p>`;
   }).join("");

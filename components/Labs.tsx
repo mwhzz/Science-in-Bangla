@@ -7,6 +7,7 @@ import { FIELD, makeCannon, near2, reach } from "@/lib/labs/cannon";
 import { best, makeBox, MOST, SHEETS, volume } from "@/lib/labs/box";
 import { apart, ISLES, LOST, makeCoord, minus, TOWERS, type Leg as Way, type Spot } from "@/lib/labs/coord";
 import { CALM, makeForest, type ForestP, type Wood } from "@/lib/labs/forest";
+import { BUZZ, caught, HIDDEN, HIGH, makeFourier, NOISY, series, SPAN, TERMS, TUNE, type Shape, type Way as Tune } from "@/lib/labs/fourier";
 import { gcd, makeFraction } from "@/lib/labs/fraction";
 import { makeGalton } from "@/lib/labs/galton";
 import { cross, isTall, makeGenes } from "@/lib/labs/genes";
@@ -22,6 +23,7 @@ import { fall, LAST, makeTea, ROOM, temp, type Cup } from "@/lib/labs/tea";
 import { makeWheel } from "@/lib/labs/wheel";
 import { LABS, SUBJECTS, type LabId } from "@/lib/site";
 import { actions, useReady, useStore } from "@/lib/store";
+import { makeTone } from "@/lib/tone";
 import { Icon } from "./Icon";
 import { LabStage } from "./LabStage";
 import { LabTex } from "./LabTex";
@@ -277,6 +279,36 @@ function PartialLab() {
     </LabStage>
   );
 }
+const TUNES: [Tune, string, number][] = [["join", "জোড়ো", 1], ["split", "ভাঙো", SPAN], ["sift", "ছাঁকো", HIGH]];
+const FORMS: [Shape, string, string][] = [["square", "চৌকো", "ঢেউ যত বাড়াও, লাফের কাছে ছোট একটা চূড়া তবু থেকেই যায়।"], ["tri", "তিনকোনা", "এ ঢেউয়ে হঠাৎ লাফ নেই, তাই অল্প কয়টা ঢেউয়েই প্রায় মিলে যায়।"], ["saw", "করাত", "করাতের দাঁতেও হঠাৎ লাফ আছে, তাই অনেক ঢেউ লাগে।"]];
+function FourierLab() {
+  const calm = useQuiet(), [step, setStep] = useState<Tune>("join"), [at, setAt] = useState(1), [form, setForm] = useState(0), [puzzle, setPuzzle] = useState(0), [seen, setSeen] = useState<number[]>([]), tone = useRef<ReturnType<typeof makeTone> | null>(null);
+  const [shape, name, note] = FORMS[form], hidden = HIDDEN[puzzle], got = hidden.filter(([k]) => seen.includes(k)).length, part = caught(shape, at) * 100, has = hidden.find(([k]) => k === at), low = at >= TUNE.length, buzz = at >= BUZZ[0][0];
+  const mix = step === "join" ? series(shape, at) : step === "split" ? hidden : NOISY, heard = step === "sift" ? NOISY.filter(([k]) => k <= at) : mix;
+  useEffect(() => () => { tone.current?.end(); tone.current = null; }, []);
+  useEffect(() => { tone.current?.change(heard); });
+  const move = (v: number) => { setAt(v); if (step === "split" && !seen.includes(v)) setSeen([...seen, v]); };
+  const { cheer, view } = useGoals("fourier", [
+    { t: "চৌকো ঢেউয়ের শক্তির ৯৭% ধরো", ok: step === "join" && shape === "square" && part >= 97 },
+    { t: "মেশানো ঢেউয়ের ভেতরে সব লুকানো ঢেউ খোঁজো", ok: step === "split" && got === hidden.length },
+    { t: "ঝিঁঝিঁ শব্দ ছেঁকে ফেলো, সুরটা রেখে", ok: step === "sift" && low && !buzz },
+  ]);
+  const [big, small, field, hint, act] = step === "join" ? [`${bn(at)}টা ঢেউ`, `${name}: শক্তির ${bn((Math.floor(part * 10) / 10).toFixed(1))}% ধরা পড়েছে`, `কয়টা সরল ঢেউ জুড়বে: ${bn(at)}`, note, "অন্য আকার"]
+    : step === "split" ? [`${bn(at)} বার কাঁপে`, `${has ? `আছে, জোর ${bn(has[1])}।` : "এখানে নেই, যোগফল ০।"} পেয়েছ ${bn(got)}/${bn(hidden.length)}`, `কোন ঢেউটা খুঁজছ: ${bn(at)}`, "দুই ঢেউ গুণ করে যোগ করো। ভেতরে না থাকলে ০, থাকলে তার জোর বেরোয়।", "আরেকটা"]
+    : [buzz ? (at >= 22 ? "ঝিঁঝিঁ আছে" : "একটু কমেছে") : low ? "পরিষ্কার!" : "সুরও বাদ!", at === HIGH ? "সব ঢেউ রাখা আছে" : `${bn(at)} বারের বেশি কাঁপা ঢেউ বাদ`, `কত পর্যন্ত রাখবে: ${bn(at)}`, "শব্দ পরিষ্কার করতে আর গানের ফাইল ছোট করতেও ঢেউ ভাঙা হয়।", "সব রাখো"];
+  const next = () => { if (step === "join") setForm((form + 1) % FORMS.length); else if (step === "split") { setPuzzle((puzzle + 1) % HIDDEN.length); setSeen([SPAN]); setAt(SPAN); } else setAt(HIGH); };
+  return (
+    <LabStage subject="math" make={makeFourier} cheer={cheer} label={`${big}। ${small}`} p={{ step, mix, shape, at, seen, run: !calm, set: move }}>
+      <div className="choices thirds" role="group" aria-label="ধাপ">{TUNES.map(([k, title, from]) => <button key={k} aria-pressed={step === k} onClick={() => { setStep(k); setAt(from); setSeen([SPAN]); }}>{title}</button>)}</div>
+      <div className="read" aria-live="polite"><b>{big}</b><span>{small}</span></div>
+      <label className="field"><span>{field}</span><Range min="1" max={step === "join" ? TERMS : step === "split" ? SPAN : HIGH} value={at} onChange={(e) => move(+e.target.value)} /></label>
+      <div className="choices"><button className="main" onClick={() => { tone.current ??= makeTone(); tone.current.play(heard); }}>কানে শোনো</button><button onClick={next}>{act}</button></div>
+      <div className="eq same wide"><LabTex id={`wave${step}`} /></div>
+      {view}
+      <p className="hint">{hint}</p>
+    </LabStage>
+  );
+}
 const STEPS: [Leg, string][] = [["flat", "সমান বেগ"], ["far", "বেগ বদলায়"], ["rate", "এই মুহূর্ত"]];
 /** তিন ধাপ, প্রতি ধাপে একটাই স্লাইডার আর একটাই কথা */
 function RocketLab() {
@@ -467,7 +499,7 @@ function ForestLab() {
   );
 }
 
-const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, wheel: WheelLab, coord: CoordLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, partial: PartialLab, satellite: SatelliteLab, forest: ForestLab };
+const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, wheel: WheelLab, coord: CoordLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, partial: PartialLab, fourier: FourierLab, satellite: SatelliteLab, forest: ForestLab };
 export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
@@ -480,7 +512,7 @@ export function LabPlayground({ first = "ph" }: { first?: LabId }) {
   return (
     <>
       <div className="seg labsubs" role="group" aria-label="বিষয় বাছাই">{SUBJECTS.map((s) => <button key={s.id} aria-pressed={s.id === now} onClick={() => setId(LABS.find((l) => l.subject === s.id)!.id)}>{s.name}<small>{bn(LABS.filter((l) => l.subject === s.id).length)}</small></button>)}</div>
-      <div className="labtabs" data-many={shown.length > 6 || undefined} ref={strip} role="group" aria-label="ল্যাব বাছাই">
+      <div className="labtabs" data-many={shown.length > 6 || undefined} style={{ "--row": Math.ceil(shown.length / 2) } as React.CSSProperties} ref={strip} role="group" aria-label="ল্যাব বাছাই">
         {shown.map((l) => { const n = ready ? goals.filter((g) => g.startsWith(l.id + "/")).length : 0;
           return <button key={l.id} className={`labtab s-${l.subject}`} aria-pressed={l.id === id} onClick={() => setId(l.id)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${l.id}`} calm /><span className="hero-art" /><small>{l.branch}</small><strong>{l.name}</strong><span className="stars">{[0, 1, 2].map((k) => <i key={k} data-on={k < n || undefined} />)}<span className="sr">৩টার মধ্যে {bn(n)}টা চ্যালেঞ্জ শেষ</span></span></button>; })}
       </div>

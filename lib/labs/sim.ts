@@ -1,4 +1,4 @@
-import { ball, glow, label as plain, line, put, ring, zoom, type C, type Scene, type Stage } from "../draw";
+import { ball, glow, label as plain, line, put, ring, setZoom, zoom, type C, type Scene, type Stage } from "../draw";
 
 /** একটা ল্যাবের জীবন্ত ছবি। React শুধু মান (P) দেয়, নড়াচড়া আর আঁকা সব এখানে।
  *  over: মাউসের নিচে ধরার মতো কিছু আছে কি না; grab সত্যি দিলে টানা শুরু হয়; tap: শুধু চাপ। */
@@ -18,7 +18,7 @@ export const tile = <P,>(make: () => Sim<P>, p: (t: number) => P, k = 1, dy = 0)
   const all = new WeakMap<C, { sim: Sim<P>; last: number }>();
   return (c, f, t) => {
     let one = all.get(c); if (!one) all.set(c, (one = { sim: make(), last: t }));
-    const dt = Math.min(0.05, Math.max(0, t - one.last)); one.last = t; one.sim.draw(c, { ...f, s: f.s * k, y: f.y + dy * f.s * k }, t, dt, p(t));
+    const dt = Math.min(0.05, Math.max(0, t - one.last)); one.last = t; const z = zoom; setZoom(Math.min(z, 0.95)); /* কার্ড বড় হলেও ছবি ছোট কার্ডের মতোই সরল */ one.sim.draw(c, { ...f, s: f.s * k, y: f.y + dy * f.s * k }, t, dt, p(t)); setZoom(z);
   };
 };
 export const mini = () => zoom < 1;
