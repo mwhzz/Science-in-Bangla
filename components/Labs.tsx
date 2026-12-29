@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { bn } from "@/lib/format";
-import { ELEMENTS, makeAtom, SHELLS, steady, type Bit } from "@/lib/labs/atom";
+import { bound, ELEMENTS, HALF, holds, makeAtom, SHELLS, steady, type Bit } from "@/lib/labs/atom";
 import { FIELD, makeCannon, near2, reach } from "@/lib/labs/cannon";
 import { CALM, makeForest, type ForestP, type Wood } from "@/lib/labs/forest";
 import { gcd, makeFraction } from "@/lib/labs/fraction";
@@ -80,7 +80,7 @@ function PendulumLab() {
       <div className="pair"><div className="eq"><LabTex id="pendulum" /></div><p><b>{m ? `${bn(m.T.toFixed(2))} সে.` : run ? "মাপছি…" : "থেমে আছে"}</b><span>মেপে পাওয়া</span></p></div>
       <label className="field">সুতার দৈর্ঘ্য: {bn(L)} সেমি<Range min="25" max="200" step="5" value={L} onChange={(e) => setL(+e.target.value)} /></label>
       <div className="choices" role="group" aria-label="কোথায়">{PLACES.map((x, i) => <button key={x.n} aria-pressed={i === place} onClick={() => setPlace(i)}>{x.n}</button>)}</div>
-      <div className="choices"><button onClick={() => setGo(!run)}>{run ? "থামাও" : "চালাও"}</button><button aria-pressed={force} onClick={() => setForce(!force)}>বল দেখাও</button><button onClick={() => { setL(50); setPlace(0); }}>৫০ সেমি</button><button onClick={() => { setL(200); setPlace(0); }}>২০০ সেমি</button></div>
+      <div className="choices"><button onClick={() => setGo(!run)}>{run ? "থামাও" : "চালাও"}</button><button aria-pressed={force} onClick={() => setForce(!force)}>বল ও বেগ</button><button onClick={() => { setL(50); setPlace(0); }}>৫০ সেমি</button><button onClick={() => { setL(200); setPlace(0); }}>২০০ সেমি</button></div>
       {view}
       <p className="hint">{deg >= 40 ? "দোলা বড় হলে মাপা সময় সূত্রের চেয়ে বেশি আসে। সূত্রটা ছোট কোণের জন্য।" : "কমলা বলটা ধরে টানো, তারপর ছেড়ে দাও।"}</p>
     </LabStage>
@@ -139,7 +139,7 @@ const Step = ({ name, n, add, max }: { name: string; n: number; add: (k: number)
 );
 const LIMIT = { p: 20, n: 28, e: 20 };
 function AtomLab() {
-  const [a, setA] = useState({ p: 1, n: 0, e: 1 }), el = ELEMENTS[a.p - 1], net = a.p - a.e, calm = steady(a.p, a.n);
+  const [a, setA] = useState({ p: 1, n: 0, e: 1 }), el = ELEMENTS[a.p - 1], net = a.p - a.e, calm = steady(a.p, a.n), real = bound(a.p, a.n), half = HALF[`${a.p},${a.n}`];
   const add = (b: Bit, k = 1) => setA((s) => ({ ...s, [b]: Math.max(b === "p" ? 1 : 0, Math.min(LIMIT[b], s[b] + k)) }));
   const jump = (p: number) => setA({ p, n: ELEMENTS[p - 1][3][0], e: p });
   const { cheer, view } = useGoals("atom", [
@@ -150,13 +150,13 @@ function AtomLab() {
   let left = a.e; const shells = SHELLS.map((cap) => { const k = Math.min(cap, left); left -= k; return k; }).filter(Boolean);
   return (
     <LabStage subject="chemistry" make={makeAtom} cheer={cheer} tall label={`${el[1]} পরমাণু: ${bn(a.p)} প্রোটন, ${bn(a.n)} নিউট্রন, ${bn(a.e)} ইলেকট্রন`} p={{ ...a, add: (b) => add(b) }}>
-      <div className="read" aria-live="polite"><b className="name">{el[1]}-{bn(a.p + a.n)}</b><span>{calm ? <>পাওয়া যায় {el[2]}</> : "এই রূপটা বেশিদিন টেকে না"}</span></div>
-      <ul className="facts"><li><span>আধান</span><b>{net === 0 ? "নিরপেক্ষ" : `${net > 0 ? "+" : "−"}${bn(Math.abs(net))} আয়ন`}</b></li><li><span>নিউক্লিয়াস</span><b>{calm ? "স্থায়ী" : "অস্থির"}</b></li><li><span>ইলেকট্রন সাজানো</span><b>{shells.length ? bn(shells.join(", ")) : "নেই"}</b></li></ul>
+      <div className="read" aria-live="polite"><b className="name">{el[1]}-{bn(a.p + a.n)}</b><span>{calm ? <>পাওয়া যায় {el[2]}</> : !real ? "এমন পরমাণু প্রকৃতিতে হয় না" : half ? `অর্ধায়ু প্রায় ${half}` : "নিজে নিজে ভেঙে যায়"}</span></div>
+      <ul className="facts"><li><span>আধান</span><b>{net === 0 ? "নিরপেক্ষ" : `${net > 0 ? "+" : "−"}${bn(Math.abs(net))} ${holds(a.p, a.e) ? "আয়ন" : ", এমন হয় না"}`.replace(" ,", ",")}</b></li><li><span>নিউক্লিয়াস</span><b>{calm ? (a.p === 20 && a.n === 28 ? "প্রায় স্থায়ী" : "স্থায়ী") : real ? "তেজস্ক্রিয়" : "গড়েই ওঠে না"}</b></li><li><span>ইলেকট্রন সাজানো</span><b>{shells.length ? bn(shells.join(", ")) : "নেই"}</b></li></ul>
       <div className="steps"><Step name="প্রোটন" n={a.p} max={LIMIT.p} add={(k) => add("p", k)} /><Step name="নিউট্রন" n={a.n} max={LIMIT.n} add={(k) => add("n", k)} /><Step name="ইলেকট্রন" n={a.e} max={LIMIT.e} add={(k) => add("e", k)} /></div>
       <div className="choices"><button disabled={a.p <= 1} onClick={() => jump(a.p - 1)}>আগের মৌল</button><button disabled={a.p >= 20} onClick={() => jump(a.p + 1)}>পরের মৌল</button></div>
-      <p className="hint">{calm ? "প্রোটন বদলালে মৌল বদলায়। নিউট্রন বদলালে আইসোটোপ, ইলেকট্রন বদলালে আয়ন।" : "প্রোটন আর নিউট্রনের এই জোট টেকে না। আস্তে বা খুব দ্রুত ভেঙে যায়, তাই কাঁপছে।"}</p>
+      <p className="hint">{calm ? "প্রোটন বদলালে মৌল বদলায়। নিউট্রন বদলালে আইসোটোপ, ইলেকট্রন বদলালে আয়ন।" : real ? "নিউক্লিয়াসটা তেজস্ক্রিয়। কণা ছেড়ে একসময় অন্য মৌলে বদলে যায়, তাই কাঁপছে।" : "প্রোটন আর নিউট্রনের এই জোট এক মুহূর্তও একসঙ্গে থাকতে পারে না।"}</p>
       {view}
-      <p className="hint">নিচের থালা থেকে কণা টেনে পরমাণুতে ছাড়ো। ছবিতে মাপ ঠিক নেই: আসলে নিউক্লিয়াস অনেক অনেক ছোট।</p>
+      <p className="hint">নিচের থালা থেকে কণা টেনে পরমাণুতে ছাড়ো। এটা সহজ ছবি: আসল নিউক্লিয়াস অনেক ছোট, আর ইলেকট্রন গ্রহের মতো গোল পথে ঘোরে না।</p>
     </LabStage>
   );
 }
@@ -226,12 +226,12 @@ function ForestLab() {
   ]);
   return (
     <LabStage subject="biology" make={makeForest} cheer={cheer} label={`বন: ঘাস ${bn(Math.round(w.g * 100))} শতাংশ, হরিণ ${bn(Math.round(w.d))}টা, বাঘ ${bn(Math.round(w.k))}টা`} p={{ poke, run, tell }}>
-      <div className="read"><b>{bn(Math.floor(month))} মাস</b><span aria-live="polite">{say}</span></div>
+      <div className="read"><b>{bn(Math.floor(month))} বছর</b><span aria-live="polite">{say}</span></div>
       <div><p className="cap">এবার বনে কিছু একটা বদলাও</p>
-        <div className="choices"><button onClick={() => hit("tiger", { k: -99 })} disabled={w.k === 0}>সব বাঘ সরাও</button><button onClick={() => hit("dry", { dry: 6 })}>৬ মাস খরা</button><button onClick={() => hit("deer", { d: 20 })} disabled={w.d > 80}>+২০ হরিণ</button><button onClick={() => hit("add", { k: 4 })} disabled={w.k > 15}>+৪ বাঘ</button></div></div>
+        <div className="choices"><button onClick={() => hit("tiger", { k: -99 })} disabled={w.k === 0}>সব বাঘ সরাও</button><button onClick={() => hit("dry", { dry: 6 })}>৬ বছর খরা</button><button onClick={() => hit("deer", { d: 20 })} disabled={w.d > 80}>+২০ হরিণ</button><button onClick={() => hit("add", { k: 4 })} disabled={w.k > 15}>+৪ বাঘ</button></div></div>
       <div className="choices"><button className="main" onClick={() => setRun(!run)}>{run ? "সময় থামাও" : "সময় চালাও"}</button><button onClick={() => hit("reset", { reset: true })}>নতুন বন</button></div>
       {view}
-      <p className="hint">এটা সহজ করা একটা মডেল। আসল বনে আরও অনেক প্রাণী, রোগ আর আবহাওয়া মিলে হিসাব চলে, সংখ্যাগুলোও তাই বোঝানোর জন্য।</p>
+      <p className="hint">এটা সহজ করা একটা মডেল। আসলে একটা বাঘ টিকতে কয়েকশো হরিণের মতো শিকার লাগে। এখানে সংখ্যা কম রাখা হয়েছে সম্পর্কটা বোঝাতে।</p>
     </LabStage>
   );
 }

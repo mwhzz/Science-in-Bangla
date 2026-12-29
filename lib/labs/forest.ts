@@ -2,7 +2,7 @@ import { ball, dot, glow, line, motesBack, put, rnd, seg, TAU, type C } from "..
 import { bn } from "../format";
 import { box, mini, clamp, near, label, type Sim } from "./sim";
 
-/** বনের সরল মডেল (লটকা-ভোলটেরা, তিন ধাপের খাদ্যশৃঙ্খল)। g: ঘাস ০-১, d: হরিণ, k: বাঘ, dry: খরার বাকি সময় (মাস) */
+/** বনের সরল মডেল (লটকা-ভোলটেরা, তিন ধাপের খাদ্যশৃঙ্খল)। g: ঘাস ০-১, d: হরিণ, k: বাঘ, dry: খরার বাকি সময় (বছর) */
 export type Wood = { g: number; d: number; k: number; dry: number };
 export const CALM: Wood = { g: 0.6, d: 24, k: 6, dry: 0 };
 export function grow(w: Wood, dt: number): Wood {
@@ -14,7 +14,7 @@ export function grow(w: Wood, dt: number): Wood {
   return { g, d, k, dry };
 }
 
-export type ForestP = { poke: { id: number; g?: number; d?: number; k?: number; dry?: number; reset?: boolean }; run: boolean; tell: (w: Wood, month: number) => void };
+export type ForestP = { poke: { id: number; g?: number; d?: number; k?: number; dry?: number; reset?: boolean }; run: boolean; tell: (w: Wood, year: number) => void };
 const SPEED = 1.15, SPAN = 32;
 
 function deer(c: C, x: number, y: number, u: number, dir: number, t: number, a: number) {
@@ -40,15 +40,15 @@ function walk(c: C, art: typeof deer, x: number, y: number, u: number, dir: numb
 }
 
 export function makeForest(): Sim<ForestP> {
-  let w: Wood = { ...CALM }, id = -1, month = 0, told = 0, note = 9, clock = 0; let past: [number, Wood][] = []; const show = { g: 0.6, d: 24, k: 6, dry: 0 };
-  /** শান্ত বনের আগের কয়েক মাস, যাতে গ্রাফ খালি না লাগে */
-  const flat = (): [number, Wood][] => Array.from({ length: 41 }, (_, i) => [month - (1 - i / 40) * SPAN, { ...w }]);
+  let w: Wood = { ...CALM }, id = -1, year = 0, told = 0, note = 9, clock = 0; let past: [number, Wood][] = []; const show = { g: 0.6, d: 24, k: 6, dry: 0 };
+  /** শান্ত বনের আগের কয়েক বছর, যাতে গ্রাফ খালি না লাগে */
+  const flat = (): [number, Wood][] => Array.from({ length: 41 }, (_, i) => [year - (1 - i / 40) * SPAN, { ...w }]);
   return {
     draw(c, f, t, dt, p) {
       const { s } = f; if (p.run) clock += dt;
       if (id < 0) { id = p.poke.id; past = flat(); }
-      if (id !== p.poke.id) { id = p.poke.id; const q = p.poke; note = 0; if (q.reset) { w = { ...CALM }; month = 0; past = flat(); } else w = { g: clamp(w.g + (q.g ?? 0), 0.02, 1), d: clamp(w.d + (q.d ?? 0), 0, 90), k: q.k === -99 ? 0 : clamp(w.k + (q.k ?? 0), 0, 16), dry: q.dry ?? w.dry }; told = 0; }
-      if (p.run && dt) { month += dt * SPEED; w = grow(w, dt * SPEED); if (!past.length || month - past[past.length - 1][0] > 0.16) past.push([month, { ...w }]); while (past[0][0] < month - SPAN) past.shift(); told -= dt; if (told <= 0) { told = 0.3; p.tell({ ...w }, month); } } note += dt;
+      if (id !== p.poke.id) { id = p.poke.id; const q = p.poke; note = 0; if (q.reset) { w = { ...CALM }; year = 0; past = flat(); } else w = { g: clamp(w.g + (q.g ?? 0), 0.02, 1), d: clamp(w.d + (q.d ?? 0), 0, 90), k: q.k === -99 ? 0 : clamp(w.k + (q.k ?? 0), 0, 16), dry: q.dry ?? w.dry }; told = 0; }
+      if (p.run && dt) { year += dt * SPEED; w = grow(w, dt * SPEED); if (!past.length || year - past[past.length - 1][0] > 0.16) past.push([year, { ...w }]); while (past[0][0] < year - SPAN) past.shift(); told -= dt; if (told <= 0) { told = 0.3; p.tell({ ...w }, year); } } note += dt;
       show.g = near(show.g, w.g, dt, 5); show.d = near(show.d, w.d, dt, 5); show.k = near(show.k, w.k, dt, 5); show.dry = near(show.dry, w.dry > 0 ? 1 : 0, dt, 2);
       const hz = f.y - s * 0.4, low = f.y + s * 0.5, lush = show.g;
 
@@ -70,7 +70,7 @@ export function makeForest(): Sim<ForestP> {
       if (mini()) return;
       // তিনজনের সংখ্যা সময়ের সঙ্গে
       const gx = f.x - s, gw = s * 2, gy = f.y + s * 0.56, gh = s * 0.41; c.fillStyle = "rgb(0 20 12 / .86)"; box(c, gx, gy, gw, gh, s * 0.06); c.fill(); line(c, "rgb(210 255 224 / .28)", 1); c.stroke();
-      const top = gy + gh * 0.3, tall = gh * 0.62, X = (q: number) => gx + gw * (1 - (month - q) / SPAN), rows: [string, string, (q: Wood) => number, string][] = [["ঘাস", "#7dea8b", (q) => q.g, `${bn(Math.round(w.g * 100))}%`], ["হরিণ", "#ffd596", (q) => q.d / 70, bn(Math.round(w.d))], ["বাঘ", "#ff8a3c", (q) => q.k / 14, bn(Math.round(w.k))]];
+      const top = gy + gh * 0.3, tall = gh * 0.62, X = (q: number) => gx + gw * (1 - (year - q) / SPAN), rows: [string, string, (q: Wood) => number, string][] = [["ঘাস", "#7dea8b", (q) => q.g, `${bn(Math.round(w.g * 100))}%`], ["হরিণ", "#ffd596", (q) => q.d / 70, bn(Math.round(w.d))], ["বাঘ", "#ff8a3c", (q) => q.k / 14, bn(Math.round(w.k))]];
       c.save(); box(c, gx, gy, gw, gh, s * 0.06); c.clip(); c.lineJoin = "round"; for (const [, col, v] of rows) { line(c, col, Math.max(2, s * 0.01)); c.beginPath(); past.forEach(([m, q], i) => { const y = top + tall * (1 - Math.min(1, v(q))); if (i) c.lineTo(X(m), y); else c.moveTo(X(m), y); }); c.stroke(); } c.restore();
       rows.forEach(([name, col, , v], i) => { const x = f.x + (i - 1) * s * 0.62; dot(c, x - s * 0.19, gy + gh * 0.14, s * 0.02, col); label(c, `${name} ${v}`, x, gy + gh * 0.145, s * 0.062, "#fff"); });
       if (p.poke.id && note < 2.4) { const q = p.poke, m = q.reset ? "নতুন বন" : q.dry ? "খরা নামল" : q.k === -99 ? "সব বাঘ সরানো হলো" : q.k ? `+${bn(q.k)} বাঘ` : q.d ? `+${bn(q.d)} হরিণ` : ""; c.save(); c.globalAlpha = clamp(2.4 - note); label(c, m, f.x, f.y - s * (0.74 + 0.05 * Math.min(1, note)), s * 0.12, "#fff"); c.restore(); }
