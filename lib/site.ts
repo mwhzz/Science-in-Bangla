@@ -97,6 +97,7 @@ export const LABS = [
   { id: "wheel", subject: "math" as SubjectId, branch: "ত্রিকোণমিতি", name: "সাইনের চাকা", blurb: "চাকা ঘোরাও, sin আর cos নিজেই ঢেউ হয়ে যাবে।" },
   { id: "galton", subject: "math" as SubjectId, branch: "সম্ভাবনা", name: "বলের পাহাড়", blurb: "একটা বল কোথায় যাবে কেউ জানে না। হাজারটা বল কিন্তু জানে।" },
   { id: "rocket", subject: "math" as SubjectId, branch: "ক্যালকুলাস", name: "রকেটের ক্যালকুলাস", blurb: "বেগ বদলাচ্ছে। রকেট তাহলে কত দূর গেল?" },
+  { id: "partial", subject: "math" as SubjectId, branch: "আংশিক অন্তরজ", name: "পাহাড়ের ঢাল", blurb: "একটা দিক আটকে রেখে দেখো, অন্য দিকে পাহাড় কতটা খাড়া।" },
   { id: "box", subject: "math" as SubjectId, branch: "অপটিমাইজেশন", name: "সবচেয়ে বড় বাক্স", blurb: "কাগজের কোণা কতটা কাটলে বাক্সে সবচেয়ে বেশি ধরে?" },
   { id: "tea", subject: "math" as SubjectId, branch: "অন্তরক সমীকরণ", name: "চায়ের কাপ", blurb: "গরম চা কত দ্রুত ঠান্ডা হয়, আর কেন ধীরে হয়ে আসে?" },
   { id: "matrix", subject: "math" as SubjectId, branch: "লিনিয়ার অ্যালজেব্রা", name: "ম্যাট্রিক্সের জাদু", blurb: "চারটা সংখ্যা দিয়ে ছবি ঘোরাও, বাঁকাও, উল্টাও।" },

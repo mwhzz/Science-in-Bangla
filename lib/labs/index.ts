@@ -14,6 +14,7 @@ import { makeBox } from "./box";
 import { makeGalton } from "./galton";
 import { makeMatrix, type Mat } from "./matrix";
 import { makeNewton, next } from "./newton";
+import { makeHill, type HillP } from "./partial";
 import { makeScale } from "./scale";
 import { makeTea, type TeaP } from "./tea";
 import { makeWheel } from "./wheel";
@@ -38,6 +39,7 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-matrix": tile(makeMatrix, (t) => ({ m: TURNS[Math.floor(t / 2) % TURNS.length], set: no }), 1.22, -0.02),
   "lab-newton": tile(makeNewton, (t) => ({ n: 2, d: NEAR[Math.floor(t / 1.8) % 3], set: no }), 1.05, 0.05),
   "lab-galton": tile(makeGalton, (t) => ({ p: 50, want: Math.floor(t / 2) * 25, wipe: Math.floor(t / 30), tell: no }), 1.1, 0.02),
+  "lab-partial": tile<HillP>(makeHill, (t) => ({ step: "x", x: Math.round(0.5 - 3.6 * Math.cos(t * 0.8)), y: -2, pour: 0, set: no }), 1.15, 0.06),
   "lab-box": tile(makeBox, (t) => ({ x: 5 - 3.6 * Math.cos(t * 0.7), w: 30, h: 30, set: no }), 1.3, 0.05),
   "lab-forest": tile(makeForest, () => ({ poke: { id: 0 }, run: true, tell: no }), 1.35, 0),
 };
