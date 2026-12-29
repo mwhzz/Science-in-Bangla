@@ -40,6 +40,8 @@ import { makeSiren, makeTone } from "@/lib/tone";
 import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
 import { LabTex } from "./LabTex";
+import { RadioLab } from "./labs/RadioLab";
+import { ShakeLab } from "./labs/ShakeLab";
 import { SceneCanvas } from "./SceneCanvas";
 
 const INDEX = [...THINGS.keys()];
@@ -842,6 +844,8 @@ const MAP: Record<LabId, () => React.ReactElement> = {
   fluid: FluidLab,
   air: AirLab,
   magnet: MagnetLab,
+  radio: RadioLab,
+  shake: ShakeLab,
   clock: ClockLab,
   wheel: WheelLab,
   coord: CoordLab,
