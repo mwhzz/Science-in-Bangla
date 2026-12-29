@@ -6,6 +6,7 @@ import { makeFraction } from "./fraction";
 import { makeGenes } from "./genes";
 import { makePendulum } from "./pendulum";
 import { makePh, THINGS } from "./ph";
+import { makeRocket, type RocketP } from "./rocket";
 import { tile } from "./sim";
 import { makeWheel } from "./wheel";
 
@@ -19,5 +20,6 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-atom": tile(makeAtom, () => ({ p: 6, n: 6, e: 6, add: no }), 1.7, 0.2),
   "lab-cannon": tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12),
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
+  "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
   "lab-forest": tile(makeForest, () => ({ poke: { id: 0 }, run: true, tell: no }), 1.35, 0),
 };

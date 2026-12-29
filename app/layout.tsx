@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <div className="frame">
           <Nav />
-          <main><LabTexProvider value={{ pendulum: rich("$T = 2\\pi\\sqrt{\\dfrac{L}{g}}$"), cannon: rich("$R = \\dfrac{v^2 \\sin 2\\theta}{g}$"), wheel: rich("$\\sin^2\\theta + \\cos^2\\theta = 1$") }}>{children}</LabTexProvider></main>
+          <main><LabTexProvider value={{ pendulum: rich("$T = 2\\pi\\sqrt{\\dfrac{L}{g}}$"), cannon: rich("$R = \\dfrac{v^2 \\sin 2\\theta}{g}$"), wheel: rich("$\\sin^2\\theta + \\cos^2\\theta = 1$"), flat: rich("$\\text{দূরত্ব} = \\text{বেগ} \\times \\text{সময়}$"), far: rich("$s = \\displaystyle\\int_0^t v\\,dt$"), rate: rich("$a = \\dfrac{dv}{dt}$") }}>{children}</LabTexProvider></main>
           <footer>
             <div>
               <Link href="/" className="logo"><Logo size={36} /></Link>

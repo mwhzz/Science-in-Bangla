@@ -93,6 +93,7 @@ export const LABS = [
   { id: "atom", subject: "chemistry" as SubjectId, name: "পরমাণু বানাও", blurb: "প্রোটন, নিউট্রন, ইলেকট্রন বসিয়ে মৌল তৈরি করো।" },
   { id: "cannon", subject: "physics" as SubjectId, name: "কামানের নিশানা", blurb: "কোণ আর বেগ বেছে গোলা ছোড়ো, লক্ষ্যে লাগাও।" },
   { id: "wheel", subject: "math" as SubjectId, name: "সাইনের চাকা", blurb: "চাকা ঘোরাও, sin আর cos নিজেই ঢেউ হয়ে যাবে।" },
+  { id: "rocket", subject: "math" as SubjectId, name: "রকেটের ক্যালকুলাস", blurb: "বেগ বদলাচ্ছে। রকেট তাহলে কত দূর গেল?" },
   { id: "forest", subject: "biology" as SubjectId, name: "বাঘ আর হরিণ", blurb: "বাঘ, হরিণ, ঘাস। একজনকে সরাও, দেখো পুরো বনের কী হয়।" },
 ] as const;
 export type LabId = (typeof LABS)[number]["id"];
