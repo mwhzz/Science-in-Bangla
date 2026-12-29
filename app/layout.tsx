@@ -1,0 +1,36 @@
+import type { Metadata, Viewport } from "next";
+import { Anek_Bangla } from "next/font/google";
+import Link from "next/link";
+import { Mark, Nav } from "@/components/Nav";
+import { SITE, SUBJECTS } from "@/lib/site";
+import "./globals.css";
+
+const font = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--font", display: "swap" });
+
+export const metadata: Metadata = {
+  title: { default: `${SITE.name} | প্লে থেকে অ্যাডভান্সড`, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  openGraph: { title: SITE.name, description: SITE.description, locale: "bn_BD", type: "website" },
+};
+export const viewport: Viewport = { themeColor: "#f4f5f7" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="bn" className={font.variable}>
+      <body>
+        <div className="frame">
+          <Nav />
+          <main>{children}</main>
+          <footer>
+            <div>
+              <Link href="/" className="logo"><Mark size={26} />{SITE.name}</Link>
+              <p>প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় বিজ্ঞান ও গণিত। তোমার অগ্রগতি শুধু এই ব্রাউজারেই সেভ থাকে।</p>
+            </div>
+            <div><h2>বিষয়</h2><ul>{SUBJECTS.map((s) => <li key={s.id}><Link href={`/subjects/${s.id}/`}>{s.name}</Link></li>)}</ul></div>
+            <div><h2>শেখা</h2><ul><li><Link href="/courses/">সব কোর্স</Link></li><li><Link href="/courses/?price=free">ফ্রি কোর্স</Link></li><li><Link href="/labs/">ভার্চুয়াল ল্যাব</Link></li><li><Link href="/my/">আমার শেখা</Link></li></ul></div>
+          </footer>
+        </div>
+      </body>
+    </html>
+  );
+}
