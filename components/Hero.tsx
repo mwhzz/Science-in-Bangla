@@ -21,17 +21,17 @@ export function Hero({ slides }: { slides: Slide[] }) {
       {slides.map((s, k) => <div key={s.id} className={`hero-bg bg-${s.id}`} data-now={k === i || undefined} />)}
       <SceneCanvas scene={now.id} />
       <div className="say">
-        <div className="stack">
+        <div className="layers">
           {slides.map((s, k) => <div key={s.id} className="swap" {...cell(k)}><h2>{s.ask.map((x) => <span key={x}>{x} </span>)}</h2><p>{s.text}</p></div>)}
         </div>
         <HeroSearch />
-        <div className="stack">
+        <div className="layers">
           {slides.map((s, k) => <p key={s.id} className="tries swap" {...cell(k)}><span>শুরু করতে পারো</span>{s.tries.map((x) => <Link key={x} href={`/courses/?q=${encodeURIComponent(x)}`}>{x}</Link>)}</p>)}
         </div>
       </div>
       <div className="show">
         <div className="hero-art" />
-        <div className="stack">
+        <div className="layers">
           {slides.map((s, k) => <div key={s.id} className="swap show-ex" {...cell(k)}><span className="show-f" dangerouslySetInnerHTML={{ __html: s.html }} /><span>{s.note}</span></div>)}
         </div>
       </div>
