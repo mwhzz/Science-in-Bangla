@@ -39,6 +39,9 @@ import { useReady, useStore } from "@/lib/store";
 import { makeSiren, makeTone } from "@/lib/tone";
 import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
+import { QuantaLab } from "./labs/QuantaLab";
+import { GravityLab } from "./labs/GravityLab";
+import { PlasmaLab } from "./labs/PlasmaLab";
 import { LabTex } from "./LabTex";
 import { RadioLab } from "./labs/RadioLab";
 import { ShakeLab } from "./labs/ShakeLab";
@@ -851,6 +854,9 @@ const MAP: Record<LabId, () => React.ReactElement> = {
   radio: RadioLab,
   shake: ShakeLab,
   clock: ClockLab,
+  quanta: QuantaLab,
+  gravity: GravityLab,
+  plasma: PlasmaLab,
   wheel: WheelLab,
   coord: CoordLab,
   scale: ScaleLab,
@@ -878,7 +884,7 @@ export function LabPlayground({ first = "ph" }: { first?: LabId }) {
   return (
     <>
       <div className="seg labsubs" role="group" aria-label="বিষয় বাছাই">{SUBJECTS.map((s) => <button key={s.id} aria-pressed={s.id === now} onClick={() => setId(LABS.find((l) => l.subject === s.id)!.id)}>{s.name}<small>{bn(LABS.filter((l) => l.subject === s.id).length)}</small></button>)}</div>
-      <div className="labtabs" data-many={shown.length > 6 || undefined} style={{ "--row": Math.ceil(shown.length / 2) } as React.CSSProperties} ref={strip} role="group" aria-label="ল্যাব বাছাই">
+      <div className="labtabs" data-many={shown.length > 6 || undefined} style={{ "--row": Math.ceil(shown.length / (shown.length > 16 ? 3 : 2)) } as React.CSSProperties} ref={strip} role="group" aria-label="ল্যাব বাছাই">
         {shown.map((l) => { const n = ready ? goals.filter((g) => g.startsWith(l.id + "/")).length : 0;
           return <button key={l.id} className={`labtab s-${l.subject}`} aria-pressed={l.id === id} onClick={() => setId(l.id)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${l.id}`} calm /><span className="hero-art" /><small>{l.branch}</small><strong>{l.name}</strong><span className="stars">{[0, 1, 2].map((k) => <i key={k} data-on={k < n || undefined} />)}<span className="sr">৩টার মধ্যে {bn(n)}টা চ্যালেঞ্জ শেষ</span></span></button>; })}
       </div>
