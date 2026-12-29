@@ -14,11 +14,17 @@ const ITEMS = [
   { href: "/my/", name: "আমার শেখা", icon: "user", match: ["/my", "/certificate"] },
 ];
 
-export function Mark({ size = 30 }: { size?: number }) {
+/** লোগো: চার বিষয়ের চার আইকন। গণিত ÷, পদার্থবিজ্ঞান পরমাণু, রসায়ন ফ্লাস্ক, জীববিজ্ঞান পাতা */
+export function Mark({ size = 40 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="1" y="1" width="14" height="14" rx="5" fill="#1766ff" /><rect x="17" y="1" width="14" height="14" rx="7" fill="#f67c12" />
-      <rect x="1" y="17" width="14" height="14" rx="7" fill="#f2338a" /><rect x="17" y="17" width="14" height="14" rx="5" fill="#17a932" />
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style={{ flex: "none" }}>
+      <g fill="#1766ff"><rect x="1" y="8.8" width="20" height="4.4" rx="2.2" /><circle cx="11" cy="3.6" r="2.9" /><circle cx="11" cy="18.4" r="2.9" /></g>
+      <g transform="translate(26 0)" fill="none" stroke="#f67c12" strokeWidth="1.9">
+        {[0, 60, 120].map((a) => <ellipse key={a} cx="11" cy="11" rx="9.9" ry="3.9" transform={`rotate(${a} 11 11)`} />)}
+        <circle cx="11" cy="11" r="2.4" fill="#f67c12" stroke="none" />
+      </g>
+      <g transform="translate(0 26)"><path d="M7.5 1h7a1.4 1.4 0 0 1 0 2.8h-.6v4.6l6 9.2a2.6 2.6 0 0 1-2.2 4H4.3a2.6 2.6 0 0 1-2.2-4l6-9.2V3.8h-.6a1.4 1.4 0 0 1 0-2.8z" fill="#f2338a" /><circle cx="8.8" cy="16.5" r="1.7" fill="#fff" /><circle cx="13.3" cy="14" r="1.3" fill="#fff" /></g>
+      <g transform="translate(26 26)" strokeLinecap="round" fill="none"><path d="M21 1c0 12-5 18.6-12.2 18.6A6.6 6.6 0 0 1 2.3 13C2.3 5.5 9 1 21 1z" fill="#17a932" /><path d="M2.2 20.7L6 15.9" stroke="#17a932" strokeWidth="2.2" /><path d="M5.8 16C8.7 12.4 11.6 9.8 15.5 7" stroke="#fff" strokeWidth="1.8" /></g>
     </svg>
   );
 }

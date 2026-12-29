@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <main>{children}</main>
           <footer>
             <div>
-              <Link href="/" className="logo"><Mark size={26} />{SITE.name}</Link>
+              <Link href="/" className="logo"><Mark size={34} />{SITE.name}</Link>
               <p>প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় বিজ্ঞান ও গণিত। তোমার অগ্রগতি শুধু এই ব্রাউজারেই সেভ থাকে।</p>
             </div>
             <div><h2>বিষয়</h2><ul>{SUBJECTS.map((s) => <li key={s.id}><Link href={`/subjects/${s.id}/`}>{s.name}</Link></li>)}</ul></div>
