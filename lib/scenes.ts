@@ -2,7 +2,7 @@ import type { SubjectId } from "./site";
 
 /** হিরোর চলমান দৃশ্য। প্রতিটা একটা ফাংশন: ক্যানভাস, দৃশ্যের কেন্দ্র আর সময় পেলে একটা ফ্রেম আঁকে।
  *  সাইটের থিমের ওপর নির্ভর করে না: পেছনের রং CSS দেয়, এখানে শুধু হালকা রেখা আর আলো। */
-export type Stage = { w: number; h: number; x: number; y: number; s: number; mx: number; my: number };
+export type Stage = { w: number; h: number; x: number; y: number; s: number; mx: number; my: number; zoom: number };
 type C = CanvasRenderingContext2D;
 type Scene = (c: C, f: Stage, t: number) => void;
 const TAU = Math.PI * 2;
@@ -33,7 +33,9 @@ const line = (c: C, col: string, w: number) => { c.strokeStyle = col; c.lineWidt
 const seg = (c: C, a: number, b: number, x: number, y: number) => { c.beginPath(); c.moveTo(a, b); c.lineTo(x, y); c.stroke(); };
 const ring = (c: C, x: number, y: number, r: number) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); };
 
-const text = (c: C, s: string, x: number, y: number, px: number, col: string, font = "600 {} system-ui, sans-serif") => { c.font = font.replace("{}", `${px.toFixed(1)}px`); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = col; c.fillText(s, x, y); };
+// ছোট কার্ডে পুরো দৃশ্যটা ছোট করে আঁকা হয় (zoom); যে লেখা পড়া যাবে না সেটা তখন বাদ
+let zoom = 1;
+const text = (c: C, s: string, x: number, y: number, px: number, col: string, font = "600 {} system-ui, sans-serif") => { if (px * zoom < 8.5) return; c.font = font.replace("{}", `${px.toFixed(1)}px`); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = col; c.fillText(s, x, y); };
 const MATH_FONT = "italic 400 {} KaTeX_Main, Georgia, serif";
 const arrow = (c: C, x: number, y: number, dx: number, dy: number, col: string, w: number) => { const q = Math.atan2(dy, dx), h = w * 3.6, X = x + dx, Y = y + dy; line(c, col, w); c.lineCap = "round"; seg(c, x, y, X - Math.cos(q) * h * 0.7, Y - Math.sin(q) * h * 0.7); c.fillStyle = col; c.beginPath(); c.moveTo(X, Y); c.lineTo(X - h * Math.cos(q - 0.45), Y - h * Math.sin(q - 0.45)); c.lineTo(X - h * Math.cos(q + 0.45), Y - h * Math.sin(q + 0.45)); c.fill(); };
 
@@ -113,8 +115,8 @@ const physics: Scene = (c, f, t) => {
     if (mid) { if (mz >= 0) moon();
       // নক্ষত্রের টান F, আর গ্রহের বেগ v
       const dx = X - x, dy = sy - py, l = Math.hypot(dx, dy), [vx, vy] = [-Math.sin(q), Math.cos(q) * tilt], F = s * 0.3, V = s * 0.3, fs = Math.max(12, s * 0.085);
-      if (l > s * 0.5) { arrow(c, x + (dx / l) * r * 1.25, py + (dy / l) * r * 1.25, (dx / l) * F, (dy / l) * F, "rgb(255 255 255 / .92)", 2.2); text(c, "F", x + (dx / l) * (r * 1.25 + F * 0.55) - (dy / l) * fs * 0.8, py + (dy / l) * (r * 1.25 + F * 0.55) + (dx / l) * fs * 0.8, fs, "#fff", MATH_FONT); }
-      arrow(c, x + vx * r * 1.25, py + vy * r * 1.25, vx * V, vy * V, "rgb(255 206 140 / .95)", 2.2); text(c, "v", x + vx * (r * 1.25 + V) + fs * 0.7 * Math.sign(vx || 1), py + vy * (r * 1.25 + V) - fs * 0.35, fs, "#ffd9a4", MATH_FONT); }
+      if (l > s * 0.5 && zoom === 1) { arrow(c, x + (dx / l) * r * 1.25, py + (dy / l) * r * 1.25, (dx / l) * F, (dy / l) * F, "rgb(255 255 255 / .92)", 2.2); text(c, "F", x + (dx / l) * (r * 1.25 + F * 0.55) - (dy / l) * fs * 0.8, py + (dy / l) * (r * 1.25 + F * 0.55) + (dx / l) * fs * 0.8, fs, "#fff", MATH_FONT); }
+      if (zoom === 1) arrow(c, x + vx * r * 1.25, py + vy * r * 1.25, vx * V, vy * V, "rgb(255 206 140 / .95)", 2.2); text(c, "v", x + vx * (r * 1.25 + V) + fs * 0.7 * Math.sign(vx || 1), py + vy * (r * 1.25 + V) - fs * 0.35, fs, "#ffd9a4", MATH_FONT); }
   });
   const sy = Y + dip(0.2) - s * 0.1;
   c.lineCap = "round"; mesh(Math.PI); planets(false);
@@ -177,7 +179,7 @@ const biology: Scene = (c, f, t) => {
     for (const k of [0, 1]) {
       const o = q + k * Math.PI, z = Math.sin(o), l = Math.cos(o) * R, pr = 1 + z * 0.14, x = bx - uy * l * pr, y = by + ux * l * pr + z * s * 0.03, b = k ? PAIR[base] : base; strand[k].push([x, y, z]);
       const dim = 0.32 + 0.68 * ((z + 1) / 2);
-      items.push({ z: z * 0.5, y: (y + by) / 2, draw: () => { c.lineCap = "butt"; line(c, `rgb(${INK[b]} / ${(dim * 0.92).toFixed(3)})`, s * 0.044 * pr); const ex = bx + (x - bx) * 0.2, ey = by + (y - by) * 0.2; seg(c, ex, ey, x, y); const w = Math.abs(l) / R; if (k && w > 0.3) { const hb = base === "A" || base === "T" ? 2 : 3; for (let h = 0; h < hb; h++) { const o2 = (h - (hb - 1) / 2) * s * 0.02; line(c, `rgb(255 255 255 / ${(0.9 * dim).toFixed(3)})`, s * 0.007); seg(c, bx - (x - bx) * 0.16 + ux * o2, by - (y - by) * 0.16 + uy * o2, bx + (x - bx) * 0.16 + ux * o2, by + (y - by) * 0.16 + uy * o2); } } if (w > 0.62 && z > -0.3) { const g0 = c.globalAlpha; c.globalAlpha = g0 * Math.min(1, (w - 0.62) * 5) * dim; c.fillStyle = "#04301f"; c.beginPath(); c.arc(bx + (x - bx) * 0.52, by + (y - by) * 0.52, s * 0.045, 0, TAU); c.fill(); c.fillStyle = "#eafff0"; c.font = `600 ${(s * 0.06).toFixed(1)}px system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b, bx + (x - bx) * 0.52, by + (y - by) * 0.52 + s * 0.003); c.globalAlpha = g0; } } });
+      items.push({ z: z * 0.5, y: (y + by) / 2, draw: () => { c.lineCap = "butt"; line(c, `rgb(${INK[b]} / ${(dim * 0.92).toFixed(3)})`, s * 0.044 * pr); const ex = bx + (x - bx) * 0.2, ey = by + (y - by) * 0.2; seg(c, ex, ey, x, y); const w = Math.abs(l) / R; if (k && w > 0.3) { const hb = base === "A" || base === "T" ? 2 : 3; for (let h = 0; h < hb; h++) { const o2 = (h - (hb - 1) / 2) * s * 0.02; line(c, `rgb(255 255 255 / ${(0.9 * dim).toFixed(3)})`, s * 0.007); seg(c, bx - (x - bx) * 0.16 + ux * o2, by - (y - by) * 0.16 + uy * o2, bx + (x - bx) * 0.16 + ux * o2, by + (y - by) * 0.16 + uy * o2); } } if (zoom === 1 && w > 0.62 && z > -0.3) { const g0 = c.globalAlpha; c.globalAlpha = g0 * Math.min(1, (w - 0.62) * 5) * dim; c.fillStyle = "#04301f"; c.beginPath(); c.arc(bx + (x - bx) * 0.52, by + (y - by) * 0.52, s * 0.045, 0, TAU); c.fill(); c.fillStyle = "#eafff0"; c.font = `600 ${(s * 0.06).toFixed(1)}px system-ui, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b, bx + (x - bx) * 0.52, by + (y - by) * 0.52 + s * 0.003); c.globalAlpha = g0; } } });
       items.push({ z: z + 0.02, y, draw: () => put(c, ball("#f2fff5", "#58d98a", "#06512f"), x, y, s * 0.056 * (1 + z * 0.3), 0.45 + 0.55 * ((z + 1) / 2)) });
     }
   }
@@ -190,4 +192,5 @@ const biology: Scene = (c, f, t) => {
 
 /** কোন মুহূর্ত থেকে শুরু করলে ছবিটা সবচেয়ে গোছানো দেখায় */
 export const START: Record<SubjectId, number> = { math: 8.3, physics: 6, chemistry: 6, biology: 6 };
-export const SCENES: Record<SubjectId, Scene> = { math, physics, chemistry, biology };
+const SCENES: Record<SubjectId, Scene> = { math, physics, chemistry, biology };
+export function drawScene(id: SubjectId, c: C, f: Stage, t: number) { zoom = f.zoom; c.save(); SCENES[id](c, f, t); c.restore(); }
