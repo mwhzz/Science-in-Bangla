@@ -41,6 +41,8 @@ import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
 import { LabTex } from "./LabTex";
 import { SceneCanvas } from "./SceneCanvas";
+import { LensLab } from "./labs/LensLab";
+import { StressLab } from "./labs/StressLab";
 
 const INDEX = [...THINGS.keys()];
 function PhLab() {
@@ -832,10 +834,12 @@ const MAP: Record<LabId, () => React.ReactElement> = {
   atom: AtomLab,
   cannon: CannonLab,
   light: LightLab,
+  lens: LensLab,
   gas: GasLab,
   doppler: DopplerLab,
   motion: MotionLab,
   force: ForceLab,
+  stress: StressLab,
   flight: FlightLab,
   heat: HeatLab,
   thrust: ThrustLab,
