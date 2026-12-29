@@ -9,7 +9,7 @@ import { actions, useProgress, useReady, useStore } from "@/lib/store";
 import { Art } from "./Art";
 import { Icon } from "./Icon";
 import { Lab } from "./Labs";
-import { Rich } from "./Rich";
+import { Prose, Tx } from "./Rich";
 
 function Video({ url, title }: { url: string; title: string }) {
   const yt = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
@@ -24,12 +24,12 @@ function Quiz({ id, items }: { id: string; items: Question[] }) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); setSent(true); actions.score(id, pct); }}>
       {items.map((q, i) => (
-        <fieldset className="q" key={i} disabled={sent}><legend>{bn(i + 1)}. {q.q}</legend>
+        <fieldset className="q" key={i} disabled={sent}><legend>{bn(i + 1)}. <Tx html={q.q} /></legend>
           {q.options.map((o, k) => {
             const cls = sent ? (k === q.answer ? "right" : pick[i] === k ? "wrong" : "") : "";
-            return <label key={k} className={`opt ${cls}`}><input type="radio" name={`q${i}`} checked={pick[i] === k} onChange={() => setPick({ ...pick, [i]: k })} />{o}{cls === "right" && <em>সঠিক</em>}{cls === "wrong" && <em>তোমার উত্তর</em>}</label>;
+            return <label key={k} className={`opt ${cls}`}><input type="radio" name={`q${i}`} checked={pick[i] === k} onChange={() => setPick({ ...pick, [i]: k })} /><Tx html={o} />{cls === "right" && <em>সঠিক</em>}{cls === "wrong" && <em>তোমার উত্তর</em>}</label>;
           })}
-          {sent && <p className="why">{q.why}</p>}
+          {sent && <p className="why"><Tx html={q.why} /></p>}
         </fieldset>
       ))}
       {sent ? <div className="result" role="status"><b>{bn(right)}/{bn(items.length)}</b><span style={{ flex: 1 }}>{pct === 100 ? "সবগুলো ঠিক!" : pct >= QUIZ_PASS ? "পাস করেছ। ভুলগুলোর ব্যাখ্যা একবার পড়ে নাও।" : `পাস করতে ${bn(QUIZ_PASS)}% লাগে। ব্যাখ্যাগুলো পড়ে আবার চেষ্টা করো।`}</span>
@@ -55,7 +55,7 @@ export function LessonView({ course, lesson, list }: { course: CourseLite; lesso
           <Link className="link mute" href={`/courses/${course.slug}/`}><Icon name="back" />{course.title}</Link>
           <h1>{lesson.title}</h1>
           {open ? <>
-            {lesson.body && <Rich text={lesson.body} />}
+            {lesson.body && <Prose html={lesson.body} />}
             {lesson.lab && <div style={{ marginTop: 24 }}><Lab id={lesson.lab} /></div>}
             {lesson.quiz && <Quiz id={lesson.id} items={lesson.quiz} />}
             <div className="next">

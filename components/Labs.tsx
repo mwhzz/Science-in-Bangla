@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { bn } from "@/lib/format";
+import { LabTex } from "./LabTex";
 import { LABS, subjectOf, type LabId } from "@/lib/site";
 
 const PH = [
@@ -58,13 +59,15 @@ function PendulumLab() {
         <label className="field">সুতার দৈর্ঘ্য: {bn(L)} সেমি<input type="range" min="25" max="200" step="5" value={L} onChange={(e) => setL(+e.target.value)} /></label>
         <div className="choices" role="group" aria-label="কোথায়">{G.map((x, i) => <button key={x.n} aria-pressed={i === w} onClick={() => setW(i)}>{x.n}</button>)}</div>
         <div className="read" aria-live="polite"><b>{bn(T.toFixed(2))} সে.</b><span className="mute">একবার দুলে ফিরে আসার সময়</span></div>
+        <div className="eq"><LabTex id="pendulum" /></div>
         <div className="choices"><button onClick={() => setRun(!run)}>{run ? "থামাও" : "চালাও"}</button><button onClick={() => { setL(50); setW(0); }}>৫০ সেমি</button><button onClick={() => { setL(200); setW(0); }}>২০০ সেমি</button></div>
-        <p className="mute small">দৈর্ঘ্য চার গুণ করলে দোলনকাল হয় দুই গুণ: T = 2π√(L/g)</p>
+        <p className="mute small">দৈর্ঘ্য চার গুণ করলে দোলনকাল হয় দুই গুণ</p>
       </div>
     </div>
   );
 }
 
+const Frac = ({ n, d }: { n: number; d: number }) => <span className="fr"><span>{bn(n)}</span><span className="sr">/</span><span>{bn(d)}</span></span>;
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 function FractionLab() {
   const [d, setD] = useState(4);
@@ -85,7 +88,7 @@ function FractionLab() {
       </div>
       <div className="ctrl">
         <label className="field">মোট কত টুকরো: {bn(d)}<input type="range" min="2" max="12" value={d} onChange={(e) => { const v = +e.target.value; setD(v); setOn(on.filter((k) => k < v)); }} /></label>
-        <div className="read" aria-live="polite"><b>{bn(n)}/{bn(d)}</b><span className="mute">{n === 0 ? "এখনো কিছু নাওনি" : n === d ? "পুরো পিৎজা!" : `শতকরা ${bn(Math.round((n / d) * 100))} ভাগ${g > 1 ? `, মানে ${bn(n / g)}/${bn(d / g)}` : ""}`}</span></div>
+        <div className="read" aria-live="polite"><b><Frac n={n} d={d} /></b><span className="mute">{n === 0 ? "এখনো কিছু নাওনি" : n === d ? "পুরো পিৎজা!" : <>শতকরা {bn(Math.round((n / d) * 100))} ভাগ{g > 1 && <>, মানে <Frac n={n / g} d={d / g} /></>}</>}</span></div>
         <div className="choices"><button onClick={() => { setD(4); setOn([0, 1]); }}>২/৪ বানাও</button><button onClick={() => { setD(8); setOn([0, 1, 2, 3]); }}>৪/৮ বানাও</button><button onClick={() => setOn([])}>মুছে দাও</button></div>
         <p className="mute small">পিৎজার টুকরোয় চাপ দাও, নীল টুকরোগুলো তোমার।</p>
       </div>

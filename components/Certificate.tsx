@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { CourseLite } from "@/content";
 import { bn, date } from "@/lib/format";
-import { levelOf, SITE, subjectOf } from "@/lib/site";
+import { levelOf, subjectOf } from "@/lib/site";
 import { useProgress, useReady, useStore } from "@/lib/store";
 import { Icon } from "./Icon";
-import { Mark } from "./Nav";
+import { Logo } from "./Logo";
 
 export function Certificate({ courses }: { courses: CourseLite[] }) {
   const c = courses.find((x) => x.slug === useSearchParams().get("c"));
@@ -19,7 +19,7 @@ export function Certificate({ courses }: { courses: CourseLite[] }) {
   return (
     <>
       <div className={`card cert s-${c.subject}`}>
-        <div className="logo"><Mark />{SITE.name}</div>
+        <div className="logo"><Logo /></div>
         <p className="mute">কোর্স সম্পন্ন করার সনদ</p><p className="big">{s.name}</p>
         <p style={{ fontSize: "1.15rem" }}>{subjectOf(c.subject).name} বিষয়ের ‘{c.title}’ কোর্সের<br />{bn(c.lessons)}টি পাঠ সম্পন্ন করেছে</p>
         <p className="mute" style={{ marginTop: 26 }}>{levelOf(c.level).name}, {date(last)}</p>

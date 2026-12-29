@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LessonView } from "@/components/Lesson";
+import { prose, rich } from "@/lib/tex";
 import { COURSES, courseOf, lessonsOf, lite } from "@/content";
 
 type P = { params: Promise<{ slug: string; no: string }> };
@@ -12,5 +13,8 @@ export async function generateMetadata(p: P): Promise<Metadata> {
 }
 export default async function Page(p: P) {
   const { c, list, i } = await find(p);
-  return <LessonView key={list[i].id} course={lite(c)} lesson={list[i]} list={list.map(({ id, no, title, section, minutes, preview }) => ({ id, no, title, section, minutes, preview }))} />;
+  // ফর্মুলা এখানেই HTML হয়ে যায়
+  const l = list[i];
+  const lesson = { ...l, body: l.body && prose(l.body), quiz: l.quiz?.map((q) => ({ ...q, q: rich(q.q), options: q.options.map(rich), why: rich(q.why) })) };
+  return <LessonView key={list[i].id} course={lite(c)} lesson={lesson} list={list.map(({ id, no, title, section, minutes, preview }) => ({ id, no, title, section, minutes, preview }))} />;
 }

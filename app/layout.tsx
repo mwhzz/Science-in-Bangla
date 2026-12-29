@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla } from "next/font/google";
 import Link from "next/link";
-import { Mark, Nav } from "@/components/Nav";
+import { LabTexProvider } from "@/components/LabTex";
+import { Logo } from "@/components/Logo";
+import { Nav } from "@/components/Nav";
 import { SITE, SUBJECTS } from "@/lib/site";
+import { rich } from "@/lib/tex";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const font = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--font", display: "swap" });
@@ -20,10 +24,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <div className="frame">
           <Nav />
-          <main>{children}</main>
+          <main><LabTexProvider value={{ pendulum: rich("$T = 2\\pi\\sqrt{\\dfrac{L}{g}}$") }}>{children}</LabTexProvider></main>
           <footer>
             <div>
-              <Link href="/" className="logo"><Mark size={34} />{SITE.name}</Link>
+              <Link href="/" className="logo"><Logo size={36} /></Link>
               <p>প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় বিজ্ঞান ও গণিত। তোমার অগ্রগতি শুধু এই ব্রাউজারেই সেভ থাকে।</p>
             </div>
             <div><h2>বিষয়</h2><ul>{SUBJECTS.map((s) => <li key={s.id}><Link href={`/subjects/${s.id}/`}>{s.name}</Link></li>)}</ul></div>

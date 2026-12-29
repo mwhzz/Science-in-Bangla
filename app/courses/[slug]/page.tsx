@@ -6,10 +6,11 @@ import { CourseCard } from "@/components/CourseCard";
 import { Curriculum, type Step } from "@/components/Curriculum";
 import { Icon } from "@/components/Icon";
 import { Lab } from "@/components/Labs";
-import { Rich } from "@/components/Rich";
+import { Prose, Tx } from "@/components/Rich";
 import { COURSES, courseOf, lessonsOf, lite, LITE } from "@/content";
 import { POINTS } from "@/content/points";
 import { bn, minutes } from "@/lib/format";
+import { prose, rich } from "@/lib/tex";
 import { levelOf, subjectOf, topicOf } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
@@ -58,15 +59,15 @@ export default async function Page({ params }: P) {
           <section className="cd-about"><p>{c.about}</p><p className="need"><b>শুরুর আগে লাগবে</b>{c.needs}</p></section>
 
           <section aria-labelledby="points"><h2 id="points">কোর্সের মূল পয়েন্ট</h2>
-            <dl className="card points">{POINTS[c.slug]?.map(([k, d]) => <div key={k}><dt>{k}</dt><dd>{d}</dd></div>)}</dl>
+            <dl className="card points">{POINTS[c.slug]?.map(([k, d]) => <div key={k}><dt><Tx html={rich(k)} /></dt><dd><Tx html={rich(d)} /></dd></div>)}</dl>
           </section>
 
           <section><h2>এই কোর্স শেষে তুমি পারবে</h2>
-            <ul className="wins">{c.outcomes.map((o) => <li key={o} className="card"><span className="node done"><Icon name="check" size={19} /></span>{o}</li>)}</ul>
+            <ul className="wins">{c.outcomes.map((o) => <li key={o} className="card"><span className="node done"><Icon name="check" size={19} /></span><Tx html={rich(o)} /></li>)}</ul>
           </section>
 
           {peek && <section><h2>প্রথম পাঠ থেকে একটু</h2>
-            <div className="card peek"><h3>{first.title}</h3><div className="fade"><Rich text={peek} /></div><Link className="btn soft" href={`/learn/${c.slug}/1/`}>পুরো পাঠটা ফ্রি পড়ো<Icon name="arrow" /></Link></div>
+            <div className="card peek"><h3>{first.title}</h3><div className="fade"><Prose html={prose(peek)} /></div><Link className="btn soft" href={`/learn/${c.slug}/1/`}>পুরো পাঠটা ফ্রি পড়ো<Icon name="arrow" /></Link></div>
           </section>}
 
           <section><h2>যে পথে শিখবে</h2><Curriculum slug={c.slug} steps={steps} /></section>
