@@ -7,10 +7,19 @@ import { makeGenes } from "./genes";
 import { makePendulum } from "./pendulum";
 import { makePh, THINGS } from "./ph";
 import { makeRocket, type RocketP } from "./rocket";
+import { makeSatellite } from "./satellite";
 import { tile } from "./sim";
+import { makeBox } from "./box";
+import { makeGalton } from "./galton";
+import { makeMatrix, type Mat } from "./matrix";
+import { makeNewton, next } from "./newton";
+import { makeScale } from "./scale";
+import { makeTea, type TeaP } from "./tea";
 import { makeWheel } from "./wheel";
 
 const no = () => {};
+const TURNS: Mat[] = [[1, 0, 0, 1], [1, 1, 0, 1], [0, -1, 1, 0], [1.5, 0, 0, 1.5], [-1, 0, 0, 1]];
+const NEAR = [[1.6]]; for (let i = 0; i < 3; i++) NEAR.push([...NEAR[i], next(2, NEAR[i][i])]);
 /** ল্যাবের ছোট কার্ডের ছবি: আসল ল্যাবটাই, নিজে নিজে চলে */
 export const LAB_TILES: Record<string, Scene> = {
   "lab-pendulum": tile(makePendulum, () => ({ L: 120, place: 2, run: true, force: false, report: no, release: no }), 1.45, 0.25),
@@ -21,5 +30,12 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-cannon": tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12),
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
   "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
+  "lab-satellite": tile(makeSatellite, (t) => ({ on: true, brake: 14, kick: Math.floor(t / 6), tell: no }), 1.02, -0.07),
+  "lab-scale": tile(makeScale, (t) => { const k = Math.min(3, Math.floor(t % 7)), one = t % 7 > 4 && t % 7 < 5; return { a: 1, b: 3 - k, c: 10 - k + (one && k < 3 ? 1 : 0), x: 7, take: no }; }, 1.02, 0.02),
+  "lab-tea": tile<TeaP>(makeTea, (t) => ({ t: Math.min(60, (t * 7) % 75), run: false, cup: "open", tell: no, hold: no, end: no }), 1.3, 0.12),
+  "lab-matrix": tile(makeMatrix, (t) => ({ m: TURNS[Math.floor(t / 2) % TURNS.length], set: no }), 1.22, -0.02),
+  "lab-newton": tile(makeNewton, (t) => ({ n: 2, d: NEAR[Math.floor(t / 1.8) % 3], set: no }), 1.05, 0.05),
+  "lab-galton": tile(makeGalton, (t) => ({ p: 50, want: Math.floor(t / 2) * 25, wipe: Math.floor(t / 30), tell: no }), 1.1, 0.02),
+  "lab-box": tile(makeBox, (t) => ({ x: 5 - 3.6 * Math.cos(t * 0.7), w: 30, h: 30, set: no }), 1.3, 0.05),
   "lab-forest": tile(makeForest, () => ({ poke: { id: 0 }, run: true, tell: no }), 1.35, 0),
 };

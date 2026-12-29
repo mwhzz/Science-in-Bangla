@@ -85,16 +85,24 @@ export const subjectOf = (id: string) => SUBJECTS.find((s) => s.id === id) ?? SU
 export const topicOf = (subject: string, topic: string) =>
   subjectOf(subject).topics.find((t) => t.id === topic) ?? subjectOf(subject).topics[0];
 
+/** branch: কোন শাখার ল্যাব */
 export const LABS = [
-  { id: "ph", subject: "chemistry" as SubjectId, name: "অ্যাসিড না ক্ষার?", blurb: "ঘরের জিনিস ইন্ডিকেটরে মেশাও, রং দেখে pH বোঝো।" },
-  { id: "pendulum", subject: "physics" as SubjectId, name: "দোলক", blurb: "সুতার দৈর্ঘ্য আর অভিকর্ষ বদলে দোলনকাল দেখো।" },
-  { id: "fraction", subject: "math" as SubjectId, name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },
-  { id: "genes", subject: "biology" as SubjectId, name: "মটরশুঁটির জিন", blurb: "দুটি গাছের জিন বেছে দেখো, সন্তান লম্বা না খাটো।" },
-  { id: "atom", subject: "chemistry" as SubjectId, name: "পরমাণু বানাও", blurb: "প্রোটন, নিউট্রন, ইলেকট্রন বসিয়ে মৌল তৈরি করো।" },
-  { id: "cannon", subject: "physics" as SubjectId, name: "কামানের নিশানা", blurb: "কোণ আর বেগ বেছে গোলা ছোড়ো, লক্ষ্যে লাগাও।" },
-  { id: "wheel", subject: "math" as SubjectId, name: "সাইনের চাকা", blurb: "চাকা ঘোরাও, sin আর cos নিজেই ঢেউ হয়ে যাবে।" },
-  { id: "rocket", subject: "math" as SubjectId, name: "রকেটের ক্যালকুলাস", blurb: "বেগ বদলাচ্ছে। রকেট তাহলে কত দূর গেল?" },
-  { id: "forest", subject: "biology" as SubjectId, name: "বাঘ আর হরিণ", blurb: "বাঘ, হরিণ, ঘাস। একজনকে সরাও, দেখো পুরো বনের কী হয়।" },
+  { id: "ph", subject: "chemistry" as SubjectId, branch: "অ্যাসিড ও ক্ষার", name: "অ্যাসিড না ক্ষার?", blurb: "ঘরের জিনিস ইন্ডিকেটরে মেশাও, রং দেখে pH বোঝো।" },
+  { id: "atom", subject: "chemistry" as SubjectId, branch: "পরমাণু", name: "পরমাণু বানাও", blurb: "প্রোটন, নিউট্রন, ইলেকট্রন বসিয়ে মৌল তৈরি করো।" },
+  { id: "pendulum", subject: "physics" as SubjectId, branch: "দোলন", name: "দোলক", blurb: "সুতার দৈর্ঘ্য আর অভিকর্ষ বদলে দোলনকাল দেখো।" },
+  { id: "cannon", subject: "physics" as SubjectId, branch: "গতি", name: "কামানের নিশানা", blurb: "কোণ আর বেগ বেছে গোলা ছোড়ো, লক্ষ্যে লাগাও।" },
+  { id: "fraction", subject: "math" as SubjectId, branch: "ভগ্নাংশ", name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },
+  { id: "scale", subject: "math" as SubjectId, branch: "বীজগণিত", name: "দাঁড়িপাল্লায় x", blurb: "দুপাশে একই কাজ করো, পাল্লা সমান রেখে x বের করো।" },
+  { id: "wheel", subject: "math" as SubjectId, branch: "ত্রিকোণমিতি", name: "সাইনের চাকা", blurb: "চাকা ঘোরাও, sin আর cos নিজেই ঢেউ হয়ে যাবে।" },
+  { id: "galton", subject: "math" as SubjectId, branch: "সম্ভাবনা", name: "বলের পাহাড়", blurb: "একটা বল কোথায় যাবে কেউ জানে না। হাজারটা বল কিন্তু জানে।" },
+  { id: "rocket", subject: "math" as SubjectId, branch: "ক্যালকুলাস", name: "রকেটের ক্যালকুলাস", blurb: "বেগ বদলাচ্ছে। রকেট তাহলে কত দূর গেল?" },
+  { id: "box", subject: "math" as SubjectId, branch: "অপটিমাইজেশন", name: "সবচেয়ে বড় বাক্স", blurb: "কাগজের কোণা কতটা কাটলে বাক্সে সবচেয়ে বেশি ধরে?" },
+  { id: "tea", subject: "math" as SubjectId, branch: "অন্তরক সমীকরণ", name: "চায়ের কাপ", blurb: "গরম চা কত দ্রুত ঠান্ডা হয়, আর কেন ধীরে হয়ে আসে?" },
+  { id: "matrix", subject: "math" as SubjectId, branch: "লিনিয়ার অ্যালজেব্রা", name: "ম্যাট্রিক্সের জাদু", blurb: "চারটা সংখ্যা দিয়ে ছবি ঘোরাও, বাঁকাও, উল্টাও।" },
+  { id: "newton", subject: "math" as SubjectId, branch: "নিউমেরিক্যাল", name: "আন্দাজ থেকে √২", blurb: "ভুল আন্দাজ থেকে শুরু, কয়েক ধাপেই প্রায় নিখুঁত।" },
+  { id: "satellite", subject: "math" as SubjectId, branch: "কন্ট্রোল থিওরি", name: "স্যাটেলাইট সামলাও", blurb: "ধাক্কায় ঘুরে গেলে স্যাটেলাইট কীভাবে আবার স্থির হয়?" },
+  { id: "genes", subject: "biology" as SubjectId, branch: "বংশগতি", name: "মটরশুঁটির জিন", blurb: "দুটি গাছের জিন বেছে দেখো, সন্তান লম্বা না খাটো।" },
+  { id: "forest", subject: "biology" as SubjectId, branch: "বাস্তুতন্ত্র", name: "বাঘ আর হরিণ", blurb: "বাঘ, হরিণ, ঘাস। একজনকে সরাও, দেখো পুরো বনের কী হয়।" },
 ] as const;
 export type LabId = (typeof LABS)[number]["id"];
 

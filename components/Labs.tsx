@@ -4,14 +4,21 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { bn } from "@/lib/format";
 import { bound, ELEMENTS, HALF, holds, makeAtom, SHELLS, steady, type Bit } from "@/lib/labs/atom";
 import { FIELD, makeCannon, near2, reach } from "@/lib/labs/cannon";
+import { best, makeBox, MOST, SHEETS, volume } from "@/lib/labs/box";
 import { CALM, makeForest, type ForestP, type Wood } from "@/lib/labs/forest";
 import { gcd, makeFraction } from "@/lib/labs/fraction";
+import { makeGalton } from "@/lib/labs/galton";
 import { cross, isTall, makeGenes } from "@/lib/labs/genes";
+import { det, makeMatrix, type Mat } from "@/lib/labs/matrix";
+import { makeNewton, next, right } from "@/lib/labs/newton";
 import { makePendulum, period, PLACES } from "@/lib/labs/pendulum";
 import { dropPh, makePh, phColor, THINGS } from "@/lib/labs/ph";
 import { END, far, makeRocket, pull, speed, sum, V0, type Step as Leg } from "@/lib/labs/rocket";
+import { BEST, makeSatellite, type Tell } from "@/lib/labs/satellite";
+import { makeScale, SUMS } from "@/lib/labs/scale";
+import { fall, LAST, makeTea, ROOM, temp, type Cup } from "@/lib/labs/tea";
 import { makeWheel } from "@/lib/labs/wheel";
-import { LABS, subjectOf, type LabId } from "@/lib/site";
+import { LABS, SUBJECTS, type LabId } from "@/lib/site";
 import { actions, useReady, useStore } from "@/lib/store";
 import { Icon } from "./Icon";
 import { LabStage } from "./LabStage";
@@ -241,6 +248,144 @@ function RocketLab() {
   );
 }
 
+/** একটা বোতাম আর একটা স্লাইডার: ধাক্কা দাও, তারপর স্থির করো */
+function SatelliteLab() {
+  const calm = useQuiet(), [on, setOn] = useState(true), [brake, setBrake] = useState(8), [kick, setKick] = useState(0), [r, setR] = useState<Tell>({ deg: 0, moving: false, took: 0, round: false, swing: 0 });
+  useEffect(() => { if (calm) return; const w = setTimeout(() => setKick((k) => k || 1), 900); return () => clearTimeout(w); }, [calm]);
+  const { cheer, view } = useGoals("satellite", [
+    { t: "নিয়ন্ত্রণ বন্ধ করে ধাক্কা দাও, থামে?", ok: r.round },
+    { t: "নিয়ন্ত্রণ চালু, থামানোর জোর ০: স্থির হয়?", ok: on && brake === 0 && r.swing >= 6 },
+    { t: "ধাক্কার ৪ সেকেন্ডের মধ্যে স্থির করো", ok: on && r.took > 0 && r.took <= 4 },
+  ]);
+  const say = !on ? (r.moving ? "থামানোর কেউ নেই, ঘুরতেই থাকবে" : "নিয়ন্ত্রণ বন্ধ আছে") : r.took ? `স্থির হতে লাগল ${bn(r.took.toFixed(1))} সেকেন্ড` : r.moving ? "লক্ষ্য থেকে সরে গেছে, ফেরার চেষ্টা চলছে" : "পৃথিবীর দিকে ঠিকঠাক তাক করা";
+  const hint = !on ? "মহাকাশে ঘর্ষণ প্রায় নেই, তাই ঘোরা থামে না।" : brake < BEST * 0.6 ? "জোর কম, তাই লক্ষ্য পেরিয়ে যায় আর দুলতে থাকে।" : brake > BEST * 1.4 ? "জোর বেশি, তাই দোলে না, কিন্তু ফিরতে দেরি হয়।" : "প্রায় ঠিক মাপ: দোলেও না, দেরিও হয় না।";
+  return (
+    <LabStage subject="math" make={makeSatellite} cheer={cheer} label={`স্যাটেলাইট লক্ষ্য থেকে ${bn(Math.abs(r.deg))} ডিগ্রি সরে আছে`} p={{ on, brake, kick, tell: setR }}>
+      <div className="read"><b>{bn(Math.abs(r.deg))}°</b><span>{say}</span></div>
+      <div className="choices" role="group" aria-label="নিয়ন্ত্রণ"><button aria-pressed={on} onClick={() => setOn(true)}>নিয়ন্ত্রণ চালু</button><button aria-pressed={!on} onClick={() => setOn(false)}>বন্ধ</button></div>
+      <label className="field"><span>থামানোর জোর: {bn(brake)}</span><Range min="0" max="100" value={brake} onChange={(e) => { setBrake(+e.target.value); setOn(true); }} /></label>
+      <div className="pair choices"><button className="main" onClick={() => setKick(kick + 1)}>ধাক্কা দাও</button><div className="eq same"><LabTex id="control" /></div></div>
+      {view}
+      <p className="hint">{hint} আসল স্যাটেলাইট অনেক ধীরে ঘোরে।</p>
+    </LabStage>
+  );
+}
+
+function ScaleLab() {
+  const [k, setK] = useState(0), [[a, b, c], setS] = useState(SUMS[0]), [a0, b0, c0] = SUMS[k], x = (c0 - b0) / a0, level = a * x + b === c, solved = level && a === 1 && b === 0;
+  // এক পাশের বোতামটা: সমান থাকলে বাঁ থেকে, কাত হলে ভারী পাশ থেকে
+  const one = level ? b > 0 : a * x + b > c;
+  const fresh = (n: number) => { setK(n); setS(SUMS[n]); }, side = level ? "=" : a * x + b > c ? ">" : "<", left = `${a > 1 ? bn(a) : ""}x${b ? ` + ${bn(b)}` : ""}`;
+  const { cheer, view } = useGoals("scale", [
+    { t: "x + ৩ = ১০ থেকে x বের করো", ok: k === 0 && solved },
+    { t: "শুধু এক পাশ থেকে নিলে কী হয় দেখো", ok: !level },
+    { t: "২x + ৬ = ১৬ থেকে x বের করো", ok: k === 1 && solved },
+  ]);
+  return (
+    <LabStage subject="math" make={makeScale} cheer={cheer} label={`দাঁড়িপাল্লা: ${left} ${side} ${bn(c)}`} p={{ a, b, c, x, take: (l) => setS(l ? [a, b - 1, c] : [a, b, c - 1]) }}>
+      <div className="read" aria-live="polite"><b>{left} {side} {bn(c)}</b><span>{solved ? `পেয়ে গেছ! প্রতিটা বাক্সে ${bn(x)}টা গুটি` : level ? "পাল্লা সমান। বাক্সটা একা করতে পারবে?" : "পাল্লা কাত! অন্য পাশ থেকেও সরাও"}</span></div>
+      <div className="choices"><button className="main" disabled={!b || !c} onClick={() => setS([a, b - 1, c - 1])}>দুপাশ থেকে ১ সরাও</button><button disabled={!level || b > 0 || a < 2} onClick={() => setS([1, 0, c / a])}>দুপাশ ÷ {bn(Math.max(2, a))}</button></div>
+            <div className="choices"><button disabled={one ? !b : !c} onClick={() => setS(one ? [a, b - 1, c] : [a, b, c - 1])}>{level ? "শুধু এক পাশ থেকে ১" : "অন্য পাশ থেকেও ১"}</button><button onClick={() => fresh((k + 1) % SUMS.length)}>নতুন অঙ্ক</button></div>
+      {view}
+      <p className="hint">দুপাশে একই কাজ করলে পাল্লা সমান থাকে। পাল্লায় চাপ দিয়েও গুটি নেওয়া যায়।</p>
+    </LabStage>
+  );
+}
+
+const CUPS: [Cup, string][] = [["open", "খোলা কাপ"], ["lid", "ঢাকনা দেওয়া"], ["flask", "ফ্লাস্ক"]];
+function TeaLab() {
+  const calm = useQuiet(), [now, setNow] = useState(0), [go, setGo] = useState<boolean | null>(null), [cup, setCup] = useState<Cup>("open");
+  const run = go ?? !calm, t = go === null && calm ? 15 : now, T = temp(cup, t), still = (v: number) => { setGo(false); setNow(v); };
+  const { cheer, view } = useGoals("tea", [
+    { t: "খোলা চা ঠিক ৬০°-তে থামাও", ok: cup === "open" && !run && Math.abs(T - 60) <= 1 },
+    { t: "১ ঘণ্টা পর খোলা চা কত ঠান্ডা, দেখো", ok: cup === "open" && t === LAST },
+    { t: "১ ঘণ্টা পরেও চা ৮০°-এর ওপরে রাখো", ok: t === LAST && T > 80 },
+  ]);
+  return (
+    <LabStage subject="math" make={makeTea} cheer={cheer} label={`${bn(t)} মিনিট পরে চায়ের তাপমাত্রা ${bn(Math.round(T))} ডিগ্রি, ঘরের ${bn(ROOM)}`} p={{ t, run, cup, tell: setNow, hold: () => setGo(false), end: () => setGo(false) }}>
+      <div className="read"><b>{bn(Math.round(T))}°</b><span>এখন মিনিটে {bn(fall(cup, t).toFixed(1))}° করে ঠান্ডা হচ্ছে</span></div>
+      <div className="choices thirds" role="group" aria-label="চা কিসে রাখবে">{CUPS.map(([k, name]) => <button key={k} aria-pressed={cup === k} onClick={() => setCup(k)}>{name}</button>)}</div>
+      <label className="field"><span>সময়: {bn(t)} মিনিট</span><Range min="0" max={LAST} value={t} onChange={(e) => still(+e.target.value)} /></label>
+      <div className="pair choices"><button className="main" onClick={() => { if (!run && t >= LAST) setNow(0); setGo(!run); }}>{run ? "থামাও" : t >= LAST ? "নতুন চা" : "চালাও"}</button><div className="eq same"><LabTex id="tea" /></div></div>
+      {view}
+      <p className="hint">ঘরের সঙ্গে ফারাক যত কমে, ঠান্ডা হওয়াও তত ধীর হয়। হিসাবটা আনুমানিক।</p>
+    </LabStage>
+  );
+}
+
+const MOVES: [string, Mat][] = [["আগের মতো", [1, 0, 0, 1]], ["ঘোরাও", [0, -1, 1, 0]], ["বড় করো", [2, 0, 0, 2]], ["হেলাও", [1, 1, 0, 1]], ["উল্টাও", [-1, 0, 0, 1]]];
+function MatrixLab() {
+  const [m, setM] = useState<Mat>([1, 0.5, 0, 1]), D = det(m), size = Math.abs(D);
+  const { cheer, view } = useGoals("matrix", [
+    { t: "ক্ষেত্রফল ঠিক ২ গুণ করো", ok: size === 2 }, { t: "ছবিটা আয়নার মতো উল্টাও", ok: D < 0 }, { t: "পুরো ছবি চেপে একটা রেখা বানাও", ok: D === 0 && m.some((v) => v !== 0) },
+  ]);
+  const n = (v: number) => bn(String(+v.toFixed(3))).replace("-", "−");
+  return (
+    <LabStage subject="math" make={makeMatrix} cheer={cheer} label={`ম্যাট্রিক্সে বদলানো ছবি, ক্ষেত্রফল ${n(size)} গুণ`} p={{ m, set: setM }}>
+      <div className="read"><b>{D === 0 ? "চ্যাপ্টা!" : `${n(size)} গুণ`}</b><span>{D === 0 ? "ক্ষেত্রফল ০, আর ফেরানো যাবে না" : D < 0 ? "ক্ষেত্রফল, আর ছবিটা উল্টে গেছে" : "আগের তুলনায় ক্ষেত্রফল"}</span></div>
+      <div className="mat"><div role="group" aria-label="ম্যাট্রিক্স">{(["i কতটা ডানে", "j কতটা ডানে", "i কতটা ওপরে", "j কতটা ওপরে"] as const).map((name, i) => <input key={name} type="number" step="0.25" min="-2" max="2" aria-label={name} data-j={i % 2 || undefined} value={m[i]} onChange={(e) => { const v = e.target.valueAsNumber; if (Number.isFinite(v)) setM(m.map((o, k) => (k === i ? Math.min(2, Math.max(-2, v)) : o)) as Mat); }} />)}</div><p>প্রথম কলাম <b>i</b> কোথায় গেল, দ্বিতীয় কলাম <b>j</b> কোথায় গেল।</p></div>
+      <div className="choices">{MOVES.map(([name, v]) => <button key={name} aria-pressed={v.every((q, i) => q === m[i])} onClick={() => setM(v)}>{name}</button>)}</div>
+      {view}
+      <p className="hint">নীল আর বেগুনি তীরের মাথা ধরে টানো। পুরো ঘরকাটা জায়গাটা ওই দুটোর সঙ্গেই চলে।</p>
+    </LabStage>
+  );
+}
+
+const ROOTS = [2, 10, 20];
+function NewtonLab() {
+  const [n, setN] = useState(2), [start, setStart] = useState(4), [d, setD] = useState([4 - Math.SQRT2]), cur = d[d.length - 1], ok = right(n, cur), x = Math.sqrt(n) + cur;
+  const begin = (m: number, v: number) => { setN(m); setStart(v); setD([v - Math.sqrt(m)]); }, text = d.length > 1 ? x.toFixed(10) : x.toFixed(1), cut = d.length > 1 ? text.indexOf(".") + 1 + ok : text.length;
+  const { cheer, view } = useGoals("newton", [
+    { t: "√২-এর ৫টা দশমিক ঘর মেলাও", ok: n === 2 && ok >= 5 }, { t: "৬ থেকে শুরু করেও √২-এ পৌঁছাও", ok: n === 2 && start === 6 && ok >= 5 }, { t: "√১০-এর ৮টা দশমিক ঘর মেলাও", ok: n === 10 && ok >= 8 },
+  ]);
+  return (
+    <LabStage subject="math" make={makeNewton} cheer={cheer} label={`বর্গমূল ${bn(n)}, এখনকার আন্দাজ ${bn(x.toFixed(6))}`} p={{ n, d, set: (v) => begin(n, v) }}>
+      <div className="read"><b className="digits">{bn(text.slice(0, cut))}<i>{bn(text.slice(cut))}</i></b><span aria-live="polite">{d.length === 1 ? "প্রথম আন্দাজ" : `${bn(d.length - 1)} ধাপে দশমিকের পর ${bn(ok)} ঘর ঠিক`}</span></div>
+      <div className="choices" role="group" aria-label="কার বর্গমূল">{ROOTS.map((m) => <button key={m} aria-pressed={n === m} onClick={() => begin(m, start)}>√{bn(m)}</button>)}</div>
+      <label className="field"><span>প্রথম আন্দাজ: {bn(start)}</span><Range min="0.5" max="6" step="0.1" value={start} onChange={(e) => begin(n, +e.target.value)} /></label>
+      <div className="pair choices"><button className="main" disabled={ok >= 10} onClick={() => setD([...d, next(n, cur)])}>আরেক ধাপ</button><div className="eq same"><LabTex id="newton" /></div></div>
+      {view}
+      <p className="hint">রেখা বরাবর সোজা নেমে যেখানে মাটি ছোঁয়, সেটাই পরের আন্দাজ।</p>
+    </LabStage>
+  );
+}
+
+function GaltonLab() {
+  const calm = useQuiet(), [p, setP] = useState(50), [want, setWant] = useState(0), [wipe, setWipe] = useState(0), [bins, setBins] = useState<number[]>(Array(11).fill(0));
+  useEffect(() => { if (calm) return; const w = setTimeout(() => setWant((o) => o || 60), 500); return () => clearTimeout(w); }, [calm]);
+  const total = bins.reduce((a, b) => a + b, 0), top = bins.indexOf(Math.max(...bins)), drop = (n: number) => setWant((o) => o + n), clear = () => { setWant(0); setWipe((o) => o + 1); };
+  const { cheer, view } = useGoals("galton", [
+    { t: "৫০০টা বল ফেলো, পাহাড়টা দেখো", ok: total >= 500 && p === 50 }, { t: "পাহাড়টা ডান দিকে সরাও", ok: total >= 200 && top >= 7 }, { t: "একদম কিনারার ঘরে একটা বল ফেলো", ok: bins[0] + bins[10] > 0 },
+  ]);
+  return (
+    <LabStage subject="math" make={makeGalton} cheer={cheer} label={`${bn(total)}টা বল পড়েছে, সবচেয়ে বেশি ${bn(top + 1)} নম্বর ঘরে`} p={{ p, want, wipe, tell: setBins }}>
+      <div className="read"><b>{bn(total)}টা বল</b><span>{total ? `সবচেয়ে ভরা ঘরে ${bn(Math.round((bins[top] / total) * 100))}%` : "বল ফেলে শুরু করো"}</span></div>
+      <label className="field"><span>ডানে যাওয়ার সম্ভাবনা: {bn(p)}%</span><Range min="10" max="90" step="5" value={p} onChange={(e) => { setP(+e.target.value); clear(); }} /></label>
+      <div className="choices"><button className="main" onClick={() => drop(100)}>১০০টা বল</button><button onClick={() => drop(1)}>১টা বল</button><button onClick={clear}>মুছে ফেলো</button></div>
+      <div className="eq same wide"><LabTex id="galton" /></div>
+      {view}
+      <p className="hint">প্রতি পেরেকে বল ডানে বা বাঁয়ে যায়। বেগুনি রেখাটা হিসাবে যা হওয়ার কথা।</p>
+    </LabStage>
+  );
+}
+
+function BoxLab() {
+  const [k, setK] = useState(0), [x, setX] = useState(2), [w, h] = SHEETS[k], v = volume(w, h, x), top = best(w, h), hit = Math.abs(x - top) < 0.01;
+  const { cheer, view } = useGoals("box", [
+    { t: "১৯০০-এর বেশি ধরে এমন বাক্স বানাও", ok: k === 0 && v > 1900 }, { t: "সবচেয়ে বড় বাক্সটা খুঁজে বের করো", ok: k === 0 && hit }, { t: "লম্বা কাগজেও সবচেয়ে বড়টা খোঁজো", ok: k === 1 && hit },
+  ]);
+  return (
+    <LabStage subject="math" make={makeBox} cheer={cheer} label={`${bn(x)} সেমি কাটলে বাক্সে ${bn(Math.round(v))} ঘন সেমি ধরে`} p={{ x, w, h, set: setX }}>
+      <div className="read"><b>{bn(Math.round(v))}</b><span>ঘন সেমি ধরে। {hit ? "এটাই সবচেয়ে বড়!" : x < top ? "রেখা এখনো ওপরে উঠছে" : "চূড়া পেরিয়ে নেমে যাচ্ছে"}</span></div>
+      <div className="choices" role="group" aria-label="কোন কাগজ">{SHEETS.map(([a, b], i) => <button key={a} aria-pressed={k === i} onClick={() => setK(i)}>{bn(a)} × {bn(b)} কাগজ</button>)}</div>
+      <label className="field"><span>কোণা কাটো: {bn(x)} সেমি</span><Range min="0.5" max={MOST} step="0.5" value={x} onChange={(e) => setX(+e.target.value)} /></label>
+      <div className="eq same wide"><LabTex id="box" /></div>
+      {view}
+      <p className="hint">কম কাটলে বাক্স নিচু, বেশি কাটলে সরু। চূড়ায় বেগুনি দাগ সমতল, মানে ঢাল শূন্য।</p>
+    </LabStage>
+  );
+}
+
 function ForestLab() {
   const [poke, setPoke] = useState<ForestP["poke"]>({ id: 0 }), [run, setRun] = useState(true), [w, setW] = useState<Wood>(CALM), [month, setMonth] = useState(0), [won, setWon] = useState([false, false, false]);
   const shock = useRef<{ kind: string; low: boolean } | null>(null);
@@ -265,7 +410,7 @@ function ForestLab() {
   );
 }
 
-const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, wheel: WheelLab, rocket: RocketLab, forest: ForestLab };
+const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, wheel: WheelLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, satellite: SatelliteLab, forest: ForestLab };
 export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
@@ -274,11 +419,13 @@ export function LabPlayground({ first = "ph" }: { first?: LabId }) {
   const [id, setId] = useState<LabId>(first), { goals } = useStore(), ready = useReady(), strip = useRef<HTMLDivElement>(null);
   // ফোনে সারিটা পাশে গড়ায়, তাই খোলা ল্যাবের কার্ডটা মাঝখানে এনে রাখে
   useEffect(() => { const row = strip.current, on = row?.querySelector<HTMLElement>("[aria-pressed=true]"); if (row && on) row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: "smooth" }); }, [id]);
+  const now = LABS.find((l) => l.id === id)!.subject, shown = LABS.filter((l) => l.subject === now);
   return (
     <>
-      <div className="labtabs" ref={strip} role="group" aria-label="ল্যাব বাছাই">
-        {LABS.map((l) => { const n = ready ? goals.filter((g) => g.startsWith(l.id + "/")).length : 0;
-          return <button key={l.id} className={`labtab s-${l.subject}`} aria-pressed={l.id === id} onClick={() => setId(l.id)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${l.id}`} calm /><span className="hero-art" /><span className="sr">{subjectOf(l.subject).name}: </span><strong>{l.name}</strong><span className="stars">{[0, 1, 2].map((k) => <i key={k} data-on={k < n || undefined} />)}<span className="sr">৩টার মধ্যে {bn(n)}টা চ্যালেঞ্জ শেষ</span></span></button>; })}
+      <div className="seg labsubs" role="group" aria-label="বিষয় বাছাই">{SUBJECTS.map((s) => <button key={s.id} aria-pressed={s.id === now} onClick={() => setId(LABS.find((l) => l.subject === s.id)!.id)}>{s.name}<small>{bn(LABS.filter((l) => l.subject === s.id).length)}</small></button>)}</div>
+      <div className="labtabs" data-many={shown.length > 6 || undefined} ref={strip} role="group" aria-label="ল্যাব বাছাই">
+        {shown.map((l) => { const n = ready ? goals.filter((g) => g.startsWith(l.id + "/")).length : 0;
+          return <button key={l.id} className={`labtab s-${l.subject}`} aria-pressed={l.id === id} onClick={() => setId(l.id)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${l.id}`} calm /><span className="hero-art" /><small>{l.branch}</small><strong>{l.name}</strong><span className="stars">{[0, 1, 2].map((k) => <i key={k} data-on={k < n || undefined} />)}<span className="sr">৩টার মধ্যে {bn(n)}টা চ্যালেঞ্জ শেষ</span></span></button>; })}
       </div>
       <Lab key={id} id={id} />
     </>

@@ -39,7 +39,7 @@ export default async function Page({ params }: P) {
         </div>
       </section>
       <section className="block"><div className="block-head"><h2>{s.name} ল্যাব</h2><Link className="link" href="/labs/">সব ল্যাব দেখো<Icon name="arrow" /></Link></div>
-        <div className="labpair">{labs.map((lab) => <Link key={lab.id} className={`labtab s-${s.id}`} href={`/labs/?lab=${lab.id}`}><span className={`hero-bg bg-${s.id}`} data-now /><SceneCanvas scene={`lab-${lab.id}`} calm /><span className="hero-art" /><span className="tag">সবার জন্য খোলা</span><strong>{lab.name}</strong><span className="blurb">{lab.blurb}</span></Link>)}</div>
+        <div className="labpair" data-many={labs.length > 4 || undefined}>{labs.map((lab) => <Link key={lab.id} className={`labtab s-${s.id}`} href={`/labs/?lab=${lab.id}`}><span className={`hero-bg bg-${s.id}`} data-now /><SceneCanvas scene={`lab-${lab.id}`} calm /><span className="hero-art" /><span className="tag">{lab.branch}</span><strong>{lab.name}</strong><span className="blurb">{lab.blurb}</span></Link>)}</div>
       </section>
       <section className="block"><div className="block-head"><h2>{s.name} কোর্স</h2></div><div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest scene={s.id} title="কোনটা আগে নেবে?" text="প্রতিটি কোর্সের প্রথম পাঠ ফ্রি। একটা করে পড়ে দেখো, যেটা তোমার জন্য ঠিক মনে হয় সেটা দিয়ে শুরু করো।" href={`/courses/?subject=${s.id}`} cta="ক্লাস ধরে বাছো" /></div></section>
     </div>

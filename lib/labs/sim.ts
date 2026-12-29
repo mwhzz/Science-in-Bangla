@@ -1,4 +1,4 @@
-import { label as plain, zoom, type C, type Scene, type Stage } from "../draw";
+import { ball, glow, label as plain, line, put, ring, zoom, type C, type Scene, type Stage } from "../draw";
 
 /** একটা ল্যাবের জীবন্ত ছবি। React শুধু মান (P) দেয়, নড়াচড়া আর আঁকা সব এখানে।
  *  over: মাউসের নিচে ধরার মতো কিছু আছে কি না; grab সত্যি দিলে টানা শুরু হয়; tap: শুধু চাপ। */
@@ -30,3 +30,11 @@ export const label = (c: C, s: string, x: number, y: number, px: number, col: st
 };
 /** বাঁ দিক থেকে শুরু হওয়া লেখা */
 export const left = (c: C, s: string, x: number, y: number, px: number, col: string) => { label(c, s, -9999, y, px, col); label(c, s, x + c.measureText(s).width / 2, y, px, col); };
+/** পাশে লম্বা প্যানেল থাকলে মঞ্চও লম্বা হয়, তখন খাড়া মাপগুলো একটু ছড়ায় */
+export const tall = (f: Stage, most = 1.35) => f.s * (!mini() && f.y > f.h * 0.35 ? clamp((f.h / 2 - 34) / f.s, 1, most) : 1);
+/** ধরে টানার হাতল */
+export const knob = (c: C, x: number, y: number, r: number, t: number, on: boolean, tint = "150 215 255", mid = "#8cc8ff", low = "#1c4fc0") => {
+  put(c, glow(tint), x, y, r * (on ? 4.4 : 3.3), 0.9); put(c, ball("#ffffff", mid, low), x, y, r); if (zoom !== 1) return;
+  const u = 0.5 + 0.5 * Math.sin(t * 4); line(c, `rgb(255 255 255 / ${on ? 0.95 : 0.25 + 0.4 * u})`, 2); ring(c, x, y, r * (1.45 + (on ? 0 : u * 0.25)));
+};
+export const SOFT = "rgb(226 240 255 / .92)";
