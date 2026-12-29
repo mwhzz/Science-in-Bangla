@@ -348,3 +348,10 @@ footer { width: 100%; max-width: 1320px; margin: 72px auto 0; padding: 26px 0 8p
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print { body, .frame { background: #fff; } .top, .tabs, footer, .noprint { display: none !important; }  .cert { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* চারটা অর্জন হলে দুই দুই করে, যাতে ফাঁকা ঘর না থাকে */
+@media (min-width: 761px) { .wins:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* চারটা ল্যাব: কার্ড সরু হয়, তাই ছবিটা ডান অর্ধেকে */
+@media (min-width: 761px) and (max-width: 1099px) { .labpair:not([data-many]):has(> :nth-child(4)) .hero-art { left: 52%; right: 10px; } .labpair:not([data-many]):has(> :nth-child(4)) .labtab .blurb { max-width: 11.5em; } }
+@media (min-width: 761px) { .labtabs:not([data-many]):has(> :nth-child(4)) .hero-art { left: 52%; right: 26px; } }
+/* লেখার ভেতরের ছোট ফর্মুলা মাঝখানে ভাঙে না */
+.prose :is(p, li) .katex { white-space: nowrap; }
