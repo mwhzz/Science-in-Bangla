@@ -14,6 +14,8 @@ import { LIMITS, mach, makeDoppler, SIREN, type Ear, type Ride } from "@/lib/lab
 import { BRIGHT, drag as brakeOf, makeMagnet, METALS, passing, RANGE as SHAKES, TURNS, type Make, type Volt } from "@/lib/labs/magnet";
 import { gamma, HEIGHTS, makeClock, REACHES, STARS, survive, trip, type Trek } from "@/lib/labs/clock";
 import { COW, DIALS, goal as pathAt, halt, makeMotion, PATHS, ROADS, STARTS, travel as gone, turn, type Drive, type Look } from "@/lib/labs/motion";
+import { BUMPS, BEDS, CRACK, crash, CRATES, land, makeForce, shove, SPANS as PUSH, type Blow } from "@/lib/labs/force";
+import { DIAL, G as DOWN, lift as liftOf, LOADS, leave, makeFlight, PLANES, ratio, SPEEDS, STALL, takeoff, type Fly } from "@/lib/labs/flight";
 import { BUZZ, caught, HIDDEN, HIGH, makeFourier, NOISY, series, SPAN, TERMS, TUNE, type Shape, type Way as Tune } from "@/lib/labs/fourier";
 import { gcd, makeFraction } from "@/lib/labs/fraction";
 import { makeGalton } from "@/lib/labs/galton";
@@ -682,7 +684,59 @@ function ForestLab() {
   );
 }
 
-const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, light: LightLab, gas: GasLab, doppler: DopplerLab, motion: MotionLab, magnet: MagnetLab, clock: ClockLab, wheel: WheelLab, coord: CoordLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, partial: PartialLab, fourier: FourierLab, signal: SignalLab, satellite: SatelliteLab, forest: ForestLab };
+const BLOWS: [Blow, string, number, number][] = [["push", "ঠেলা দাও", 100, 1], ["hit", "ধাক্কা লাগাও", 4, 0], ["egg", "ডিম বাঁচাও", 1, 0]];
+function ForceLab() {
+  const calm = useQuiet(), [step, setStep] = useState<Blow>("push"), [at, setAt] = useState(100), [pick, setPick] = useState(1), [on, setOn] = useState<boolean | null>(null);
+  const run = on ?? !calm, [low, high, by] = PUSH[step], one = (n: number) => bn(String(Math.round(n * 10) / 10)).replace("-", "−"), box = shove(at, CRATES[pick]), hit = crash(at, BUMPS[pick].e), egg = land(at, BEDS[pick].d), broke = egg.F > CRACK, lost = Math.round((1 - (hit.E1 + hit.E2) / hit.E) * 100);
+  const { cheer, view } = useGoals("force", [
+    { t: "৮০ কেজির বাক্স নড়াও", ok: step === "push" && pick === 2 && box.a > 0 },
+    { t: "ধাক্কার পর বাঁ গাড়ি পুরো থামাও", ok: step === "hit" && Math.abs(hit.v1) < 0.001 },
+    { t: "৩ মিটার থেকে ফেলেও ডিম বাঁচাও", ok: step === "egg" && at === 3 && !broke },
+  ]);
+  const [big, small, hint] = step === "push" ? [box.a ? `${one(box.a)} মি/সে²` : "নড়ছে না", `ঠেলা ${bn(at)}, ঘর্ষণ ${bn(Math.round(box.rub))}, বাকি ${bn(at - Math.round(box.rub))} নিউটন`, box.a ? "বাকি বলটুকুই বাক্সের বেগ বাড়ায়। নড়ে গেলে ঘর্ষণ কমে যায়, তাই শুরুটাই সবচেয়ে কঠিন।" : at ? `ঘর্ষণ ঠিক ঠেলার সমান হয়ে আটকে রাখে। এই বাক্স নড়াতে ${bn(Math.round(box.most))} নিউটনের বেশি লাগে।` : "কেউ ঠেলছে না, তাই ঘর্ষণও নেই। ঠেলা শুরু হলে তবেই ঘর্ষণ বাধা দেয়।"]
+    : step === "hit" ? [`ভরবেগ ${one(hit.p)}`, `পরেও তাই: বাঁ ${one(hit.p1)}, ডান ${one(hit.p2)}`, hit.v1 === hit.v2 ? `দুটো একসঙ্গে ${one(hit.v1)} মি/সে যায়। গতিশক্তি ${bn(lost)}% কমেছে, ভরবেগ একটুও না।` : `বাঁ গাড়ি ${one(hit.v1)}, ডান গাড়ি ${one(hit.v2)} মি/সে। ${lost ? `গতিশক্তি ${bn(lost)}% কমেছে, ভরবেগ একটুও না।` : hit.v1 < 0 ? "ঋণাত্মক মানে উল্টো দিকে ফিরেছে।" : "ভরবেগ আর গতিশক্তি দুটোই অটুট।"}`]
+    : [`${bn(Math.round(egg.F))} নিউটন`, `${one(egg.t * 1000)} মিলিসেকেন্ডে থামে, ${broke ? "ডিম ভাঙল" : "ডিম বাঁচল"}`, "থামতে যত বেশি সময়, ধাক্কা তত কম। ৪০ নিউটনে ভাঙে ধরা হয়েছে, আনুমানিক।"];
+  const chips = step === "push" ? CRATES.map((m) => `${bn(m)} কেজি`) : (step === "hit" ? BUMPS : BEDS).map((b) => b.name), set = (v: number) => { setAt(v); setOn(true); };
+  return (
+    <LabStage subject="physics" make={makeForce} cheer={cheer} label={`${big}। ${small}`} p={{ step, at, pick, run, set }}>
+      <div className="choices thirds" role="group" aria-label="ধাপ">{BLOWS.map(([k, title, from, which]) => <button key={k} aria-pressed={step === k} onClick={() => { setStep(k); setAt(from); setPick(which); setOn(null); }}>{title}</button>)}</div>
+      <div className="read" aria-live="polite"><b>{big}</b><span>{small}</span></div>
+      <label className="field"><span>{step === "push" ? `ঠেলা: ${bn(at)} নিউটন` : step === "hit" ? `বাঁ গাড়ির ভর: ${bn(at)} কেজি` : `উচ্চতা: ${bn(at)} মিটার`}</span><Range min={String(low)} max={high} step={String(by)} value={at} onChange={(e) => set(+e.target.value)} /></label>
+      <div className="choices thirds" role="group" aria-label={step === "push" ? "বাক্সের ভর" : step === "hit" ? "কেমন ধাক্কা" : "কিসের ওপর পড়বে"}>{chips.map((n, i) => <button key={n} aria-pressed={pick === i} onClick={() => { setPick(i); setOn(true); }}>{n}</button>)}</div>
+      <div className="duo"><div className="choices"><button className="main" onClick={() => setOn(!run)}>{run ? "থামাও" : "চালাও"}</button></div><div className="eq same"><LabTex id={`frc${step}`} /></div></div>
+      {view}
+      <p className="hint">{hint}</p>
+    </LabStage>
+  );
+}
+
+const FLIES: [Fly, string, number, number][] = [["wing", "ডানা", 4, 1], ["rise", "উড়াল দাও", 70, 1], ["glide", "ইঞ্জিন বন্ধ", 2, 0]];
+function FlightLab() {
+  const calm = useQuiet(), [step, setStep] = useState<Fly>("wing"), [at, setAt] = useState(4), [pick, setPick] = useState(1), [on, setOn] = useState<boolean | null>(null);
+  const run = on ?? !calm, [low, high, by] = DIAL[step], wing = step === "wing", rise = step === "rise", kg = Math.round(liftOf(SPEEDS[pick], at) / DOWN / 10) * 10, dash = rise ? takeoff(at, LOADS[pick].m) : null, need = Math.round(leave(LOADS[pick].m) * 3.6), far = ratio(pick, at), deg = bn(at).replace("-", "−");
+  const { cheer, view } = useGoals("flight", [
+    { t: "সবচেয়ে বেশি লিফটের কোণ খোঁজো", ok: wing && at === STALL },
+    { t: "বোঝাই প্লেনটা মাটি থেকে ওড়াও", ok: rise && pick === 2 && !!dash?.off },
+    { t: "ছোট প্লেনে ৯ কিমি ভেসে যাও", ok: step === "glide" && pick === 0 && far >= 9 },
+  ]);
+  const [big, small, hint] = wing ? [`${bn(kg).replace("-", "−")} কেজি`, `ঘণ্টায় ${bn(SPEEDS[pick])} কিমিতে, ${kg >= 1000 ? "প্লেন ভেসে থাকে" : "প্লেনের জন্য কম"}`, at > STALL ? "কোণ বেশি হলে ওপরের বাতাস ডানা ছেড়ে ছিঁড়ে যায়, লিফট পড়ে যায়। এর নাম স্টল।" : "ওপরের বাতাস দ্রুত, চাপ কম। ডানা বাতাসকে নিচে ঠেলে, বাতাস ডানাকে ওপরে।"]
+    : dash ? [dash.off ? `${bn(Math.round(dash.off))} মিটার` : "ওড়া হলো না", dash.off ? `${bn(Math.round(dash.took))} সেকেন্ড দৌড়, বেগ ${bn(need)} কিমি/ঘণ্টা` : `দরকার ছিল ${bn(need)} কিমি/ঘণ্টা`, "লিফট ওজনের সমান হলেই মাটি ছাড়ে। ওজন বেশি হলে বেগও বেশি লাগে।"]
+    : [`${bn(far.toFixed(1))} কিমি`, "১ কিমি উঁচু থেকে, ইঞ্জিন ছাড়াই", "লিফট বাধার যত গুণ, উচ্চতার তত গুণ দূরে যায়। খুব কম বা খুব বেশি কোণ, দুটোই খারাপ।"];
+  const chips = wing ? SPEEDS.map((v) => `${bn(v)} কিমি`) : rise ? LOADS.map((l) => l.name) : PLANES.map((q) => q.name), set = (v: number) => { setAt(v); setOn(true); };
+  return (
+    <LabStage subject="physics" make={makeFlight} cheer={cheer} label={`${big}। ${small}`} p={{ step, at, pick, run, set }}>
+      <div className="choices thirds" role="group" aria-label="ধাপ">{FLIES.map(([k, title, from, which]) => <button key={k} aria-pressed={step === k} onClick={() => { setStep(k); setAt(from); setPick(which); setOn(null); }}>{title}</button>)}</div>
+      <div className="read" aria-live="polite"><b>{big}</b><span>{small}</span></div>
+      <label className="field"><span>{rise ? `ইঞ্জিনের জোর: ${bn(at)}%` : `ডানার কোণ: ${deg}°`}</span><Range min={String(low)} max={high} step={String(by)} value={at} onChange={(e) => set(+e.target.value)} /></label>
+      <div className="choices thirds" role="group" aria-label={wing ? "বাতাসের বেগ" : rise ? "কত ওজন" : "কোন প্লেন"}>{chips.map((n, i) => <button key={n} aria-pressed={pick === i} onClick={() => { setPick(i); setOn(true); }}>{n}</button>)}</div>
+      <div className="duo"><div className="choices"><button className="main" onClick={() => setOn(!run)}>{run ? "থামাও" : "চালাও"}</button></div><div className="eq same"><LabTex id={`fly${step}`} /></div></div>
+      {view}
+      <p className="hint">{hint}</p>
+    </LabStage>
+  );
+}
+
+const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, light: LightLab, gas: GasLab, doppler: DopplerLab, motion: MotionLab, force: ForceLab, flight: FlightLab, magnet: MagnetLab, clock: ClockLab, wheel: WheelLab, coord: CoordLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, partial: PartialLab, fourier: FourierLab, signal: SignalLab, satellite: SatelliteLab, forest: ForestLab };
 export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
