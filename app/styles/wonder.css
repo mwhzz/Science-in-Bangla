@@ -1,17 +1,30 @@
 /* ---------- ভাবনার প্রশ্ন ---------- */
-.wonders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.wonder { min-height: 236px; padding: 26px; border-radius: var(--r); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--c) 42%, var(--mix)), transparent 80%), linear-gradient(160deg, var(--mix), var(--cs)); }
-@media (min-width: 761px) and (max-width: 1160px) {
-  .wonders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.wonder h3 { font-size: 1.5rem; font-weight: 500; }
-.wonder p { margin-bottom: 12px; }
+.wond-card { --r: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px; padding: 10px 26px 10px 10px; }
+.wond-pic { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px; color: #fff; display: flex; align-items: end; padding: 22px 26px; min-height: 268px; }
+.wond-pic::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, rgb(0 0 0 / .6), transparent 66%); }
+.wond-pic .hero-art { position: absolute; inset: 16px 20px 16px 42%; min-height: 0; }
+.wond-pic .scene { transition: opacity .5s; }
+.wond-pic h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 1.85rem); line-height: 1.32; max-width: 8.5em; animation: wond-in .4s; }
+@keyframes wond-in { from { opacity: 0; transform: translateY(8px); } }
+
+.wond-pane { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; opacity: 0; visibility: hidden; outline: 0; transition: opacity .16s, visibility 0s .16s; }
+.wond-pane[data-now] { opacity: 1; visibility: visible; transition: opacity .3s .14s, visibility 0s; }
+.wond-cue { display: flex; align-items: center; gap: 7px; color: var(--mute); font-size: .97rem; line-height: 1.5; } .wond-cue svg { width: 19px; height: 19px; flex: none; } .wond-cue[data-ok] { color: var(--ct); }
+.wond-opt { flex: 1; display: flex; align-items: center; gap: 13px; min-height: 46px; padding: 6px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--sf); text-align: left; font-size: 1.06rem; font-weight: 500; line-height: 1.35; transition: border-color .15s, background .15s, transform .15s; }
+.wond-opt::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--faint); transition: border .15s; }
+.wond-opt:hover { border-color: var(--c); } .wond-opt:hover::before { border-color: var(--c); } .wond-opt:active { transform: translateY(1px); }
+.wond-opt[data-on] { border-color: var(--c); background: var(--cs); } .wond-opt[data-on]::before { border: 6px solid var(--c); }
+.wond-ans { gap: 6px; }
+.wond-ans strong { display: block; margin-top: 2px; font-size: 1.38rem; font-weight: 500; line-height: 1.35; }
+.wond-ans div:not(:first-child) > p { font-size: 1.05rem; line-height: 1.6; } .wond-ans p { text-wrap: pretty; } .wond-ans p.mute { margin-top: 5px; }
+.wond-go { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .wond-go .link { min-height: 44px; color: var(--ct); } .wond-go .btn { min-height: 44px; }
+
+@media (max-width: 1160px) { .wond-card { gap: 20px; padding-right: 20px; } .wond-pic { padding: 20px 22px; } .wond-pic .hero-art { inset: 16px 42px 16px 40%; } }
+@media (max-width: 900px) { .wond-pic .hero-art { inset: 14px 40px 70px 32%; } }
 @media (max-width: 760px) {
-  .wonders { grid-template-columns: minmax(0, 1fr); }
-  .wonder { min-height: 170px; }
-}
-@media screen {
-  [data-theme="dark"] .wonder { border: 1.5px solid var(--edge); }
-  [data-theme="dark"] .wonder .btn.white { background: rgb(255 255 255 / .11); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / .14) inset; }
-  [data-theme="dark"] .wonder .btn.white:hover { background: rgb(255 255 255 / .19); filter: none; }
+  .wond .sec-head { margin-bottom: 12px; } .wond .seg { width: 100%; } .wond .seg button { flex: 1 0 auto; min-height: 40px; padding: 6px 9px; }
+  .wond-card { --r: 20px; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px; }
+  .wond-pic { min-height: 0; height: 108px; padding: 12px 14px; border-radius: 15px; } .wond-pic h3 { font-size: 1.28rem; max-width: 7.5em; } .wond-pic .hero-art { inset: 6px 6px 6px 50%; }
+  .wond-pane { padding: 10px 8px 6px; gap: 7px; } .wond-opt { font-size: 1rem; }
+  .wond-ans { gap: 4px; } .wond-ans strong { font-size: 1.14rem; margin-top: 0; } .wond-ans div:not(:first-child) > p { font-size: .97rem; line-height: 1.5; } .wond-ans p.mute { margin-top: 2px; } .wond-go { padding-top: 2px; } .wond-go .btn { min-height: 42px; padding: 6px 15px; }
 }

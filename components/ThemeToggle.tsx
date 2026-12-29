@@ -42,5 +42,5 @@ export function ThemeToggle() {
         { duration: 520, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" });
     }).catch(() => {});
   };
-  return <button type="button" className="round theme" role="switch" aria-checked={dark} aria-label="ডার্ক মোড" onClick={flip}><Icon name="moon" /><Icon name="sun" /></button>;
+  return <button type="button" className="round theme" role="switch" aria-checked={dark} aria-label="ডার্ক মোড" onClick={flip}><Icon name="moon" size={21} /><Icon name="sun" size={21} /></button>;
 }

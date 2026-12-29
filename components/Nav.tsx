@@ -1,42 +1,87 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { bn } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
+const MY = { href: "/my/", name: "আমার শেখা", icon: "user", match: ["/my", "/certificate"] };
 const ITEMS = [
   { href: "/", name: "হোম", icon: "home", match: ["/"] },
   { href: "/subjects/", name: "বিষয়", icon: "spark", match: ["/subjects"] },
   { href: "/courses/", name: "কোর্স", icon: "book", match: ["/courses", "/learn"] },
   { href: "/labs/", name: "ল্যাব", icon: "lab", match: ["/labs"] },
-  { href: "/my/", name: "আমার শেখা", icon: "user", match: ["/my", "/certificate"] },
 ];
 
+/** পাতার নিজের খোঁজার ঘরে কার্সর বসায়; ঘর না থাকলে false */
+function focusSearch() {
+  const box = [...document.querySelectorAll<HTMLInputElement>("main :is([role=search], .find) input")].find((x) => x.checkVisibility({ visibilityProperty: true }));
+  if (!box) return false;
+  box.focus({ preventScroll: true });
+  const { top, bottom } = box.getBoundingClientRect();
+  if (top < 90 || bottom > innerHeight - 90) box.scrollIntoView({ block: "center" });
+  return true;
+}
+
 export function Nav() {
-  const path = usePathname();
-  const { cart, name } = useStore();
-  const on = (m: string[]) => m.some((x) => (x === "/" ? path === "/" : path.startsWith(x))) || undefined;
+  const path = usePathname(), { cart, name } = useStore(), bar = useRef<HTMLElement>(null), wants = useRef(false);
+  const on = (m: string[]) => (m.some((x) => (x === "/" ? path === "/" : path.startsWith(x))) ? "page" : undefined);
+
+  // নিচে নামলে হেডার সরে যায়, একটু ওপরে উঠলেই ফিরে আসে। ল্যাবের তালিকায় নিজের বার আটকে থাকে, তাই সেখানে হেডার আটকায় না (nav.css)
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    let last = Math.max(0, scrollY);
+    const move = () => {
+      const y = Math.max(0, scrollY);
+      el.toggleAttribute("data-over", y > 6);
+      if (y < 90) el.removeAttribute("data-away");
+      else if (Math.abs(y - last) > 6) el.toggleAttribute("data-away", y > last);
+      else return;
+      last = y;
+    };
+    el.removeAttribute("data-away"); move();
+    window.addEventListener("scroll", move, { passive: true });
+    return () => window.removeEventListener("scroll", move);
+  }, [path]);
+
+  // অন্য পাতা থেকে খুঁজতে এলে কোর্সের পাতা আঁকা হওয়া পর্যন্ত একটু অপেক্ষা
+  useEffect(() => {
+    if (!wants.current) return;
+    wants.current = false;
+    let id = 0, n = 0;
+    const look = () => { if (!focusSearch() && n++ < 90) id = requestAnimationFrame(look); };
+    look();
+    return () => cancelAnimationFrame(id);
+  }, [path]);
+
+  const search = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (focusSearch()) e.preventDefault(); else wants.current = true;
+  };
   return (
     <>
-      <header className="top">
-        <Link href="/" className="logo"><Logo /></Link>
+      <header className="top" ref={bar}>
+        <Link href="/" className="logo"><Logo size={40} /></Link>
         <nav className="menu" aria-label="প্রধান মেনু">
-          {ITEMS.map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match) && "page"}>{i.name}</Link>)}
+          {ITEMS.map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match)}>{i.name}</Link>)}
         </nav>
         <div className="tools">
           <ThemeToggle />
-          <Link href="/courses/" className="round" aria-label="কোর্স খোঁজো"><Icon name="search" /></Link>
-          <Link href="/cart/" className="round" aria-label={`কার্ট, ${bn(cart.length)}টি কোর্স`}>
-            <Icon name="cart" />{cart.length > 0 && <span className="badge">{bn(cart.length)}</span>}
+          <Link href="/courses/" className="round" aria-label="খোঁজো" onClick={search}><Icon name="search" size={21} /></Link>
+          <Link href="/cart/" className="round" aria-label={cart.length ? `কার্ট, ${bn(cart.length)}টি কোর্স` : "কার্ট, এখন খালি"} aria-current={on(["/cart", "/checkout"])}>
+            <Icon name="cart" size={25} />{cart.length > 0 && <span className="badge">{bn(cart.length)}</span>}
           </Link>
-          <Link href="/my/" className="round me" aria-label="আমার শেখা"><span>{name ? [...new Intl.Segmenter("bn").segment(name)][0].segment : <Icon name="user" />}</span></Link>
+          <Link href={MY.href} className="me" aria-label={MY.name} aria-current={on(MY.match)}>
+            <i>{name ? [...new Intl.Segmenter("bn").segment(name)][0].segment : <Icon name="user" />}</i><span>{MY.name}</span>
+          </Link>
         </div>
       </header>
       <nav className="tabs" aria-label="মোবাইল মেনু">
-        {ITEMS.map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match) && "page"}><Icon name={i.icon} size={20} />{i.name}</Link>)}
+        {[...ITEMS, MY].map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match)}><Icon name={i.icon} size={22} />{i.name}</Link>)}
       </nav>
     </>
   );

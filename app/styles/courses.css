@@ -1,27 +1,95 @@
 /* ---------- কোর্সের কার্ড ও তালিকা ---------- */
-.courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.course { position: relative; padding: 8px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
-.course:hover { transform: translateY(-3px); box-shadow: var(--hover); }
+.courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.course { position: relative; padding: 8px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; }
 .thumb { aspect-ratio: 16 / 9; }
 :is(.thumb, .cover) .hero-art { position: absolute; inset: 0; min-height: 0; }
-.thumb .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
-.course:hover .scene { scale: 1.04; }
-.course .in { padding: 14px 10px 8px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
-.course .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.thumb .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.course .in { padding: 14px 12px 10px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.course h3 { font-size: 1.22rem; line-height: 1.35; }
+.course h3 a { outline: 0; }
 .course h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
-.course .foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.course:has(h3 a:focus-visible) { outline: 2.5px solid var(--c); outline-offset: 2px; }
+.course-name p { margin-top: 3px; color: var(--mute); font-size: .98rem; line-height: 1.5; }
+.course .course-foot { position: relative; margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+.course-facts { min-width: 0; color: var(--mute); font-size: .89rem; line-height: 1.55; }
+.course-facts p { display: flex; white-space: nowrap; }
+.course-facts b { font-weight: 500; color: var(--ct); }
+.course-facts p > * + *::before { content: "·"; margin: 0 6px; color: var(--faint); font-weight: 400; }
+.price { flex: none; font-size: 1.3rem; line-height: 1.1; font-weight: 500; white-space: nowrap; }
+.price.own { font-size: .95rem; line-height: 1.5; color: var(--ct); }
+.course .course-bar { position: absolute; top: 7px; left: 0; right: 0; height: 4px; border-radius: 4px; overflow: hidden; background: var(--well); }
+.course .course-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+/* ছবির ওপর থাকলে কাচের মতো শান্ত, জমা হলে সাদার ওপর ভরা হৃদয় */
+.heart[aria-pressed="true"] { color: var(--heart, #e0246f); }
+.heart[aria-pressed="true"] svg { animation: beat .3s cubic-bezier(.2, .8, .2, 1); }
+@keyframes beat { from { transform: scale(.6); } 60% { transform: scale(1.18); } }
+.save { position: absolute; z-index: 1; top: 14px; right: 14px; width: 40px; height: 40px; }
+@media (hover: hover) {
+  .course:hover { transform: translateY(-3px); box-shadow: var(--hover); }
+  .course:hover .scene { scale: 1.04; }
+}
+.course:has(h3 a:active) { transform: none; }
+/* ভরাট কার্ডটা যেন পাশের কোর্সের চেয়ে লম্বা না হয়; সরু ঘরে বাছাই থাকলে ছবিটা পেছনে আবছা হয়ে যায় */
+.courses > .rest .hero-art { min-height: 90px; }
+@container (max-width: 419px) {
+  .rest:has(.choices) > .hero-art { position: absolute; inset: 40% 20px 16px; min-height: 0; }
+  .rest:has(.choices) > .scene { filter: opacity(.35); }
+  .rest > .choices { margin-top: auto; }
+}
+
+@media (min-width: 620px) {
+  .course .save { background: rgb(8 10 18 / .36); border-color: rgb(255 255 255 / .2); color: #fff; }
+  .course .save:hover { background: rgb(8 10 18 / .6); border-color: rgb(255 255 255 / .45); }
+  .course .save[aria-pressed="true"] { background: #fff; border-color: #fff; color: #e0246f; }
+  .course .save:focus-visible { outline-color: #fff; outline-offset: -4px; }
+}
 @media (min-width: 1000px) and (max-width: 1239px) {
   .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .few > :nth-child(4):last-child, .few > :nth-child(n + 7) { display: none; }
 }
-@media (max-width: 619px) {
-  .courses { grid-template-columns: minmax(0, 1fr); }
-  .few > :nth-child(n + 5) { display: none; }
-}
-.price { font-size: 1.25rem; font-weight: 500; }
-.save { position: absolute; z-index: 1; top: 16px; right: 16px; background: var(--sf); border-color: var(--edge); width: 40px; height: 40px; box-shadow: var(--pop); }
-.save[aria-pressed="true"] { color: var(--heart, #e0246f); }
-@media screen {
-  [data-theme="dark"] .save { background: rgb(20 24 35 / .82); }
-}
 @media (min-width: 620px) and (max-width: 999px) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ফোনে কার্ড হয় সারি: বাঁয়ে ছবি, ডানে লেখা, হৃদয়টা ডান কোণে */
+@media (max-width: 619px) {
+  .courses { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .few > :nth-child(n + 5) { display: none; }
+  .course { flex-direction: row; padding: 7px; border-radius: 20px; min-height: 119px; }
+  .course .thumb { flex: none; width: 116px; aspect-ratio: auto; border-radius: 14px; }
+  .course .in { padding: 2px 6px 1px 13px; }
+  .course h3 { font-size: 1.1rem; line-height: 1.45rem; }
+  /* দুই লাইনের জায়গা: নাম দুই লাইন হলে ছোট বর্ণনাটা আপনিই ঢাকা পড়ে */
+  .course-name { height: 2.9rem; overflow: hidden; }
+  .course-name p { margin: 0; font-size: .9rem; line-height: 1.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .course .course-foot { display: contents; }
+  /* এক লাইনে যেটুকু ধরে সেটুকুই থাকে, বাকিটা পরের লাইনে গিয়ে লুকায় */
+  .course-facts { display: flex; flex-wrap: wrap; height: 1.55em; overflow: hidden; margin-top: 2px; white-space: nowrap; font-size: .88rem; }
+  .course-facts p { display: contents; }
+  .course-facts b { display: none; }
+  .course-facts b + span::before { content: none !important; }
+  .course-facts .haslab { order: 1; }
+  .course-facts p + p > :first-child::before { content: "·"; margin: 0 6px; color: var(--faint); }
+  .course .price { margin-top: auto; padding: 4px 0 2px; font-size: 1.15rem; }
+  .course .price.own { padding: 0 0 3px; font-size: .95rem; line-height: 1.3; }
+  .course .course-bar { position: static; order: 1; flex: none; width: calc(100% - 44px); margin-bottom: 3px; }
+  .course .save { top: auto; right: 5px; bottom: 5px; width: 42px; height: 42px; border-color: transparent; background: none; color: var(--faint); }
+  .course .save[aria-pressed="true"] { color: var(--heart, #e0246f); }
+  .courses > .rest { min-height: 0; border-radius: 20px; padding: 20px; }
+}
+
+/* ---------- হোমের কোর্স ---------- */
+/* বর্ণনা এক লাইনেই থাকে, যাতে বিষয় বদলালে অংশের উচ্চতা না নড়ে */
+.crs .course-name p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crs .rest { min-height: 0; padding: 22px; }
+.crs .rest h3 { font-size: 1.3rem; }
+@media (max-width: 1239px) { .crs :is(.wide-only, .rest) { display: none; } }
+@media (max-width: 619px) { .crs .not-phone { display: none; } }
+.crs .all { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; margin-top: var(--gap); border-radius: 18px; border: 1.5px solid var(--line); font-weight: 500; transition: background .15s, border-color .15s; }
+.crs .all svg { transition: transform .2s; }
+.crs .all:hover { background: var(--sf); border-color: var(--line2); }
+.crs .all:hover svg { transform: translateX(4px); }
+@media (max-width: 760px) {
+  /* পাঁচটা বোতামই ৩৬০px-এ আঁটে, পাশে টানতে হয় না */
+  :is(.crs, .filters) .seg { display: flex; width: 100%; }
+  :is(.crs, .filters) .seg button { flex: 1 1 auto; min-height: 40px; padding: 6px 4px; font-size: .92rem; }
+  .crs .all { min-height: 48px; margin-top: 10px; border-radius: 14px; }
+}

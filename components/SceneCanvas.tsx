@@ -3,12 +3,12 @@ import { useEffect, useRef } from "react";
 import type { Stage } from "@/lib/draw";
 import { drawScene, START } from "@/lib/scenes";
 
-// তালিকার পাতায় অনেক কার্ড একসঙ্গে প্রথমবার আঁকলে পাতা আটকে যায়, তাই ফাঁকে ফাঁকে একটা একটা করে আঁকে
+// তালিকার পাতায় অনেক কার্ড একসঙ্গে প্রথমবার আঁকলে পাতা আটকে যায়, তাই ফাঁকে ফাঁকে একটা একটা করে আঁকে; পর্দায় যেগুলো আছে সেগুলো আগে
 const queue: (() => void)[] = [];
 let busy = false;
 const idle = (f: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 200 }) : setTimeout(f, 16));
 const step = () => { const f = queue.shift(); if (!f) { busy = false; return; } f(); idle(step); };
-const later = (f: () => void) => { queue.push(f); if (!busy) { busy = true; idle(step); } };
+const later = (f: () => void, first: boolean) => { if (first) queue.unshift(f); else queue.push(f); if (!busy) { busy = true; idle(step); } };
 
 /** হিরোর পেছনে পুরোটা জুড়ে ক্যানভাস। দৃশ্যের কেন্দ্র বসে একই হিরোর ভেতরের .hero-art ঘরে।
  *  calm: ছোট কার্ডের জন্য। স্থির থাকে, মাউস বা ফোকাস এলে চলে; টাচ পর্দায় কার্ডটা পুরো সামনে এলে চলে।
@@ -33,7 +33,7 @@ export function SceneCanvas({ scene, calm = false }: { scene: string; calm?: boo
       const z = calm ? Math.min(1, s / 130) : 1;
       Object.assign(f, { w: b.width / z, h: b.height / z, x: (a.left - b.left + a.width / 2) / z, y: (a.top - b.top + a.height / 2) / z, s: s / z, zoom: z });
       el.width = Math.round(b.width * d); el.height = Math.round(b.height * d); c.setTransform(d * z, 0, 0, d * z, 0, 0);
-      if (fresh && calm) later(() => { fresh = false; paint(); }); else paint();
+      if (fresh && calm) later(() => { fresh = false; paint(); }, b.top < innerHeight && b.bottom > 0); else paint();
     };
     const tick = (now: number) => {
       const real = Math.max(0, now - last) / 1000, dt = Math.min(0.05, real); last = now;

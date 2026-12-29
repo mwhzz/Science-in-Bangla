@@ -1,17 +1,53 @@
 /* ---------- হোমের ল্যাব ---------- */
-.labtabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-.labtab { position: relative; isolation: isolate; overflow: hidden; color: #fff; border-radius: 20px; min-height: 104px; padding: 14px 18px; display: flex; flex-direction: column; justify-content: end; align-items: flex-start; text-align: left; box-shadow: var(--lift); transition: transform .2s; }
-.labtab:hover { transform: translateY(-3px); }
-.labtab::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, rgb(0 0 0 / .72), transparent 80%); }
-.labtab[aria-pressed="true"] { outline: 3px solid var(--c); outline-offset: 3px; }
-.labtab:focus-visible { outline: 3px solid var(--ink); }
-.labtab .hero-art { position: absolute; inset: 4px 8px 4px 48%; min-height: 0; }
-.labtab strong { font-weight: 500; font-size: 1.12rem; line-height: 1.35; max-width: 8em; }
-.labtab small { font-size: .85rem; color: rgb(255 255 255 / .86); }
-@media (max-width: 1000px) {
-  .labtabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+/* একটাই অন্ধকার ঘর: বাঁয়ে চারটা ল্যাবের সুইচ, পাশে মঞ্চ। উচ্চতা বাঁধা, তাই ল্যাব বদলালে পাতা নড়ে না */
+.hlab-box { --h: 644px; --rail: 248px; position: relative; isolation: isolate; overflow: hidden; color: #fff; border-radius: 30px; display: grid; grid-template: minmax(0, 1fr) / var(--rail) minmax(0, 1fr); height: var(--h); box-shadow: 0 1px 0 rgb(255 255 255 / .2) inset, 0 30px 60px -42px rgb(20 10 24 / .7); }
+.hlab-rail { grid-area: 1 / 1; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 16px 0 16px 16px; min-height: 0; }
+.labtabs { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+.labtab { position: relative; isolation: isolate; overflow: hidden; color: #fff; border-radius: 18px; min-width: 0; padding: 12px 16px; display: flex; flex-direction: column; justify-content: end; align-items: flex-start; text-align: left; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); transition: box-shadow .2s, background .2s, color .2s; }
+.labtab::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, rgb(0 0 0 / .8) 12%, rgb(0 0 0 / .28)); transition: opacity .25s; }
+.labtab:hover::after { opacity: .72; } .labtab:hover { box-shadow: 0 0 0 1.5px rgb(255 255 255 / .55); } .labtab:active { transform: scale(.985); }
+.labtab .hero-art { position: absolute; inset: 6px 6px 6px 50%; min-height: 0; }
+.labtab small { font-size: .86rem; line-height: 1.4; color: rgb(255 255 255 / .84); }
+.labtab strong { font-weight: 500; font-size: 1.14rem; line-height: 1.32; }
+.labtab .blurb { display: none; }
+.hlab-box :focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; }
+.hlab-full { flex: none; min-height: 46px; padding: 8px 16px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 500; background: rgb(9 7 14 / .42); border: 1px solid rgb(255 255 255 / .18); transition: background .15s; }
+.hlab-full:hover { background: rgb(255 255 255 / .16); } .hlab-full svg { transition: transform .2s; } .hlab-full:hover svg { transform: translateX(3px); }
+.hlab-stage { grid-area: 1 / 2; min-width: 0; min-height: 0; display: grid; }
+
+/* চওড়া পর্দা: আসল ল্যাব। বাছা সুইচটা আলো হয়ে জ্বলে, তাতে লেখা থাকে কী করতে হবে */
+@media (min-width: 1000px) {
+  .hlab-card { display: none; }
+  .labtab[aria-pressed="true"] { background: #fff; color: #14101c; justify-content: center; }
+  .labtab[aria-pressed="true"]::after, .labtab[aria-pressed="true"] > :is(.hero-bg, .scene) { visibility: hidden; } .labtab[aria-pressed="true"] small { color: #6b6775; }
+  .labtab[aria-pressed="true"] .blurb { display: block; margin-top: 3px; font-size: .92rem; line-height: 1.45; color: #4b4855; }
+  /* মঞ্চের বাঁ ধার মিলিয়ে যায়, তাই মেঝে আর আকাশ সুইচের পাশে কাটা দেখায় না */
+  .hlab-stage .lab-view { mask-image: linear-gradient(90deg, transparent, #000 64px); }
+  .hlab-stage .labbox { height: 100%; }
+  .hlab-stage .lab { height: 100%; min-height: 0; border-radius: 0; box-shadow: none; grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto; } .hlab-stage .lab .hero-bg { display: none; }
+  .hlab-stage .lab > .hero-art { height: auto; min-height: 0; margin: 16px 8px 16px 20px; }
+  .hlab-stage .lab .goals ul { grid-template-columns: minmax(0, 1fr); }
+  .hlab-stage .lab .ctrl { width: 398px; margin: 16px; padding: 20px 22px; zoom: .95; }
+}
+@media (min-width: 1000px) and (max-height: 820px) { .hlab-box { --h: 572px; } .hlab-stage .lab .ctrl { zoom: .86; } .labtab[aria-pressed="true"] small { display: none; } }
+@media (min-width: 1000px) and (max-width: 1180px) { .hlab-box { --rail: 204px; } .labtab { padding: 10px 12px; } }
+.hlab-wait { place-self: center; color: rgb(255 255 255 / .8); animation: hlab-in .3s .5s both; } @keyframes hlab-in { from { opacity: 0; } }
+
+/* ট্যাবলেট ও ফোন: ল্যাবের জীবন্ত ছবি, চালাতে নিজের পাতায় */
+@media (max-width: 999px) {
+  .hlab-box { --h: 460px; --rail: 232px; } .hlab-stage { grid-column: 1 / -1; } .hlab-full { display: none; } .hlab-rail { padding-bottom: 16px; }
+  .labtab[aria-pressed="true"] { box-shadow: 0 0 0 2.5px #fff; } .labtab[aria-pressed="true"]::after { opacity: .6; }
+  .hlab-card { position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; align-items: end; gap: 10px 16px; padding: 16px 20px 20px calc(var(--rail) + 20px); }
+  .hlab-card::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .72) 62%); }
+  .hlab-card .hero-art { grid-column: 1 / -1; align-self: stretch; min-height: 0; }
+  .hlab-card h3 { font-size: 1.32rem; } .hlab-card p { font-size: 1rem; line-height: 1.5; min-height: 3em; text-wrap: pretty; color: rgb(255 255 255 / .9); }
+  .hlab-card .btn::after { content: ""; position: absolute; inset: 0; }
 }
 @media (max-width: 760px) {
-  .labtab { min-height: 92px; padding: 11px 13px; }
-  .labtab strong { font-size: 1.02rem; }
+  .hlab-box { --h: auto; border-radius: 24px; grid-template: auto auto / minmax(0, 1fr); }
+  .hlab-rail { grid-area: 1 / 1; padding: 8px 8px 0; } .labtabs { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 98px; gap: 7px; }
+  .labtab { padding: 6px 7px 7px; border-radius: 16px; align-items: stretch; justify-content: start; padding-top: 55px; text-align: center; } .labtab::after { background: linear-gradient(transparent 34%, rgb(0 0 0 / .78) 62%); }
+  .labtab small { display: none; } .labtab strong { font-size: .86rem; line-height: 1.3; } .labtab .hero-art { inset: 5px 5px 46px; }
+  .hlab-stage { grid-area: 1 / 1 / 3 / 2; } .hlab-card { padding: 112px 14px 14px; grid-template-rows: 160px auto; }
 }
+@media (max-width: 380px) { .hlab-card { column-gap: 10px; } .hlab-card p { font-size: .94rem; } .hlab-card .btn { padding-inline: 14px; } }

@@ -1,17 +1,59 @@
 /* ---------- বিষয়ের কার্ড ---------- */
-.subject { padding: 8px 8px 18px; display: flex; flex-direction: column; gap: 16px; }
-.subject .glow { display: block; border-radius: 18px; padding: 0 18px 16px; }
-.subject .glow h3 { font-size: 1.6rem; }
-.subject .glow > span:last-child { opacity: .95; }
-.subject .hero-art { display: block; height: 176px; min-height: 0; margin: 10px -12px 6px; }
-.subject .glow::after { content: ""; position: absolute; inset: 55% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .4)); }
+.grid:has(> .subject) { gap: var(--gap); }
+.subject { --row: 40px; grid-column: span 6; padding: 8px; display: flex; flex-direction: column; }
+.subject .glow { display: flex; flex-direction: column; border-radius: 17px; padding: 0 18px 15px; }
+.subject .hero-art { flex: 1; min-height: 160px; margin: 12px -10px 8px; }
+.subject .glow::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .5)); }
 .subject .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
-.subject .glow:hover .scene { scale: 1.04; }
-.topics { display: flex; flex-wrap: wrap; gap: 6px; }
-.subject .topics, .subject .more { margin: 0 10px; }
-.subject .more { margin-top: auto; align-self: start; color: var(--ct); }
-.topics a { display: inline-block; padding: 3px 11px; border-radius: 9px; background: var(--chip); font-size: .93rem; transition: background .15s; }
+.subject:hover .scene { scale: 1.03; }
+.subject h3 { font-size: 1.5rem; line-height: 1.25; padding-right: 44px; }
+.subject .n { font-size: .98rem; line-height: 1.5; padding-right: 44px; opacity: .92; } .subject .n span { white-space: nowrap; }
+/* তীরটা বলে দেয় ছবিটাই মূল লিংক */
+.subject .go { position: absolute; right: 14px; bottom: 16px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .16); transition: background .2s, color .2s; }
+.subject .glow:hover .go { background: #fff; color: #14161c; }
+.subject .glow:active .go { scale: .94; }
+/* পরিচিতি এক বা দুই লাইন যাই হোক, পাশাপাশি কার্ডের তালিকা একই উচ্চতায় শুরু হয় */
+.subject .in { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 4px 0; }
+.subject .in p { padding: 8px 10px 10px; color: var(--mute); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+
+/* শাখা: দুই কলামের তালিকা, সারির মাঝে সরু দাগ */
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+.topics li { position: relative; }
+.topics li::before { content: ""; position: absolute; inset: 0 10px auto; border-top: 1px solid var(--line); }
+.topics a { display: flex; align-items: center; min-height: var(--row); padding: 4px 10px; border-radius: 10px; font-size: .97rem; line-height: 1.35; transition: background .15s, color .15s; }
 .topics a:hover { background: var(--cs); color: var(--ct); }
+.topics a:active { background: color-mix(in srgb, var(--c) 24%, var(--cs)); }
+.topics a:focus-visible { outline-offset: -2px; }
+.topics .all a { gap: 6px; font-weight: 500; color: var(--ct); }
+.topics .all svg { transition: translate .2s; } .topics .all a:hover svg { translate: 3px 0; }
+.subject:not([data-brief]) .topics li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.subject[data-brief] .topics { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } .subject[data-brief] .topics a { padding-inline: 8px; } .subject[data-brief] .topics li::before { inset-inline: 8px; }
+.subject[data-brief] .topics li:nth-child(-n + 2)::before { display: none; }
+
+@media (min-width: 1000px) { .subject[data-brief] { grid-column: span 3; } .subject[data-brief] .hero-art { min-height: 178px; } }
+/* চওড়া পর্দায় পুরো রূপ: বাঁয়ে ছবি, ডানে শাখা */
+@media (min-width: 1240px) {
+  .subject:not([data-brief]) { flex-direction: row; }
+  .subject:not([data-brief]) .glow { width: 42%; flex: none; }
+  .subject:not([data-brief]) .in { flex: 1; min-width: 0; padding: 8px 4px 4px 10px; }
+}
+/* সরু কার্ড: এক কলাম, তিনটা শাখা আর ‘সব শাখা’ */
+@media (min-width: 1000px) and (max-width: 1339px), (max-width: 760px) {
+  .subject[data-brief] .topics { grid-template-columns: minmax(0, 1fr); }
+  .subject[data-brief] li:is(:nth-child(4), :nth-child(5)) { display: none; }
+  .subject[data-brief] .topics li:nth-child(2)::before { display: block; }
+}
+@media (max-width: 760px) {
+  .grid:has(> .subject[data-brief]) { gap: 10px; }
+  .subject { padding: 6px; } .subject .glow { border-radius: 15px; }
+  .subject[data-brief] .glow { padding: 0 12px 10px; }
+  .subject[data-brief] .hero-art { min-height: 92px; margin: 8px -6px 4px; }
+  .subject[data-brief] h3 { font-size: 1.25rem; } .subject[data-brief] .n { font-size: .9rem; }
+  .subject[data-brief] :is(h3, .n) { padding-right: 0; } .subject[data-brief] .go { display: none; }
+  .subject .in { padding: 4px 0 0; } .subject[data-brief] .topics a { font-size: .94rem; }
+}
+@media (max-width: 619px) { .subject:not([data-brief]) { grid-column: span 12; } .subject:not([data-brief]) .hero-art { min-height: 100px; } }
+@media (prefers-reduced-motion: reduce) { .subject :is(.scene, .go, .topics a, svg) { transition: none; } .subject:hover .scene { scale: none; } }
 @media screen {
   [data-theme="dark"] .subject .glow { box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset; }
   [data-theme="dark"] .subject { background: radial-gradient(120% 60% at 50% 30%, color-mix(in srgb, var(--c) 15%, transparent), transparent 75%), linear-gradient(var(--card-top), var(--card)); }

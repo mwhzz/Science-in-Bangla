@@ -1,22 +1,31 @@
 import Link from "next/link";
 import { COURSES } from "@/content";
 import { bn } from "@/lib/format";
-import type { Subject } from "@/lib/site";
+import { LABS, type Subject } from "@/lib/site";
 import { Icon } from "./Icon";
 import { SceneCanvas } from "./SceneCanvas";
 
-export function SubjectCard({ subject }: { subject: Subject }) {
-  const n = COURSES.filter((c) => c.subject === subject.id).length;
+/** brief: হোমের ছোট রূপ, কয়েকটা শাখা আর ‘সব শাখা’। না দিলে সব শাখা দেখায় */
+export function SubjectCard({ subject, brief = false }: { subject: Subject; brief?: boolean }) {
+  const { id, name, topics } = subject, href = `/subjects/${id}/`;
+  const courses = COURSES.filter((c) => c.subject === id).length, labs = LABS.filter((l) => l.subject === id).length;
   return (
-    <article className={`card subject c3 s-${subject.id}`}>
-      <Link href={`/subjects/${subject.id}/`} className="glow">
-        <span className={`hero-bg bg-${subject.id}`} data-now />
-        <SceneCanvas scene={subject.id} calm />
+    <article className={`card subject s-${id}`} data-brief={brief || undefined}>
+      <Link href={href} className="glow">
+        <span className={`hero-bg bg-${id}`} data-now />
+        <SceneCanvas scene={id} calm />
         <span className="hero-art" />
-        <h3>{subject.name}</h3><span>{subject.en}</span>
+        <h3>{name}</h3>
+        <span className="n"><span>{bn(courses)}টি কোর্স,</span> <span>{bn(labs)}টি ল্যাব</span></span>
+        <i className="go"><Icon name="arrow" /></i>
       </Link>
-      <ul className="topics">{subject.topics.map((t) => <li key={t.id}><Link href={`/subjects/${subject.id}/#${t.id}`}>{t.name}</Link></li>)}</ul>
-      <Link className="link more" href={`/subjects/${subject.id}/`}>{bn(n)}টি কোর্স দেখো<Icon name="arrow" /></Link>
+      <div className="in">
+        {!brief && <p>{subject.blurb}</p>}
+        <ul className="topics" aria-label={`${name}: শাখা`}>
+          {(brief ? topics.slice(0, 5) : topics).map((t) => <li key={t.id}><Link href={`${href}#${t.id}`}>{t.name}</Link></li>)}
+          {brief && <li className="all"><Link href={href}><span className="sr">{name}: </span>সব {bn(topics.length)}টি শাখা<Icon name="arrow" /></Link></li>}
+        </ul>
+      </div>
     </article>
   );
 }
