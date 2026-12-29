@@ -10,6 +10,7 @@ import { makePendulum } from "./pendulum";
 import { makePh, THINGS } from "./ph";
 import { makeRocket, type RocketP } from "./rocket";
 import { makeSatellite } from "./satellite";
+import { makeSignal, type SignalP } from "./signal";
 import { tile } from "./sim";
 import { makeBox } from "./box";
 import { makeGalton } from "./galton";
@@ -35,6 +36,7 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
   "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
   "lab-fourier": tile<FourierP>(makeFourier, (t) => { const at = 1 + (Math.floor(t / 1.6) % 6); return { step: "join", mix: series("square", at), shape: "square", at, seen: [], run: true, set: no }; }, 1.04, 0),
+  "lab-signal": tile<SignalP>(makeSignal, (t) => ({ step: "sample", at: [6, 9, 11, 16][Math.floor(t / 1.8) % 4], f: 4, noise: 0, run: true }), 1.04, 0),
   "lab-satellite": tile(makeSatellite, (t) => ({ on: true, brake: 14, kick: Math.floor(t / 6), tell: no }), 1.02, -0.07),
   "lab-scale": tile(makeScale, (t) => { const k = Math.min(3, Math.floor(t % 7)), one = t % 7 > 4 && t % 7 < 5; return { a: 1, b: 3 - k, c: 10 - k + (one && k < 3 ? 1 : 0), x: 7, take: no }; }, 1.02, 0.02),
   "lab-tea": tile<TeaP>(makeTea, (t) => ({ t: Math.min(60, (t * 7) % 75), run: false, cup: "open", tell: no, hold: no, end: no }), 1.3, 0.12),
