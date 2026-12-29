@@ -13,6 +13,7 @@ import { makeSatellite } from "./satellite";
 import { makeSignal, type SignalP } from "./signal";
 import { makeDoppler, type DopplerP } from "./doppler";
 import { makeClock, type TimeP } from "./clock";
+import { makeQuanta, type QuantaP } from "./quanta";
 import { makeMotion, type MotionP } from "./motion";
 import { makeForce, type ForceP } from "./force";
 import { makeFlight, type FlightP } from "./flight";
@@ -56,6 +57,7 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-thrust": tile<ThrustP>(makeThrust, () => ({ step: "lift", at: 2600, pick: 1, run: true, set: no }), 1.2, 0),
   "lab-magnet": tile<MagnetP>(makeMagnet, () => ({ step: "shake", at: 1.5, n: 400, metal: 2, run: true, kick: 0, hold: no, tell: no }), 1.12, -0.04),
   "lab-clock": tile<TimeP>(makeClock, () => ({ step: "tick", at: 80, pick: 0, run: true }), 1.5, 0),
+  "lab-quanta": tile<QuantaP>(makeQuanta, () => ({ step: "slits", at: 160, pick: 0, run: true, set: no }), 1.2, 0),
   "lab-coord": tile<CoordP>(makeCoord, (t) => { const [x, y] = [[3, 2], [-3, 3], [-2, -3], [4, -2]][Math.floor(t / 2.4) % 4]; return { step: "place", x, y, isle: ISLES[0], lost: LOST[0], set: no }; }, 1.15, 0),
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
   "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
