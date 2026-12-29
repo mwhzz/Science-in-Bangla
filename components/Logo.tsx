@@ -14,7 +14,7 @@ export function Mark({ size = 46 }: { size?: number }) {
   return (
     <svg className="mark-svg" width={size} height={size} viewBox="0 0 216 216" aria-hidden="true">
       <defs>
-        <linearGradient id={id + "k"} x1="0" y1="0" x2="60" y2="100" gradientUnits="userSpaceOnUse"><stop stopColor="#3b4358" /><stop offset=".5" stopColor="#161a26" /><stop offset="1" stopColor="#07080d" /></linearGradient>
+        <linearGradient id={id + "k"} x1="0" y1="0" x2="60" y2="100" gradientUnits="userSpaceOnUse"><stop stopColor="var(--ink-a)" /><stop offset=".5" stopColor="var(--ink-b)" /><stop offset="1" stopColor="var(--ink-c)" /></linearGradient>
         {grad("m", "#7cc4ff", "#1f6bff", "#2413b8")}{grad("c", "#ff9cc8", "#ee2a86", "#8a0757")}{grad("b", "#c3ee6a", "#22ad3a", "#03592f")}
         <radialGradient id={id + "p"} cx=".34" cy=".28" r=".8"><stop stopColor="#fff3d6" /><stop offset=".2" stopColor="#ffc45c" /><stop offset=".58" stopColor="#f97a10" /><stop offset="1" stopColor="#b82c00" /></radialGradient>
       </defs>

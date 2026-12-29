@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
 import { SITE, SUBJECTS } from "@/lib/site";
 import { rich } from "@/lib/tex";
+import { PAGE, THEME_SCRIPT } from "@/lib/theme";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
@@ -16,11 +17,12 @@ export const metadata: Metadata = {
   description: SITE.description,
   openGraph: { title: SITE.name, description: SITE.description, locale: "bn_BD", type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#f4f5f7" };
+export const viewport: Viewport = { themeColor: PAGE.light };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={font.variable}>
+    <html lang="bn" className={font.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <div className="frame">
           <Nav />

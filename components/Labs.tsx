@@ -21,7 +21,7 @@ function PhLab() {
     <div className="lab">
       <div className="view">
         <svg viewBox="0 0 320 260" role="img" aria-label={`${n}, pH ${bn(v)}`}>
-          <path d="M96 40v166a20 20 0 0 0 20 20h88a20 20 0 0 0 20-20V40" fill="#fff" />
+          <path d="M96 40v166a20 20 0 0 0 20 20h88a20 20 0 0 0 20-20V40" fill="var(--sf)" />
           <path d="M100 104q30 -9 60 0t60 0v102a16 16 0 0 1-16 16h-88a16 16 0 0 1-16-16z" style={{ fill: col, transition: "fill .5s" }} />
           <g fill="#fff" opacity=".55"><circle cx="130" cy="180" r="6" /><circle cx="150" cy="150" r="4" /><circle cx="186" cy="190" r="8" /><circle cx="196" cy="140" r="4" /></g>
           <path d="M88 40h12v166a16 16 0 0 0 16 16h88a16 16 0 0 0 16-16V40h12" fill="none" stroke="#9aa0ab" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
@@ -51,7 +51,7 @@ function PendulumLab() {
           <path d="M110 18h100" stroke="var(--ink)" strokeWidth="6" strokeLinecap="round" />
           <path d="M160 20V262" stroke="var(--c)" strokeWidth="1.5" strokeDasharray="4 6" opacity=".6" />
           <g className="swing" key={`${w}`} style={{ "--t": `${T / 2}s`, animationPlayState: run ? "running" : "paused" } as React.CSSProperties}>
-            <path d={`M160 20V${y}`} stroke="#55575e" strokeWidth="2.5" /><circle cx="160" cy={y} r="19" fill="var(--c)" /><circle cx="153" cy={y - 7} r="5" fill="#fff" opacity=".6" />
+            <path d={`M160 20V${y}`} stroke="var(--mute)" strokeWidth="2.5" /><circle cx="160" cy={y} r="19" fill="var(--c)" /><circle cx="153" cy={y - 7} r="5" fill="#fff" opacity=".6" />
           </g>
         </svg>
       </div>
@@ -82,7 +82,7 @@ function FractionLab() {
           <circle cx="160" cy="130" r="122" fill="#e0a458" />
           {Array.from({ length: d }, (_, k) => { const a = (k / d) * 2 * Math.PI - Math.PI / 2, b = ((k + 1) / d) * 2 * Math.PI - Math.PI / 2, m = (a + b) / 2, hit = on.includes(k);
             return <g key={k}><path className="slice" role="button" tabIndex={0} aria-pressed={hit} aria-label={`টুকরো ${bn(k + 1)}`} onClick={() => flip(k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(k); } }}
-              d={`M160 130L${p(a)}A112 112 0 0 1 ${p(b)}Z`} fill={hit ? "var(--c)" : "#ffe08a"} stroke="#fff" strokeWidth="4" strokeLinejoin="round" />
+              d={`M160 130L${p(a)}A112 112 0 0 1 ${p(b)}Z`} fill={hit ? "var(--c)" : "#ffe08a"} stroke="var(--halo)" strokeWidth="4" strokeLinejoin="round" />
               <circle cx={(160 + 74 * Math.cos(m)).toFixed(2)} cy={(130 + 74 * Math.sin(m)).toFixed(2)} r="8" fill={hit ? "#fff" : "#dd4a22"} opacity=".85" pointerEvents="none" /></g>; })}
         </svg>
       </div>

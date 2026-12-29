@@ -15,13 +15,13 @@ export function Art({ name }: { name: string }) {
       <circle cx="152" cy="92" r="60" fill={cs} />
       {[0, 1, 2, 3, 4, 5].map((k) => { const a = (k * 60 * Math.PI) / 180, b = ((k + 1) * 60 * Math.PI) / 180, o = k === 5 ? 14 : 0, m = (a + b) / 2;
         const X = 152 + o * Math.cos(m), Y = 92 + o * Math.sin(m), f = (v: number) => v.toFixed(1);
-        return <path key={k} d={`M${f(X)} ${f(Y)}L${f(X + 58 * Math.cos(a))} ${f(Y + 58 * Math.sin(a))}A58 58 0 0 1 ${f(X + 58 * Math.cos(b))} ${f(Y + 58 * Math.sin(b))}Z`} fill={k === 5 ? G : H} stroke="#fff" strokeWidth="3" />; })}</>,
+        return <path key={k} d={`M${f(X)} ${f(Y)}L${f(X + 58 * Math.cos(a))} ${f(Y + 58 * Math.sin(a))}A58 58 0 0 1 ${f(X + 58 * Math.cos(b))} ${f(Y + 58 * Math.sin(b))}Z`} fill={k === 5 ? G : H} stroke="var(--halo)" strokeWidth="3" />; })}</>,
     balance: <>
       <path d="M160 48v92M124 142h72" stroke={c2} strokeWidth="5" strokeLinecap="round" />
       <path d="M84 62L236 62" stroke={c} strokeWidth="5" strokeLinecap="round" /><circle cx="160" cy="50" r="8" fill={G} />
       <path d="M84 62l-26 44h52zM236 62l-26 44h52z" {...line} strokeWidth="1.5" />
       <path d="M54 106h60a30 20 0 0 1-60 0zM206 106h60a30 20 0 0 1-60 0z" fill={G} />
-      <rect x="66" y="80" width="26" height="26" rx="6" fill={H} /><text x="79" y="99" textAnchor="middle" fontSize="19" fontStyle="italic" fill={c2} fontFamily="Georgia,serif">x</text>
+      <rect x="66" y="80" width="26" height="26" rx="6" fill={H} /><text x="79" y="99" textAnchor="middle" fontSize="19" fontStyle="italic" fill="var(--x, var(--c2))" fontFamily="Georgia,serif">x</text>
       {[0, 1, 2].map((k) => <circle key={k} cx={222 + k * 14} cy="99" r="7" fill={k === 1 ? c : cs} />)}</>,
     triangle: <>
       <path d="M70 140L250 140L250 44Z" fill={H} /><path d="M70 140L250 140L250 44Z" {...line} strokeWidth="3" strokeLinejoin="round" />
@@ -30,7 +30,7 @@ export function Art({ name }: { name: string }) {
     curve: <>
       <path d="M70 34v112h190" stroke={cs} strokeWidth="3" fill="none" />
       <path d="M74 140C140 138 176 118 244 42L244 144L74 144Z" fill={H} /><path d="M74 140C140 138 176 118 244 42" {...line} strokeWidth="4" strokeLinecap="round" />
-      <path d="M112 152L244 66" stroke={c2} strokeWidth="2" strokeDasharray="5 5" /><circle cx="178" cy="109" r="8" fill={G} stroke="#fff" strokeWidth="3" /></>,
+      <path d="M112 152L244 66" stroke={c2} strokeWidth="2" strokeDasharray="5 5" /><circle cx="178" cy="109" r="8" fill={G} stroke="var(--halo)" strokeWidth="3" /></>,
     primes: <>{Array.from({ length: 60 }, (_, i) => { const n = i + 1; const p = n > 1 && ![2, 3, 5, 7].some((d) => n !== d && n % d === 0);
       return <rect key={n} x={57 + (i % 12) * 17.5} y={46 + Math.floor(i / 12) * 19} width="13" height="13" rx="4.5" fill={p ? G : cs} />; })}</>,
     daynight: <>
@@ -48,8 +48,8 @@ export function Art({ name }: { name: string }) {
       <path d="M170 50h34m-9-7l9 7-9 7" {...line} stroke={c2} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>,
     quantum: <>
       <path d="M36 90C56 90 60 78 72 78S88 108 102 108 116 50 132 50 146 136 160 136 176 44 190 44 206 116 220 116 234 80 246 80 262 90 284 90" {...line} strokeWidth="4" />
-      <path d="M36 90C90 88 116 26 160 26S230 88 284 90C230 92 204 154 160 154S90 92 36 90Z" fill={H} opacity=".45" /><circle cx="160" cy="90" r="11" fill={G} stroke="#fff" strokeWidth="3" /></>,
-    colors: <g style={{ mixBlendMode: "multiply" }}><circle cx="136" cy="74" r="40" fill={c} opacity=".85" /><circle cx="184" cy="74" r="40" fill="#ffb81f" opacity=".85" /><circle cx="160" cy="114" r="40" fill="#1f7bff" opacity=".75" /></g>,
+      <path d="M36 90C90 88 116 26 160 26S230 88 284 90C230 92 204 154 160 154S90 92 36 90Z" fill={H} opacity=".45" /><circle cx="160" cy="90" r="11" fill={G} stroke="var(--halo)" strokeWidth="3" /></>,
+    colors: <g className="blend"><circle cx="136" cy="74" r="40" fill={c} opacity=".85" /><circle cx="184" cy="74" r="40" fill="#ffb81f" opacity=".85" /><circle cx="160" cy="114" r="40" fill="#1f7bff" opacity=".75" /></g>,
     atom: <>
       {[0, 60, 120].map((a) => <ellipse key={a} cx="160" cy="90" rx="86" ry="28" {...line} transform={`rotate(${a} 160 90)`} />)}
       <circle cx="152" cy="86" r="11" fill={G} /><circle cx="168" cy="86" r="11" fill={cs} stroke={c} /><circle cx="160" cy="99" r="11" fill={G} />
@@ -66,11 +66,11 @@ export function Art({ name }: { name: string }) {
       <ellipse cx="160" cy="126" rx="13" ry="9" fill={c2} /><path d="M160 134v18M154 133l-13 14M166 133l13 14" {...line} stroke={c2} strokeLinecap="round" /></>,
     heart: <>
       <path d="M160 140S100 106 100 70a31 31 0 0 1 60-12 31 31 0 0 1 60 12c0 36-60 70-60 70z" fill={G} />
-      <path d="M36 92h76l11-22 17 44 17-58 15 48 10-12h102" fill="none" stroke="#fff" strokeWidth="9" strokeLinejoin="round" /><path d="M36 92h76l11-22 17 44 17-58 15 48 10-12h102" {...line} stroke={c2} strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" /></>,
+      <path d="M36 92h76l11-22 17 44 17-58 15 48 10-12h102" fill="none" stroke="var(--halo)" strokeWidth="9" strokeLinejoin="round" /><path d="M36 92h76l11-22 17 44 17-58 15 48 10-12h102" {...line} stroke={c2} strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" /></>,
     cell: <>
       <path d="M160 30c56 0 92 24 92 60s-34 62-92 62-92-26-92-62 36-60 92-60z" fill={H} stroke={c} strokeWidth="4" />
-      <circle cx="146" cy="88" r="29" fill="#fff" /><circle cx="146" cy="88" r="25" fill={G} /><circle cx="152" cy="82" r="8" fill="#fff" opacity=".7" />
-      {[[210, 72, 25], [204, 118, -20], [98, 116, 30]].map(([x, y, r], i) => <g key={i} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 17} y={y - 9} width="34" height="18" rx="9" fill="#fff" stroke={c} strokeWidth="2.5" /><path d={`M${x - 9} ${y + 4}v-8M${x} ${y + 5}v-8M${x + 9} ${y + 4}v-8`} stroke={c} strokeWidth="2" /></g>)}</>,
+      <circle cx="146" cy="88" r="29" fill="var(--halo)" /><circle cx="146" cy="88" r="25" fill={G} /><circle cx="152" cy="82" r="8" fill="#fff" opacity=".7" />
+      {[[210, 72, 25], [204, 118, -20], [98, 116, 30]].map(([x, y, r], i) => <g key={i} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 17} y={y - 9} width="34" height="18" rx="9" fill="var(--halo)" stroke={c} strokeWidth="2.5" /><path d={`M${x - 9} ${y + 4}v-8M${x} ${y + 5}v-8M${x + 9} ${y + 4}v-8`} stroke={c} strokeWidth="2" /></g>)}</>,
     dna: <>{Array.from({ length: 15 }, (_, i) => { const x = 48 + i * 16, t = (i / 14) * Math.PI * 3, y1 = 90 + 38 * Math.sin(t), y2 = 90 - 38 * Math.sin(t), f = (v: number) => +v.toFixed(1);
       return <g key={i}><path d={`M${x} ${f(y1)}V${f(y2)}`} stroke={cs} strokeWidth="4" /><circle cx={x} cy={f(y1)} r="6.5" fill={G} /><circle cx={x} cy={f(y2)} r="6.5" fill={c} opacity=".45" /></g>; })}</>,
   };

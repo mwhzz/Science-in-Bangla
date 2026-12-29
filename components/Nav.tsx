@@ -5,6 +5,7 @@ import { bn } from "@/lib/format";
 import { useStore } from "@/lib/store";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 const ITEMS = [
   { href: "/", name: "হোম", icon: "home", match: ["/"] },
@@ -26,6 +27,7 @@ export function Nav() {
           {ITEMS.map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match) && "page"}>{i.name}</Link>)}
         </nav>
         <div className="tools">
+          <ThemeToggle />
           <Link href="/courses/" className="round" aria-label="কোর্স খোঁজো"><Icon name="search" /></Link>
           <Link href="/cart/" className="round" aria-label={`কার্ট, ${bn(cart.length)}টি কোর্স`}>
             <Icon name="cart" />{cart.length > 0 && <span className="badge">{bn(cart.length)}</span>}

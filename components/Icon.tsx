@@ -10,11 +10,14 @@ const P: Record<string, string> = {
   back: "M19 12H5M11 6l-6 6 6 6",
   check: "M5 12.5l4.5 4.5L19 7.5",
   play: "M8 5l11 7-11 7z",
+  pause: "M9 6v12M15 6v12",
   quiz: "M9 9.5a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1-1.5 2.1M12 17.5h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18",
   lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z",
   clock: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2",
   close: "M6 6l12 12M18 6L6 18",
   down: "M6 9l6 6 6-6",
+  moon: "M20 14.5A8.500 8.500 0 0 1 9.5 4a8.500 8.500 0 1 0 10.500 10.500z",
+  sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400",
   spark: "M12 4l1.6 5L18 11l-4.4 2L12 18l-1.6-5L6 11l4.4-2zM19 4v3M20.5 5.5h-3",
   bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.1.9 2.1h5.2c0-1 .3-1.6.9-2.1A6 6 0 0 0 12 3",
   award: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12M8.5 14L7 21l5-2.5L17 21l-1.5-7",
@@ -22,7 +25,7 @@ const P: Record<string, string> = {
 export function Icon({ name, size = 18, fill = false }: { name: keyof typeof P | string; size?: number; fill?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={fill ? "currentColor" : "none"} stroke="currentColor"
-      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      className={`i-${name}`} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={P[name]} />
     </svg>
   );
