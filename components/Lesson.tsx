@@ -50,7 +50,7 @@ export function LessonView({ course, lesson, list }: { course: CourseLite; lesso
   return (
     <div className={`learn s-${course.subject}`}>
       <article className="card stage">
-        {lesson.video && open ? <Video url={lesson.video} title={lesson.title} /> : !lesson.lab && !lesson.quiz && <div className="cover"><Art name={course.art} /></div>}
+        {lesson.video && open ? <Video url={lesson.video} title={lesson.title} /> : !lesson.lab && !lesson.quiz && <div className="cover glow"><span className="on-color"><Art name={course.art} /></span></div>}
         <div className="body">
           <Link className="link mute" href={`/courses/${course.slug}/`}><Icon name="back" />{course.title}</Link>
           <h1>{lesson.title}</h1>

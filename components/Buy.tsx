@@ -29,7 +29,7 @@ export function Buy({ c, ids }: { c: CourseLite; ids: string[] }) {
       {c.price === 0 ? <button className="btn wide" onClick={() => { actions.enroll([c.slug]); router.push(`/learn/${c.slug}/1/`); }}>ফ্রি শুরু করো<Icon name="arrow" /></button>
         : inCart ? <Link className="btn wide" href="/cart/">কার্টে আছে, কার্ট দেখো</Link>
         : <><button className="btn wide" onClick={() => { actions.addToCart(c.slug); router.push("/checkout/"); }}>এখনই নাও</button><button className="btn soft wide" onClick={() => actions.addToCart(c.slug)}><Icon name="cart" />কার্টে রাখো</button></>}
-      <Link className="link" style={{ justifySelf: "center", padding: 4 }} href={`/learn/${c.slug}/1/`}><Icon name="play" />প্রথম পাঠ ফ্রি দেখো</Link>
+      {c.price > 0 && <Link className="link" style={{ justifySelf: "center", padding: 4 }} href={`/learn/${c.slug}/1/`}><Icon name="play" />প্রথম পাঠ ফ্রি দেখো</Link>}
     </>
   );
 }

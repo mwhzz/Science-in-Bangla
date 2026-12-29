@@ -74,7 +74,7 @@ export default async function Page({ params }: P) {
       </div>
 
       {lab && <section className="block"><div className="block-head"><h2>কোর্সের ল্যাবটা এখনই চালিয়ে দেখো</h2></div><div className="card"><Lab id={lab} /></div></section>}
-      <section className="block"><div className="block-head"><h2>এর সঙ্গে দেখতে পারো</h2></div><div className="courses">{more.map((x) => <CourseCard key={x.slug} c={x} />)}</div></section>
+      <section className="block"><div className="block-head"><h2>এর সঙ্গে দেখতে পারো</h2></div><div className="courses few">{more.map((x) => <CourseCard key={x.slug} c={x} />)}</div></section>
     </div>
   );
 }

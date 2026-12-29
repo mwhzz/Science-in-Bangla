@@ -41,8 +41,8 @@ export function My({ courses }: { courses: CourseLite[] }) {
           <div className="read" style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 10 }}><span className="big">{bn(stamps.length)}</span><span className="mute">এ সপ্তাহে {bn(week.reduce((a, w) => a + w.n, 0))}</span></div>
           {bySubject.map(({ x, n, total }) => <div key={x.id} className={`stat s-${x.id}`}><div><span className="mute">{x.name}</span><span>{total ? `${bn(n)}/${bn(total)}` : "শুরু হয়নি"}</span></div><div className="bar"><i style={{ width: `${total ? (n / total) * 100 : 0}%` }} /></div></div>)}
         </section>
-        <section className="card c4 s-math"><h3>গত সাত দিন</h3><p className="mute small">কোন দিন কয়টা পাঠ শেষ করেছ</p>
-          <div className="week">{week.map(({ d, n }, i) => <div key={i} className={i === 6 ? "today" : ""}><span>{n ? bn(n) : ""}</span><i style={{ height: `${n ? 14 + (n / Math.max(...week.map((w) => w.n))) * 120 : 6}px` }} className={n ? "" : "off"} /><span>{i === 6 ? "আজ" : DAYS[d.getDay()]}</span></div>)}</div>
+        <section className="card c4 s-math weekcard"><h3>গত সাত দিন</h3><p className="mute small">{week.some((w) => w.n) ? "কোন দিন কয়টা পাঠ শেষ করেছ" : "একটা পাঠ শেষ করলেই এখানে দেখা যাবে"}</p>
+          <div className="week">{week.map(({ d, n }, i) => <div key={i} className={i === 6 ? "today" : ""}><span>{n ? bn(n) : ""}</span><i style={{ height: `${n ? 14 + (n / Math.max(...week.map((w) => w.n))) * 190 : 6}px` }} className={n ? "" : "off"} /><span>{i === 6 ? "আজ" : DAYS[d.getDay()]}</span></div>)}</div>
         </section>
         <section className="card c4"><h3>তোমার পরিচয়</h3><p className="mute small" style={{ marginBottom: 14 }}>নামটা সনদে বসবে। সব তথ্য শুধু এই ব্রাউজারে থাকে।</p>
           <form className="stack" key={s.name + s.level} onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); actions.profile(String(f.get("name")), String(f.get("level"))); }}>

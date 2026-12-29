@@ -42,7 +42,7 @@ export function CourseTabs({ courses }: { courses: CourseLite[] }) {
           {SUBJECTS.map((x) => <button key={x.id} aria-pressed={s === x.id} onClick={() => setS(x.id)}>{x.name}</button>)}
         </div>
       </div>
-      <div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}</div>
+      <div className="courses few">{list.map((c) => <CourseCard key={c.slug} c={c} />)}</div>
       <p style={{ marginTop: 20 }}><Link className="btn soft" href="/courses/">সব কোর্স দেখো<Icon name="arrow" /></Link></p>
     </>
   );
