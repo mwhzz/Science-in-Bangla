@@ -19,6 +19,7 @@ npm run dev
 | --- | --- |
 | সাইটের নাম, লেভেল, বিষয় ও শাখা | `lib/site.ts` |
 | কোর্স ও পাঠ | `content/math.ts`, `physics.ts`, `chemistry.ts`, `biology.ts` |
+| কোর্সের মূল পয়েন্ট | `content/points.ts` |
 | রং ও ডিজাইন | `app/globals.css` (ওপরের `:root` অংশ) |
 | কোর্সের ছবি | `components/Art.tsx` |
 | ল্যাব | `components/Labs.tsx` |

@@ -3,8 +3,12 @@ import Link from "next/link";
 import { Art } from "@/components/Art";
 import { Buy } from "@/components/Buy";
 import { CourseCard } from "@/components/CourseCard";
+import { Curriculum, type Step } from "@/components/Curriculum";
 import { Icon } from "@/components/Icon";
+import { Lab } from "@/components/Labs";
+import { Rich } from "@/components/Rich";
 import { COURSES, courseOf, lessonsOf, lite, LITE } from "@/content";
+import { POINTS } from "@/content/points";
 import { bn, minutes } from "@/lib/format";
 import { levelOf, subjectOf, topicOf } from "@/lib/site";
 
@@ -22,28 +26,54 @@ export default async function Page({ params }: P) {
   const flat = lessonsOf(c);
   const more = LITE.filter((x) => x.slug !== c.slug && (x.subject === c.subject || x.level === c.level))
     .sort((a, b) => Number(b.subject === c.subject) - Number(a.subject === c.subject)).slice(0, 4);
+  const first = flat[0], lab = flat.find((x) => x.lab)?.lab;
+  const peek = first.body?.split("\n\n").slice(0, 2).join("\n\n");
+  const quizzes = flat.filter((x) => x.quiz).length;
+  const steps: Step[] = flat.map((x) => ({ id: x.id, no: x.no, title: x.title, section: x.section, minutes: x.minutes, preview: x.preview, kind: x.quiz ? "quiz" : x.lab ? "lab" : x.video ? "play" : "book" }));
   return (
     <div className={`s-${c.subject}`}>
-      <div className="detail">
-        <div>
-          <div className="topics"><Link href={`/subjects/${s.id}/`}>{s.name}</Link><Link href={`/subjects/${s.id}/#${t.id}`}>{t.name}</Link></div>
-          <h1>{c.title}</h1><p className="lead">{c.subtitle}</p>
-          <ul className="facts"><li><Icon name="user" />{lv.name}, {lv.age}</li><li><Icon name="book" />{bn(l.lessons)}টি পাঠ</li><li><Icon name="clock" />{minutes(l.minutes)}</li>{l.hasLab && <li><Icon name="lab" />ভার্চুয়াল ল্যাব</li>}</ul>
-          <section><h2>কোর্সটা নিয়ে</h2><p style={{ fontSize: "1.1rem", maxWidth: "64ch" }}>{c.about}</p></section>
-          <section><h2>শেষে যা পারবে</h2><ul className="card ticks">{c.outcomes.map((o) => <li key={o}><Icon name="check" />{o}</li>)}</ul></section>
-          <section><h2>পাঠের তালিকা</h2>
-            {c.sections.map((sec) => (
-              <details className="card cur" key={sec.title} open><summary>{sec.title}<Icon name="down" /></summary>
-                {flat.filter((x) => x.section === sec.title).map((x) => {
-                  const inner = <><Icon name={x.quiz ? "quiz" : x.lab ? "lab" : x.video ? "play" : "book"} /><span className="t">{x.title}</span>{x.preview && <span className="tag">ফ্রি দেখো</span>}<span className="mute small">{minutes(x.minutes)}</span></>;
-                  return x.preview ? <Link className="row" key={x.id} href={`/learn/${c.slug}/${x.no}/`}>{inner}</Link> : <div className="row" key={x.id}>{inner}</div>;
-                })}
-              </details>))}
+      <div className="cd">
+        <header className="cd-hero">
+          <div className="cd-say">
+            <nav className="crumbs" aria-label="অবস্থান"><Link href={`/subjects/${s.id}/`}>{s.name}</Link><span aria-hidden="true">/</span><Link href={`/subjects/${s.id}/#${t.id}`}>{t.name}</Link></nav>
+            <h1>{c.title}</h1>
+            <p>{c.subtitle}</p>
+            <ul><li><Icon name="user" />{lv.name}</li><li><Icon name="clock" />{minutes(l.minutes)}</li><li><Icon name="book" />{bn(l.lessons)}টি পাঠ</li></ul>
+          </div>
+          <div className="on-color cd-art"><Art name={c.art} /></div>
+        </header>
+
+        <aside className="cd-side"><div className="card cd-buy">
+          <Buy c={l} ids={flat.map((x) => x.id)} />
+          <ul className="gets">
+            <li><Icon name="book" />{bn(l.lessons)}টি পাঠ, মোট {minutes(l.minutes)}</li>
+            {lab && <li><Icon name="lab" />নিজে চালানোর মতো ল্যাব</li>}
+            <li><Icon name="quiz" />{bn(quizzes)}টি কুইজ, ব্যাখ্যাসহ উত্তর</li>
+            <li><Icon name="award" />শেষে নিজের নামে সনদ</li>
+          </ul>
+          {c.price > 0 && <p className="mute small">পেমেন্ট এখনো ডেমো, কোনো টাকা কাটা হবে না।</p>}
+        </div></aside>
+
+        <div className="cd-body">
+          <section className="cd-about"><p>{c.about}</p><p className="need"><b>শুরুর আগে লাগবে</b>{c.needs}</p></section>
+
+          <section aria-labelledby="points"><h2 id="points">কোর্সের মূল পয়েন্ট</h2>
+            <dl className="card points">{POINTS[c.slug]?.map(([k, d]) => <div key={k}><dt>{k}</dt><dd>{d}</dd></div>)}</dl>
           </section>
-          <section><h2>শুরুর আগে যা লাগবে</h2><p>{c.needs}</p></section>
+
+          <section><h2>এই কোর্স শেষে তুমি পারবে</h2>
+            <ul className="wins">{c.outcomes.map((o) => <li key={o} className="card"><span className="node done"><Icon name="check" size={19} /></span>{o}</li>)}</ul>
+          </section>
+
+          {peek && <section><h2>প্রথম পাঠ থেকে একটু</h2>
+            <div className="card peek"><h3>{first.title}</h3><div className="fade"><Rich text={peek} /></div><Link className="btn soft" href={`/learn/${c.slug}/1/`}>পুরো পাঠটা ফ্রি পড়ো<Icon name="arrow" /></Link></div>
+          </section>}
+
+          <section><h2>যে পথে শিখবে</h2><Curriculum slug={c.slug} steps={steps} /></section>
         </div>
-        <aside className="card buy"><div className="thumb"><Art name={c.art} /></div><div className="in"><Buy c={l} ids={flat.map((x) => x.id)} /></div></aside>
       </div>
+
+      {lab && <section className="block"><div className="block-head"><h2>কোর্সের ল্যাবটা এখনই চালিয়ে দেখো</h2></div><div className="card"><Lab id={lab} /></div></section>}
       <section className="block"><div className="block-head"><h2>এর সঙ্গে দেখতে পারো</h2></div><div className="courses">{more.map((x) => <CourseCard key={x.slug} c={x} />)}</div></section>
     </div>
   );

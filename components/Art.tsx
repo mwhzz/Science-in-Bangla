@@ -21,7 +21,7 @@ export function Art({ name }: { name: string }) {
       <path d="M84 62L236 62" stroke={c} strokeWidth="5" strokeLinecap="round" /><circle cx="160" cy="50" r="8" fill={G} />
       <path d="M84 62l-26 44h52zM236 62l-26 44h52z" {...line} strokeWidth="1.5" />
       <path d="M54 106h60a30 20 0 0 1-60 0zM206 106h60a30 20 0 0 1-60 0z" fill={G} />
-      <rect x="66" y="80" width="26" height="26" rx="6" fill={H} /><text x="79" y="99" textAnchor="middle" fontSize="19" fontStyle="italic" fill={c2} fontFamily="Georgia,serif" stroke="#fff" strokeWidth="4" paintOrder="stroke">x</text>
+      <rect x="66" y="80" width="26" height="26" rx="6" fill={H} /><text x="79" y="99" textAnchor="middle" fontSize="19" fontStyle="italic" fill={c2} fontFamily="Georgia,serif">x</text>
       {[0, 1, 2].map((k) => <circle key={k} cx={222 + k * 14} cy="99" r="7" fill={k === 1 ? c : cs} />)}</>,
     triangle: <>
       <path d="M70 140L250 140L250 44Z" fill={H} /><path d="M70 140L250 140L250 44Z" {...line} strokeWidth="3" strokeLinejoin="round" />
