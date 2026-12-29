@@ -97,6 +97,8 @@ export const LABS = [
   { id: "light", subject: "physics" as SubjectId, branch: "আলো", name: "আলো বাঁকাও", blurb: "লেজার ঘুরিয়ে দেখো, কখন আলো হীরার ভেতরেই আটকে যায়।" },
   { id: "doppler", subject: "physics" as SubjectId, branch: "তরঙ্গ", name: "অ্যাম্বুলেন্সের সুর", blurb: "কাছে এলে সুর চড়া, দূরে গেলে নিচু। কানে শোনো, তারপর শব্দকেই হারাও।" },
   { id: "gas", subject: "physics" as SubjectId, branch: "তাপ", name: "গ্যাসের বাক্স", blurb: "গরম করো বা চাপ দাও। অণুর ধাক্কা থেকেই চাপের সূত্র বেরিয়ে আসে।" },
+  { id: "heat", subject: "physics" as SubjectId, branch: "তাপগতিবিদ্যা", name: "তাপ কোথায় যায়?", blurb: "গরম-ঠান্ডা মেশাও, কণা এলোমেলো হতে দেখো, তাপ দিয়ে ইঞ্জিন চালাও।" },
+  { id: "thrust", subject: "physics" as SubjectId, branch: "প্রপালশন", name: "রকেট ঠেলে কে?", blurb: "মহাশূন্যে ব্যাগ ছুড়ে জাহাজে ফেরো, তারপর রকেট তোলো কক্ষপথে।" },
   { id: "magnet", subject: "physics" as SubjectId, branch: "চুম্বক", name: "চুম্বকে বিদ্যুৎ", blurb: "কয়েলের ভেতর চুম্বক নাড়াও, বাতি জ্বলে। থামলেই নিভে যায়।" },
   { id: "clock", subject: "physics" as SubjectId, branch: "আপেক্ষিকতা", name: "সময় ধীর হয়", blurb: "রকেট যত জোরে চলে, তার ঘড়ি তত ধীর। ফিরে এসে দেখে, যমজ বুড়ো।" },
   { id: "fraction", subject: "math" as SubjectId, branch: "ভগ্নাংশ", name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },

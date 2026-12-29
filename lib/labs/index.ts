@@ -16,6 +16,8 @@ import { makeClock, type TimeP } from "./clock";
 import { makeMotion, type MotionP } from "./motion";
 import { makeForce, type ForceP } from "./force";
 import { makeFlight, type FlightP } from "./flight";
+import { makeHeat, type HeatP } from "./heat";
+import { makeThrust, type ThrustP } from "./thrust";
 import { makeMagnet, type MagnetP } from "./magnet";
 import { makeGas, type GasP } from "./gas";
 import { makeLight, type LightP } from "./light";
@@ -46,6 +48,8 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-motion": tile<MotionP>(makeMotion, () => ({ step: "gain", at: 3, pick: 0, auto: true, go: 0, set: no, hold: no, tell: no }), 1.1, 0),
   "lab-force": tile<ForceP>(makeForce, () => ({ step: "hit", at: 4, pick: 0, run: true, set: no }), 1.3, 0),
   "lab-flight": tile<FlightP>(makeFlight, (t) => ({ step: "wing", at: Math.round(6 - 4 * Math.cos(t * 0.8)), pick: 1, run: true, set: no }), 1.5, 0),
+  "lab-heat": tile<HeatP>(makeHeat, () => ({ step: "engine", at: 700, pick: 1, run: true, set: no, tell: no }), 1.15, 0.05),
+  "lab-thrust": tile<ThrustP>(makeThrust, () => ({ step: "lift", at: 2600, pick: 1, run: true, set: no }), 1.2, 0),
   "lab-magnet": tile<MagnetP>(makeMagnet, () => ({ step: "shake", at: 1.5, n: 400, metal: 2, run: true, kick: 0, hold: no, tell: no }), 1.12, -0.04),
   "lab-clock": tile<TimeP>(makeClock, () => ({ step: "tick", at: 80, pick: 0, run: true }), 1.5, 0),
   "lab-coord": tile<CoordP>(makeCoord, (t) => { const [x, y] = [[3, 2], [-3, 3], [-2, -3], [4, -2]][Math.floor(t / 2.4) % 4]; return { step: "place", x, y, isle: ISLES[0], lost: LOST[0], set: no }; }, 1.15, 0),
