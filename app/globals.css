@@ -355,3 +355,4 @@ footer { width: 100%; max-width: 1320px; margin: 72px auto 0; padding: 26px 0 8p
 @media (min-width: 761px) { .labtabs:not([data-many]):has(> :nth-child(4)) .hero-art { left: 52%; right: 26px; } }
 /* লেখার ভেতরের ছোট ফর্মুলা মাঝখানে ভাঙে না */
 .prose :is(p, li) .katex { white-space: nowrap; }
+.prose li:has(.mfrac) { padding-block: 3px; }

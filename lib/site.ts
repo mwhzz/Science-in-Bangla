@@ -92,6 +92,7 @@ export const LABS = [
   { id: "pendulum", subject: "physics" as SubjectId, branch: "দোলন", name: "দোলক", blurb: "সুতার দৈর্ঘ্য আর অভিকর্ষ বদলে দোলনকাল দেখো।" },
   { id: "cannon", subject: "physics" as SubjectId, branch: "গতি", name: "কামানের নিশানা", blurb: "কোণ আর বেগ বেছে গোলা ছোড়ো, লক্ষ্যে লাগাও।" },
   { id: "light", subject: "physics" as SubjectId, branch: "আলো", name: "আলো বাঁকাও", blurb: "লেজার ঘুরিয়ে দেখো, কখন আলো হীরার ভেতরেই আটকে যায়।" },
+  { id: "doppler", subject: "physics" as SubjectId, branch: "তরঙ্গ", name: "অ্যাম্বুলেন্সের সুর", blurb: "কাছে এলে সুর চড়া, দূরে গেলে নিচু। কানে শোনো, তারপর শব্দকেই হারাও।" },
   { id: "gas", subject: "physics" as SubjectId, branch: "তাপ", name: "গ্যাসের বাক্স", blurb: "গরম করো বা চাপ দাও। অণুর ধাক্কা থেকেই চাপের সূত্র বেরিয়ে আসে।" },
   { id: "fraction", subject: "math" as SubjectId, branch: "ভগ্নাংশ", name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },
   { id: "scale", subject: "math" as SubjectId, branch: "বীজগণিত", name: "দাঁড়িপাল্লায় x", blurb: "দুপাশে একই কাজ করো, পাল্লা সমান রেখে x বের করো।" },

@@ -11,6 +11,7 @@ import { makePh, THINGS } from "./ph";
 import { makeRocket, type RocketP } from "./rocket";
 import { makeSatellite } from "./satellite";
 import { makeSignal, type SignalP } from "./signal";
+import { makeDoppler, type DopplerP } from "./doppler";
 import { makeGas, type GasP } from "./gas";
 import { makeLight, type LightP } from "./light";
 import { tile } from "./sim";
@@ -36,6 +37,7 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-cannon": tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12),
   "lab-light": tile<LightP>(makeLight, (t) => ({ step: "out", mat: 1, deg: 38 - 20 * Math.cos(t * 0.7), run: true, aim: no }), 1.02, -0.17),
   "lab-gas": tile<GasP>(makeGas, (t) => ({ step: "float", at: 400 - 170 * Math.cos(t * 0.8), n: 1.5, run: true, set: no, tell: no }), 1.04, -0.06),
+  "lab-doppler": tile<DopplerP>(makeDoppler, () => ({ step: "pass", kmh: 480, run: true, hear: no, tell: no }), 1.1, -0.02),
   "lab-coord": tile<CoordP>(makeCoord, (t) => { const [x, y] = [[3, 2], [-3, 3], [-2, -3], [4, -2]][Math.floor(t / 2.4) % 4]; return { step: "place", x, y, isle: ISLES[0], lost: LOST[0], set: no }; }, 1.15, 0),
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
   "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
