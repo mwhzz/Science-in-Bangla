@@ -23,5 +23,10 @@ export const tile = <P,>(make: () => Sim<P>, p: (t: number) => P, k = 1, dy = 0)
 };
 export const mini = () => zoom < 1;
 export const box = (c: C, x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
-/** ল্যাবের ভেতরের লেখা: ফোনেও অন্তত ১১ পিক্সেল */
-export const label = (c: C, s: string, x: number, y: number, px: number, col: string) => plain(c, s, x, y, zoom === 1 ? Math.max(px, 11) : px, col);
+/** ল্যাবের ভেতরের লেখা: ফোনেও অন্তত ১১ পিক্সেল। halo দিলে চারপাশে গাঢ় কিনারা পড়ে, তাই দাগের ওপর এলেও পড়া যায় */
+export const label = (c: C, s: string, x: number, y: number, px: number, col: string, halo = "") => {
+  const q = zoom === 1 ? Math.max(px, 11) : px; plain(c, s, x, y, q, halo || col); if (!halo) return;
+  c.strokeStyle = halo; c.lineWidth = q * 0.36; c.lineJoin = "round"; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y);
+};
+/** বাঁ দিক থেকে শুরু হওয়া লেখা */
+export const left = (c: C, s: string, x: number, y: number, px: number, col: string) => { label(c, s, -9999, y, px, col); label(c, s, x + c.measureText(s).width / 2, y, px, col); };

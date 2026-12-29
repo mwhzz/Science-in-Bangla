@@ -32,7 +32,7 @@ export function makeAtom(): Sim<AtomP> {
       for (const b of BITS) shown[b] = near(shown[b], p[b], dt, 10); const calm = steady(p.p, p.n); wob = near(wob, calm || p.p === 0 ? 0 : 1, dt, 4);
       hexBack(c, f, t); put(c, glow("255 110 180"), X, Y, s * 1.5, 0.5);
       // কোন মৌল, বড় করে পেছনে
-      const el = ELEMENTS[p.p - 1]; if (el && zoom === 1) { const k = Math.min(1, flash / 0.5); c.save(); c.globalAlpha = 0.25 + 0.75 * k; const bx = f.x - s * 1.02, by = f.y - s * 0.98, z = s * 0.34; c.fillStyle = "rgb(30 4 24 / .5)"; box(c, bx, by, z, z * 1.12, s * 0.05); c.fill(); line(c, "rgb(255 214 236 / .7)", 1.6); c.stroke(); text(c, el[0], bx + z / 2, by + z * 0.6, z * 0.46, "#fff", "600 {} Georgia, serif"); label(c, bn(p.p), bx + z * 0.2, by + z * 0.18, z * 0.17, "#ffd6ea"); label(c, bn(p.p + p.n), bx + z * 0.8, by + z * 0.18, z * 0.17, "rgb(255 255 255 / .8)"); label(c, el[1], bx + z / 2, by + z * 0.96, z * 0.145, "#fff"); c.restore(); }
+      const el = ELEMENTS[p.p - 1]; if (el && zoom === 1) { const k = Math.min(1, flash / 0.5); c.save(); c.globalAlpha = 0.25 + 0.75 * k; const bx = f.x - s * 1.02, by = f.y - s * 0.98, z = s * 0.34; c.fillStyle = "rgb(30 4 24 / .5)"; box(c, bx - z * 0.08, by, z * 1.16, z * 1.14, s * 0.05); c.fill(); line(c, "rgb(255 214 236 / .7)", 1.6); c.stroke(); text(c, el[0], bx + z / 2, by + z * 0.6, z * 0.46, "#fff", "600 {} Georgia, serif"); label(c, bn(p.p), bx + z * 0.2, by + z * 0.18, z * 0.17, "#ffd6ea"); label(c, bn(p.p + p.n), bx + z * 0.8, by + z * 0.18, z * 0.17, "rgb(255 255 255 / .8)"); label(c, el[1], bx + z / 2, by + z * 0.96, z * 0.145, "#fff"); c.restore(); }
 
       // খোলস আর ইলেকট্রন
       let left = p.e; SHELLS.forEach((cap, i) => {

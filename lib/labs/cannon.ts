@@ -13,7 +13,7 @@ export type CannonP = { deg: number; v: number; place: number; shot: number; tar
 type Shot = { deg: number; v: number; g: number; T: number; W: number; t: number; hit: boolean; done: boolean };
 
 export function makeCannon(): Sim<CannonP> {
-  let shot = -1, place = -1, deg = 0, goal = 0, kick = 0, boom = 9, shots: Shot[] = [];
+  let shot = -1, place = -1, deg = 0, goal = 0, aim = 0, kick = 0, boom = 9, shots: Shot[] = [];
   const base = (f: Stage): [number, number] => [f.x + X0 * f.s, f.y + (GY - 0.09) * f.s];
   return {
     over: (x, y, f) => { const [a, b] = base(f); return Math.hypot(x - a - f.s * 0.08, y - b) < f.s * 0.32 ? "grab" : ""; },
@@ -22,7 +22,8 @@ export function makeCannon(): Sim<CannonP> {
     draw(c: C, f: Stage, t: number, dt: number, p: CannonP) {
       const { s } = f, g = PLACES[p.place].g;
       if (shot < 0) { shot = p.shot; deg = p.deg; goal = p.target; }
-      if (place !== p.place) { place = p.place; shots = []; goal = p.target; }
+      if (place !== p.place) { place = p.place; shots = []; goal = aim = p.target; }
+      if (aim !== p.target) { if (aim) shots = []; aim = p.target; } // নতুন লক্ষ্যে আগের পথগুলো আর লাগে না
       const go = shot !== p.shot; shot = p.shot; if (go) { shots = shots.filter((q) => q.done).slice(-3); shots.push({ deg: p.deg, v: p.v, g, T: (2 * p.v * Math.sin(p.deg * RAD)) / g, W: FIELD[p.place], t: 0, hit: false, done: false }); kick = 1; }
       deg = near(deg, p.deg, dt, 14); goal = near(goal, p.target, dt, 6); kick = near(kick, 0, dt, 5); boom += dt;
       const gy = f.y + GY * s, m = (WIDE * s) / FIELD[p.place], X = (k: number) => f.x + X0 * s + k * m, Y = (k: number) => gy - k * m, at = (q: Shot, k: number): [number, number] => [X(q.v * Math.cos(q.deg * RAD) * k), Y(q.v * Math.sin(q.deg * RAD) * k - (q.g * k * k) / 2)];
@@ -38,7 +39,7 @@ export function makeCannon(): Sim<CannonP> {
       shots.forEach((q, i) => {
         const last = i === shots.length - 1; if (!q.done) { q.t += dt * Math.max(1, q.T / 2.3); if (q.t >= q.T) { q.t = q.T; q.done = true; const r = reach(q.deg, q.v, q.g); q.hit = Math.abs(r - p.target) <= near2(p.place); boom = 0; p.landed(r, q.deg); } }
         const n = 60, a = last ? 0.95 : 0.24 + 0.1 * i; c.save(); c.beginPath(); c.rect(0, 0, f.w, gy + 2); c.clip(); c.setLineDash(last ? [] : [4, 7]); line(c, `rgb(255 214 156 / ${a})`, last ? 2.6 : 1.8); c.lineCap = "round"; c.beginPath(); for (let k = 0; k <= n; k++) { const [x, y] = at(q, (q.t * k) / n); if (k) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); c.setLineDash([]); c.restore();
-        if (q.done) { const [x, y] = at(q, q.T / 2); label(c, `${bn(q.deg)}°`, x, Math.max(s * 0.06, y - s * 0.05), s * 0.056, `rgb(255 255 255 / ${last ? 1 : 0.6})`); dot(c, at(q, q.T)[0], gy, s * 0.016, "#ffd9a8"); }
+        if (q.done) { const [x, y] = at(q, q.T / 2); if (gy - y > s * 0.3 || x > X(0) + s * 0.4) label(c, `${bn(q.deg)}°`, x, Math.max(s * 0.06, y - s * 0.05), s * 0.056, `rgb(255 255 255 / ${last ? 1 : 0.6})`); dot(c, at(q, q.T)[0], gy, s * 0.016, "#ffd9a8"); }
         if (!last) return; const [x, y] = at(q, q.t), r = s * 0.034;
         if (!q.done) { put(c, glow("255 176 90"), x, y, r * 4.4, 0.95); const vx = q.v * Math.cos(q.deg * RAD), vy = q.v * Math.sin(q.deg * RAD) - q.g * q.t, k = (s * 0.3) / 30; arrow(c, x, y, vx * k, 0, "#ffffff", s * 0.012); if (Math.abs(vy) > 1.4) arrow(c, x, y, 0, -vy * k, "#ffc247", s * 0.012); }
         if (!q.done || !q.hit) put(c, ball("#fff0d8", "#8d6a50", "#20110a"), x, y - (q.done ? r * 0.6 : 0), r);
@@ -52,7 +53,7 @@ export function makeCannon(): Sim<CannonP> {
 
       if (mini()) return;
       // চলার পথে মাপ
-      const q = shots[shots.length - 1], py = f.y + s * 0.66, ph = s * 0.27, k = q ? q.t : 0, cell = [["দূরত্ব", q ? q.v * Math.cos(q.deg * RAD) * k : 0, "মি"], ["উচ্চতা", q ? Math.max(0, q.v * Math.sin(q.deg * RAD) * k - (q.g * k * k) / 2) : 0, "মি"], ["সময়", k, "সে."]] as const;
+      const q = shots[shots.length - 1], py = f.y + s * 0.66, ph = s * 0.27, k = q ? q.t : 0, cell = [["দূরত্ব", q ? q.v * Math.cos(q.deg * RAD) * k : 0, "মি"], [q?.done ? "সবচেয়ে উঁচু" : "উচ্চতা", !q ? 0 : q.done ? (q.v * Math.sin(q.deg * RAD)) ** 2 / (2 * q.g) : Math.max(0, q.v * Math.sin(q.deg * RAD) * k - (q.g * k * k) / 2), "মি"], ["সময়", k, "সে."]] as const;
       c.fillStyle = "rgb(18 6 2 / .62)"; box(c, f.x - s, py, s * 2, ph, s * 0.06); c.fill(); line(c, "rgb(255 230 204 / .22)", 1); c.stroke(); cell.forEach(([n, v, u], i) => { const x = f.x + (i - 1) * s * 0.66; label(c, n, x, py + ph * 0.28, s * 0.052, "rgb(255 236 214 / .82)"); label(c, `${bn(v.toFixed(1))} ${u}`, x, py + ph * 0.66, s * 0.088, "#fff"); });
     },
   };

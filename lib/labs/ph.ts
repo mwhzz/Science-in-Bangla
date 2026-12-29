@@ -96,7 +96,7 @@ export function makePh(): Sim<PhP> {
       [75, 50, 25].forEach((n, i) => { const y = T + ((B - T) / 4) * (i + 1); line(c, "rgb(255 255 255 / .75)", 1.6); seg(c, L + W - s * 0.1, y, L + W - s * 0.012, y); label(c, bn(n), L + W - s * 0.16, y, s * 0.042, "rgb(255 255 255 / .85)"); });
 
       // জিনিসটা, আর তার থেকে পড়া ফোঁটা
-      const lift = 0.02 * Math.sin(t * 1.5); thing(c, art, ...P(cx, mouth + lift), s * (art === "acid" || art === "base" ? 0.5 : 0.36), t);
+      const lift = 0.02 * Math.sin(t * 1.5); thing(c, art, ...P(cx, mouth + lift), s * (art === "acid" || art === "base" ? 0.43 : 0.36), t);
       for (const d of drops) { const k = (time - d.at) / 0.36; if (k < 0) continue; const y = mouth + (top - mouth) * k * k, q = s * 0.026; const [x, yy] = P(cx, y); c.fillStyle = d.col; c.beginPath(); c.moveTo(x, yy - q * 2.2); c.bezierCurveTo(x + q * 0.4, yy - q, x + q, yy - q * 0.4, x + q, yy + q * 0.2); c.arc(x, yy + q * 0.2, q, 0, Math.PI); c.bezierCurveTo(x - q, yy - q * 0.4, x - q * 0.4, yy - q, x, yy - q * 2.2); c.fill(); }
 
       // pH মাপার দাগ

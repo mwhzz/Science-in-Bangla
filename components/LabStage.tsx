@@ -35,7 +35,7 @@ export function LabStage<P>({ subject, make, p, label, cheer, tall, children }: 
     const at = (e: { clientX: number; clientY: number }): [number, number] => { const b = el.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     const start = (e: PointerEvent) => { if (e.button) return; const [x, y] = at(e); down = [x, y]; if (sim.grab?.(x, y, f, props.current)) { held = true; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; } };
     const move = (e: PointerEvent) => { const [x, y] = at(e); if (held) { sim.drag?.(x, y, f, props.current); return; } if (e.pointerType === "mouse") { el.style.cursor = sim.over?.(x, y, f, props.current) ?? ""; tx = x / f.w - 0.5; ty = y / f.h - 0.5; } };
-    const end = (e: PointerEvent) => { const [x, y] = at(e); if (held) { held = false; el.style.cursor = ""; sim.drop?.(props.current); } else if (down && e.type === "pointerup" && Math.hypot(x - down[0], y - down[1]) < 9) sim.tap?.(x, y, f, props.current); down = null; };
+    const end = (e: PointerEvent) => { const [x, y] = at(e); if (held) { held = false; el.style.cursor = ""; sim.drop?.(props.current); } else if (down && e.type === "pointerup" && Math.hypot(x - down[0], y - down[1]) < 9) sim.tap?.(x, y, f, props.current); down = null; if (e.pointerType !== "mouse") sim.over?.(-999, -999, f, props.current); };
     const leave = () => { if (!held) sim.over?.(-999, -999, f, props.current); };
     // আঙুল যখন ধরার জিনিসের ওপর, শুধু তখনই পাতা স্ক্রল হওয়া আটকায়
     const touch = (e: TouchEvent) => { const q = e.touches[0]; if (q && sim.grab && sim.over?.(...at(q), f, props.current) === "grab") e.preventDefault(); };

@@ -53,7 +53,7 @@ function PhLab() {
     <LabStage subject="chemistry" make={makePh} cheer={cheer} label={`বিকারে ${what}, pH ${bn(shown)}`} p={{ v, art, turn, tried: seen.map((i) => THINGS[i].v) }}>
       <div className="read" aria-live="polite"><b>pH {bn(shown)}</b><span>{what}: {shown < 7 ? (shown < 4.5 ? "বেশ অম্লীয়" : "হালকা অম্লীয়") : shown === 7 ? "নিরপেক্ষ" : shown < 9 ? "হালকা ক্ষারীয়" : "বেশ ক্ষারীয়"}</span></div>
       <div><p className="cap">আগে অনুমান করো, তারপর ঢালো</p>
-        <div className="choices" role="group" aria-label="কোনটা মেশাবে">{INDEX.map((k) => <button key={k} aria-pressed={drops === null && k === pick} onClick={() => { setPick(k); setDrops(null); setArt(THINGS[k].art); setTurn(turn + 1); if (!seen.includes(k)) setSeen([...seen, k]); }}>{seen.includes(k) && <i style={{ background: `rgb(${phColor(THINGS[k].v).join(" ")})` }} />}{THINGS[k].n}</button>)}</div></div>
+        <div className="choices" role="group" aria-label="কোনটা মেশাবে">{INDEX.map((k) => <button key={k} aria-pressed={drops === null && k === pick} onClick={() => { setPick(k); setDrops(null); setSour(false); setArt(THINGS[k].art); setTurn(turn + 1); if (!seen.includes(k)) setSeen([...seen, k]); }}><i style={seen.includes(k) ? { background: `rgb(${phColor(THINGS[k].v).join(" ")})` } : undefined} />{THINGS[k].n}</button>)}</div></div>
       <div><p className="cap">অথবা পরিষ্কার পানিতে ফোঁটা দাও</p>
         <div className="choices"><button onClick={() => add(1)}>+ অ্যাসিড</button><button onClick={() => add(-1)}>+ ক্ষার</button><button onClick={() => { setDrops(0); setArt("water"); setTurn(turn + 1); setSour(false); }}>নতুন পানি</button></div></div>
       {view}
@@ -74,10 +74,10 @@ function PendulumLab() {
     { t: "বলটা ৬০°-এর বেশি টেনে ছাড়ো, সূত্রের সঙ্গে মাপা সময় মেলাও", ok: !!m && deg >= 60 },
   ]);
   return (
-    <LabStage subject="physics" make={makePendulum} cheer={cheer} label={`${PLACES[place].n}তে ${bn(L)} সেমি সুতার দোলক, দোলনকাল ${bn(T.toFixed(2))} সেকেন্ড`}
+    <LabStage subject="physics" make={makePendulum} cheer={cheer} label={`${PLACES[place].at} ${bn(L)} সেমি সুতার দোলক, দোলনকাল ${bn(T.toFixed(2))} সেকেন্ড`}
       p={{ L, place, run, force, release: () => setGo(true), report: (t, amp) => setM((old) => (t === null ? null : old && Math.abs(old.T - t) < 0.004 ? old : { T: t, amp })) }}>
       <div className="read" aria-live="polite"><b>{bn(T.toFixed(2))} সে.</b><span>সূত্রে দোলনকাল</span></div>
-      <div className="pair"><div className="eq"><LabTex id="pendulum" /></div><p><b>{m ? `${bn(m.T.toFixed(2))} সে.` : "মাপছি…"}</b><span>মেপে পাওয়া</span></p></div>
+      <div className="pair"><div className="eq"><LabTex id="pendulum" /></div><p><b>{m ? `${bn(m.T.toFixed(2))} সে.` : run ? "মাপছি…" : "থেমে আছে"}</b><span>মেপে পাওয়া</span></p></div>
       <label className="field">সুতার দৈর্ঘ্য: {bn(L)} সেমি<Range min="25" max="200" step="5" value={L} onChange={(e) => setL(+e.target.value)} /></label>
       <div className="choices" role="group" aria-label="কোথায়">{PLACES.map((x, i) => <button key={x.n} aria-pressed={i === place} onClick={() => setPlace(i)}>{x.n}</button>)}</div>
       <div className="choices"><button onClick={() => setGo(!run)}>{run ? "থামাও" : "চালাও"}</button><button aria-pressed={force} onClick={() => setForce(!force)}>বল দেখাও</button><button onClick={() => { setL(50); setPlace(0); }}>৫০ সেমি</button><button onClick={() => { setL(200); setPlace(0); }}>২০০ সেমি</button></div>
@@ -99,7 +99,7 @@ function FractionLab() {
   ]);
   return (
     <LabStage subject="math" make={makeFraction} cheer={cheer} label={`${bn(d)} টুকরো পিৎজা, তার ${bn(n)} টুকরো নেওয়া`} p={{ d, on, flip: (k) => put(d, on.includes(k) ? on.filter((x) => x !== k) : [...on, k]) }}>
-      <div className="read" aria-live="polite"><b><Frac n={n} d={d} /></b><span>{n === 0 ? "এখনো কিছু নাওনি" : n === d ? "পুরো পিৎজা!" : <>শতকরা {bn(Math.round((n / d) * 100))} ভাগ{g > 1 && <>, মানে <Frac n={n / g} d={d / g} /></>}</>}</span></div>
+      <div className="read" aria-live="polite"><b><Frac n={n} d={d} /></b><span>{n === 0 ? "এখনো কিছু নাওনি" : n === d ? "পুরো পিৎজা!" : <>শতকরা {(n * 100) % d ? "প্রায় " : ""}{bn(Math.round((n / d) * 100))} ভাগ{g > 1 && <>, মানে <Frac n={n / g} d={d / g} /></>}</>}</span></div>
       <label className="field">মোট কত টুকরো: {bn(d)}<Range min="2" max="12" value={d} onChange={(e) => { const v = +e.target.value; put(v, on.filter((k) => k < v)); }} /></label>
       <label className="field">কত টুকরো নেবে: {bn(n)}<Range min="0" max={d} value={n} onChange={(e) => put(d, upto(+e.target.value))} /></label>
       <div className="choices"><button onClick={() => put(4, upto(2))}>২/৪ বানাও</button><button onClick={() => put(8, upto(4))}>৪/৮ বানাও</button><button onClick={() => put(d, [])}>মুছে দাও</button></div>
@@ -120,7 +120,7 @@ function GenesLab() {
     { t: "একই জোড়া থেকে ৫০০ বীজ লাগাও, হিসাবের কাছে আসে কি না দেখো", ok: sum.all >= 500 },
   ]);
   const pick = (label: string, v: string, set: (s: string) => void) => (
-    <div><p className="cap">{label}</p><div className="choices" role="group" aria-label={label}>{["TT", "Tt", "tt"].map((x) => <button key={x} aria-pressed={v === x} onClick={() => { set(x); setGarden(null); setSum({ all: 0, tall: 0 }); }}>{x}</button>)}</div></div>
+    <div><p className="cap">{label}</p><div className="choices" role="group" aria-label={label}>{["TT", "Tt", "tt"].map((x) => <button key={x} aria-pressed={v === x} onClick={() => { if (x === v) return; set(x); setGarden(null); setSum({ all: 0, tall: 0 }); }}>{x}</button>)}</div></div>
   );
   return (
     <LabStage subject="biology" make={makeGenes} cheer={cheer} label={garden ? `১০০ গাছের বাগান, ${bn(garden.filter(isTall).length)}টা লম্বা` : `${a} আর ${b} গাছের চার রকম সন্তান, ${bn(tall)}টা লম্বা`} p={{ a, b, garden, planted: turn }}>
@@ -150,7 +150,7 @@ function AtomLab() {
   let left = a.e; const shells = SHELLS.map((cap) => { const k = Math.min(cap, left); left -= k; return k; }).filter(Boolean);
   return (
     <LabStage subject="chemistry" make={makeAtom} cheer={cheer} tall label={`${el[1]} পরমাণু: ${bn(a.p)} প্রোটন, ${bn(a.n)} নিউট্রন, ${bn(a.e)} ইলেকট্রন`} p={{ ...a, add: (b) => add(b) }}>
-      <div className="read" aria-live="polite"><b>{el[1]}-{bn(a.p + a.n)}</b><span>পাওয়া যায় {el[2]}</span></div>
+      <div className="read" aria-live="polite"><b className="name">{el[1]}-{bn(a.p + a.n)}</b><span>{calm ? <>পাওয়া যায় {el[2]}</> : "এই রূপটা বেশিদিন টেকে না"}</span></div>
       <ul className="facts"><li><span>আধান</span><b>{net === 0 ? "নিরপেক্ষ" : `${net > 0 ? "+" : "−"}${bn(Math.abs(net))} আয়ন`}</b></li><li><span>নিউক্লিয়াস</span><b>{calm ? "স্থায়ী" : "অস্থির"}</b></li><li><span>ইলেকট্রন সাজানো</span><b>{shells.length ? bn(shells.join(", ")) : "নেই"}</b></li></ul>
       <div className="steps"><Step name="প্রোটন" n={a.p} max={LIMIT.p} add={(k) => add("p", k)} /><Step name="নিউট্রন" n={a.n} max={LIMIT.n} add={(k) => add("n", k)} /><Step name="ইলেকট্রন" n={a.e} max={LIMIT.e} add={(k) => add("e", k)} /></div>
       <div className="choices"><button disabled={a.p <= 1} onClick={() => jump(a.p - 1)}>আগের মৌল</button><button disabled={a.p >= 20} onClick={() => jump(a.p + 1)}>পরের মৌল</button></div>
@@ -168,7 +168,7 @@ function CannonLab() {
   const fresh = () => { hits.current = []; setLog([]); };
   const landed = (r: number, d: number) => {
     const hit = Math.abs(r - target) <= near2(place); if (hit) hits.current.push(d); const two = hits.current.some((x) => hits.current.some((y) => Math.abs(x - y) > 8));
-    setLog((l) => [...l.slice(-3), { deg: d, r, hit }]); setWon((w) => [w[0] || hit, w[1] || two, w[2] || d === 45]);
+    setLog((l) => [...l.slice(-2), { deg: d, r, hit }]); setWon((w) => [w[0] || hit, w[1] || two, w[2] || d === 45]);
   };
   const { cheer, view } = useGoals("cannon", [
     { t: "লক্ষ্যে একবার লাগাও", ok: won[0] }, { t: "একই লক্ষ্যে দুটো আলাদা কোণে লাগাও", ok: won[1] }, { t: "যে কোণে গোলা সবচেয়ে দূরে যায়, সেই কোণে ছোড়ো", ok: won[2] },
@@ -179,11 +179,10 @@ function CannonLab() {
       <label className="field">কোণ: {bn(deg)}°<Range min="10" max="80" value={deg} onChange={(e) => setDeg(+e.target.value)} /></label>
       <label className="field">বেগ: {bn(v)} মি/সে.<Range min="10" max="30" value={v} onChange={(e) => setV(+e.target.value)} /></label>
       <div className="choices"><button className="main" onClick={() => setShot(shot + 1)}>গোলা ছোড়ো</button><button onClick={() => { setSpot((spot + 1) % SPOTS.length); fresh(); }}>নতুন লক্ষ্য</button></div>
-      <div className="choices" role="group" aria-label="কোথায়">{PLACES.map((x, i) => <button key={x.n} aria-pressed={i === place} onClick={() => { setPlace(i); fresh(); }}>{x.n}</button>)}</div>
-      {log.length > 1 && <p className="hint">আগের গোলা: {log.slice(0, -1).map((q) => `${bn(q.deg)}° এ ${bn(Math.round(q.r))} মি`).join(", ")}</p>}
-      {(won[1] || won[2]) && <div className="pair"><div className="eq"><LabTex id="cannon" /></div><p className="hint">৪৫°-এ সবচেয়ে দূরে। আর যে দুই কোণের যোগফল ৯০°, তারা একই জায়গায় পড়ে।</p></div>}
+      <div className="choices" role="group" aria-label="কোথায়">{PLACES.map((x, i) => <button key={x.n} aria-pressed={i === place} onClick={() => { if (i === place) return; setPlace(i); fresh(); }}>{x.n}</button>)}</div>
+      <div className="eq"><LabTex id="cannon" /></div>
       {view}
-      <p className="hint">কামানের নল টেনেও ঘোরানো যায়। বাতাসের বাধা এখানে ধরা হয়নি।</p>
+      <p className="hint">{won[1] ? "যে দুই কোণের যোগফল ৯০°, তারা একই জায়গায় পড়ে। আর ৪৫°-এ সবচেয়ে দূরে।" : log.length > 1 ? `আগের গোলা: ${log.slice(0, -1).map((q) => `${bn(q.deg)}°-এ ${bn(Math.round(q.r))} মি`).join(", ")}` : "কামানের নল টেনেও ঘোরানো যায়। বাতাসের বাধা এখানে ধরা হয়নি।"}</p>
     </LabStage>
   );
 }
@@ -229,7 +228,7 @@ function ForestLab() {
     <LabStage subject="biology" make={makeForest} cheer={cheer} label={`বন: ঘাস ${bn(Math.round(w.g * 100))} শতাংশ, হরিণ ${bn(Math.round(w.d))}টা, বাঘ ${bn(Math.round(w.k))}টা`} p={{ poke, run, tell }}>
       <div className="read"><b>{bn(Math.floor(month))} মাস</b><span aria-live="polite">{say}</span></div>
       <div><p className="cap">এবার বনে কিছু একটা বদলাও</p>
-        <div className="choices"><button onClick={() => hit("tiger", { k: -99 })} disabled={w.k === 0}>সব বাঘ সরাও</button><button onClick={() => hit("dry", { dry: 6 })}>৬ মাস খরা</button><button onClick={() => hit("deer", { d: 20 })}>+২০ হরিণ</button><button onClick={() => hit("add", { k: 4 })}>+৪ বাঘ</button></div></div>
+        <div className="choices"><button onClick={() => hit("tiger", { k: -99 })} disabled={w.k === 0}>সব বাঘ সরাও</button><button onClick={() => hit("dry", { dry: 6 })}>৬ মাস খরা</button><button onClick={() => hit("deer", { d: 20 })} disabled={w.d > 80}>+২০ হরিণ</button><button onClick={() => hit("add", { k: 4 })} disabled={w.k > 15}>+৪ বাঘ</button></div></div>
       <div className="choices"><button className="main" onClick={() => setRun(!run)}>{run ? "সময় থামাও" : "সময় চালাও"}</button><button onClick={() => hit("reset", { reset: true })}>নতুন বন</button></div>
       {view}
       <p className="hint">এটা সহজ করা একটা মডেল। আসল বনে আরও অনেক প্রাণী, রোগ আর আবহাওয়া মিলে হিসাব চলে, সংখ্যাগুলোও তাই বোঝানোর জন্য।</p>

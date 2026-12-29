@@ -1,7 +1,7 @@
 import { leaf } from "../arts/biology";
 import { ball, dot, glow, line, motesBack, put, rnd, TAU, text, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, near, label, type Sim } from "./sim";
+import { box, clamp, near, label, left, type Sim } from "./sim";
 
 export type GenesP = { a: string; b: string; garden: string[] | null; planted: number };
 /** দুই গাছ থেকে চার রকম সন্তান */
@@ -48,9 +48,9 @@ export function makeGenes(): Sim<GenesP> {
       for (let i = 0; i < cols; i++) { const j = r * cols + i, big = isTall(list[j]), q = clamp((grow - 0.012 * j) / 1.1), e = 1 - (1 - q) ** 3, x = f.x - w / 2 + (w * (i + 0.5)) / cols + (rnd(j, 3.3) - 0.5) * s * 0.02; sprout(c, big, x, y, s * (big ? 0.33 : 0.125) * z * e * (0.92 + 0.16 * rnd(j, 8.8)), 0.07 * Math.sin(t * 1.4 + x * 0.02 + r)); if (q > 0.75) dot(c, x, y - s * (big ? 0.35 : 0.145) * z * e, s * 0.014 * z, big ? "#e6ff7a" : "#8ff0cb"); }
     }
     const n = list.filter(isTall).length, bx = f.x - s, bw = s * 1.55, by = f.y - s * 0.72, bh = s * 0.085, e = clamp(grow / 1.8), k = (n / 100) * e, want = cross(p.a, p.b).filter(isTall).length / 4;
-    label(c, `${bn(n)}টা লম্বা, ${bn(100 - n)}টা খাটো`, bx + bw * 0.31, by - s * 0.115, s * 0.082, "#fff");
+    left(c, `${bn(n)}টা লম্বা, ${bn(100 - n)}টা খাটো`, bx, by - s * 0.115, s * 0.082, "#fff");
     c.fillStyle = "rgb(0 24 14 / .7)"; box(c, bx, by, bw, bh, bh / 2); c.fill(); c.save(); c.clip(); c.fillStyle = "#c6ea4a"; c.fillRect(bx, by, bw * k, bh); c.fillStyle = "#35b88a"; c.fillRect(bx + bw * k, by, bw * (1 - k), bh); c.restore(); line(c, "rgb(255 255 255 / .5)", 1.3); box(c, bx, by, bw, bh, bh / 2); c.stroke();
-    const mx = bx + bw * want; line(c, "#fff", 2.4); c.beginPath(); c.moveTo(mx, by - 5); c.lineTo(mx, by + bh + 6); c.stroke(); label(c, `হিসাবে ${bn(want * 100)}`, clamp(mx, bx + s * 0.16, bx + bw - s * 0.16), by + bh + s * 0.075, s * 0.056, "rgb(255 255 255 / .92)");
+    const mx = bx + bw * want; line(c, "#fff", 2.4); c.beginPath(); c.moveTo(mx, by - 5); c.lineTo(mx, by + bh + 6); c.stroke(); label(c, `হিসাবে ${bn(want * 100)}টা`, clamp(mx, bx + s * 0.16, bx + bw - s * 0.16), by + bh + s * 0.075, s * 0.056, "rgb(255 255 255 / .92)");
   };
   return {
     draw(c, f, t, dt, p) {

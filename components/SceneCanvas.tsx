@@ -54,9 +54,9 @@ export function SceneCanvas({ scene, calm = false }: { scene: string; calm?: boo
     const size = new ResizeObserver(measure), view = new IntersectionObserver((all) => { const e = all[all.length - 1]; seen = e.isIntersecting; if (calm && touch) live = e.intersectionRatio > 0.9; run(); }, { threshold: [0, 0.9] });
     const card = calm ? (box.matches(".cover, .labtab") ? box : box.closest("article")) : null, wake = () => { live = true; run(); }, rest = () => { live = !!card?.matches(":hover, :has(:focus-visible)"); };
     if (card && !touch) { card.addEventListener("pointerenter", wake); card.addEventListener("pointerleave", rest); card.addEventListener("focusin", wake); card.addEventListener("focusout", rest); }
-    size.observe(box); size.observe(art); view.observe(box);
+    size.observe(box); size.observe(art); view.observe(box); let gone = false; if (calm) document.fonts.ready.then(() => { if (!gone) measure(); }); // স্থির ছবি একবারই আঁকা হয়, তাই ফন্ট এলে আবার
     box.addEventListener("pointermove", move, { passive: true }); document.addEventListener("visibilitychange", run); still.addEventListener("change", run);
-    return () => { cancelAnimationFrame(raf); size.disconnect(); view.disconnect(); box.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", run); still.removeEventListener("change", run); card?.removeEventListener("pointerenter", wake); card?.removeEventListener("pointerleave", rest); card?.removeEventListener("focusin", wake); card?.removeEventListener("focusout", rest); };
+    return () => { gone = true; cancelAnimationFrame(raf); size.disconnect(); view.disconnect(); box.removeEventListener("pointermove", move); document.removeEventListener("visibilitychange", run); still.removeEventListener("change", run); card?.removeEventListener("pointerenter", wake); card?.removeEventListener("pointerleave", rest); card?.removeEventListener("focusin", wake); card?.removeEventListener("focusout", rest); };
   }, [calm]);
   return <canvas ref={ref} className="scene" aria-hidden="true" />;
 }

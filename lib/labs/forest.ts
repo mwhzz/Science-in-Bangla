@@ -40,12 +40,14 @@ function walk(c: C, art: typeof deer, x: number, y: number, u: number, dir: numb
 }
 
 export function makeForest(): Sim<ForestP> {
-  let w: Wood = { ...CALM }, id = -1, month = 0, told = 0, note = 9; let past: [number, Wood][] = []; const show = { g: 0.6, d: 24, k: 6, dry: 0 };
+  let w: Wood = { ...CALM }, id = -1, month = 0, told = 0, note = 9, clock = 0; let past: [number, Wood][] = []; const show = { g: 0.6, d: 24, k: 6, dry: 0 };
+  /** শান্ত বনের আগের কয়েক মাস, যাতে গ্রাফ খালি না লাগে */
+  const flat = (): [number, Wood][] => Array.from({ length: 41 }, (_, i) => [month - (1 - i / 40) * SPAN, { ...w }]);
   return {
     draw(c, f, t, dt, p) {
-      const { s } = f;
-      if (id < 0) { id = p.poke.id; for (let i = 0; i < 40; i++) past.push([month - ((40 - i) / 40) * SPAN, { ...w }]); }
-      if (id !== p.poke.id) { id = p.poke.id; const q = p.poke; note = 0; if (q.reset) w = { ...CALM }; else w = { g: clamp(w.g + (q.g ?? 0), 0.02, 1), d: clamp(w.d + (q.d ?? 0), 0, 90), k: q.k === -99 ? 0 : clamp(w.k + (q.k ?? 0), 0, 16), dry: q.dry ?? w.dry }; told = 0; }
+      const { s } = f; if (p.run) clock += dt;
+      if (id < 0) { id = p.poke.id; past = flat(); }
+      if (id !== p.poke.id) { id = p.poke.id; const q = p.poke; note = 0; if (q.reset) { w = { ...CALM }; month = 0; past = flat(); } else w = { g: clamp(w.g + (q.g ?? 0), 0.02, 1), d: clamp(w.d + (q.d ?? 0), 0, 90), k: q.k === -99 ? 0 : clamp(w.k + (q.k ?? 0), 0, 16), dry: q.dry ?? w.dry }; told = 0; }
       if (p.run && dt) { month += dt * SPEED; w = grow(w, dt * SPEED); if (!past.length || month - past[past.length - 1][0] > 0.16) past.push([month, { ...w }]); while (past[0][0] < month - SPAN) past.shift(); told -= dt; if (told <= 0) { told = 0.3; p.tell({ ...w }, month); } } note += dt;
       show.g = near(show.g, w.g, dt, 5); show.d = near(show.d, w.d, dt, 5); show.k = near(show.k, w.k, dt, 5); show.dry = near(show.dry, w.dry > 0 ? 1 : 0, dt, 2);
       const hz = f.y - s * 0.4, low = f.y + s * 0.5, lush = show.g;
@@ -60,7 +62,7 @@ export function makeForest(): Sim<ForestP> {
       const sward = (row: number) => { for (let j = 0; j < 2; j++) { line(c, mix(dryCol, j ? [142, 232, 130] : [70, 200, 106], tone), 1.1 + (0.35 + ((row + 0.5) / ROWS) * 1.1) * 0.7); c.beginPath(); for (let i = Math.floor((n * row) / ROWS); i < (n * (row + 1)) / ROWS; i++) { if ((i % 3 === 0) !== !!j || rnd(i, 5.3) >= 0.25 + lush * 1.1) continue; const v = (i + 0.5) / n, y = at(v), x = rnd(i, 12.98) * f.w, h = s * 0.075 * (0.35 + v * 1.1) * (0.35 + lush * 0.95) * (0.7 + 0.6 * rnd(i, 8.1)), b = Math.sin(t * 1.3 + x * 0.013) * h * 0.18; for (const q of [-0.3, 0, 0.32]) { c.moveTo(x, y); c.quadraticCurveTo(x + q * h * 0.4, y - h * 0.6, x + q * h + b, y - h); } } c.stroke(); } };
       c.lineCap = "round";
       // প্রাণী, দূর থেকে কাছে
-      type Beast = { y: number; go: () => void }; const zoo: Beast[] = [], half = Math.min(f.w / 2 / s - 0.05, 1.15), roam = (i: number, seed: number, max: number, u: number, art: typeof deer) => { const a = clamp(max - i); if (!a) return; const v = 0.12 + 0.84 * ((i * 0.755 + seed * 0.21) % 1), q = t * (0.05 + 0.05 * rnd(i, seed + 1)) + i * 2.1, x = f.x + (Math.sin(q) * 0.3 + ((i * 0.618 + seed * 0.37) % 1) * 1.4 - 0.7) * half * s, y = hz + s * 0.05 + (low - hz) * v; zoo.push({ y, go: () => walk(c, art, x, y, s * u * (0.55 + 0.6 * v), Math.cos(q) > 0 ? 1 : -1, t + i, a) }); };
+      type Beast = { y: number; go: () => void }; const zoo: Beast[] = [], half = Math.min(f.w / 2 / s - 0.2, 0.9), roam = (i: number, seed: number, max: number, u: number, art: typeof deer) => { const a = clamp(max - i); if (!a) return; const v = 0.12 + 0.84 * ((i * 0.755 + seed * 0.21) % 1), q = clock * (0.05 + 0.05 * rnd(i, seed + 1)) + i * 2.1, x = f.x + (Math.sin(q) * 0.3 + ((i * 0.618 + seed * 0.37) % 1) * 1.4 - 0.7) * half * s, y = hz + s * 0.05 + (low - hz) * v; zoo.push({ y, go: () => walk(c, art, x, y, s * u * (0.55 + 0.6 * v), Math.cos(q) > 0 ? 1 : -1, clock + i, a) }); };
       for (let i = 0; i < Math.min(64, Math.ceil(show.d)); i++) roam(i, 4.3, show.d, 0.17, deer); for (let i = 0; i < Math.min(16, Math.ceil(show.k)); i++) roam(i, 9.1, show.k, 0.245, tiger); zoo.sort((a, b) => a.y - b.y);
       let k = 0; for (let row = 0; row < ROWS; row++) { const y = at((row + 0.5) / ROWS); while (k < zoo.length && zoo[k].y < y) zoo[k++].go(); sward(row); } while (k < zoo.length) zoo[k++].go();
       if (show.dry > 0.02) { c.fillStyle = `rgb(255 150 40 / ${0.13 * show.dry})`; c.fillRect(0, 0, f.w, f.h); }

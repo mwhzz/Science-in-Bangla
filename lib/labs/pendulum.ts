@@ -2,7 +2,7 @@ import { arrow, ball, dot, glow, line, put, ring, rnd, seg, starsBack, TAU, text
 import { bn } from "../format";
 import { box, mini, clamp, near, label, type Sim } from "./sim";
 
-export const PLACES = [{ n: "পৃথিবী", g: 9.81 }, { n: "মঙ্গল", g: 3.71 }, { n: "চাঁদ", g: 1.62 }];
+export const PLACES = [{ n: "পৃথিবী", at: "পৃথিবীতে", g: 9.81 }, { n: "মঙ্গল", at: "মঙ্গলে", g: 3.71 }, { n: "চাঁদ", at: "চাঁদে", g: 1.62 }];
 /** ছোট দোলার সূত্র */
 export const period = (cm: number, g: number) => TAU * Math.sqrt(cm / 100 / g);
 export type PendulumP = { L: number; place: number; run: boolean; force: boolean; report: (T: number | null, amp: number) => void; release: () => void };
@@ -71,10 +71,10 @@ export function makePendulum(): Sim<PendulumP> {
       const [X, Y] = pivot(f), [bx, by, l] = bob(f), A = Math.abs(held ? th : amp());
 
       // চাঁদা আর মাপকাঠি
-      const R = s * 0.33; line(c, "rgb(255 236 214 / .5)", 1.2); c.beginPath(); c.arc(X, Y, R, Math.PI / 2 - MAX, Math.PI / 2 + MAX); c.stroke();
+      const R = s * 0.235, ink = "rgb(30 12 4 / .8)"; line(c, "rgb(255 236 214 / .5)", 1.2); c.beginPath(); c.arc(X, Y, R, Math.PI / 2 - MAX, Math.PI / 2 + MAX); c.stroke();
       for (let d = -70; d <= 70; d += 10) { const q = d * RAD, k = d % 30 ? 0.94 : 0.88; seg(c, X + R * Math.sin(q), Y + R * Math.cos(q), X + R * k * Math.sin(q), Y + R * k * Math.cos(q)); }
       c.fillStyle = "rgb(255 196 120 / .2)"; c.beginPath(); c.moveTo(X, Y); c.arc(X, Y, R, Math.PI / 2 - A, Math.PI / 2 + A); c.closePath(); c.fill();
-      label(c, `${bn(Math.round(A / RAD))}°`, X + (R + s * 0.09) * Math.sin(A + 0.12), Y + (R + s * 0.09) * Math.cos(A + 0.12), s * 0.06, "#fff");
+      label(c, `${bn(Math.round(A / RAD))}°`, X + s * 0.33, Y + s * 0.085, s * 0.062, "#fff", ink);
       c.setLineDash([3, 7]); line(c, "rgb(255 236 214 / .42)", 1.4); seg(c, X, Y, X, Y + REACH * s + s * 0.06); c.setLineDash([]);
       for (let k = 50; k <= 200; k += 50) { const yy = Y + (k / 200) * REACH * s; line(c, "rgb(255 236 214 / .6)", 1.6); seg(c, X - s * 0.028, yy, X + s * 0.028, yy); if (!p.force) label(c, bn(k), X - s * 0.1, yy, s * 0.05, "rgb(255 240 222 / .85)"); }
 
@@ -92,16 +92,16 @@ export function makePendulum(): Sim<PendulumP> {
 
       if (p.force) {
         const k = s * 0.24, ten = (Math.cos(th) + (om * om * L) / 100 / g) * k, v = (om * Math.sqrt(L / 100 / g)) * s * 0.4;
-        arrow(c, bx, by, 0, k, "#ffd9b0", s * 0.014); label(c, "ওজন", bx + s * 0.13, by + k, s * 0.055, "#ffe6cb");
-        arrow(c, bx, by, -Math.sin(th) * ten, -Math.cos(th) * ten, "#fff", s * 0.014); label(c, "টান", bx - Math.sin(th) * ten + s * 0.1, by - Math.cos(th) * ten, s * 0.055, "#fff");
-        if (Math.abs(v) > s * 0.03) { arrow(c, bx, by, Math.cos(th) * v, -Math.sin(th) * v, "#ffc247", s * 0.014); label(c, "বেগ", bx + Math.cos(th) * (v + Math.sign(v) * s * 0.1), by - Math.sin(th) * (v + Math.sign(v) * s * 0.1), s * 0.055, "#ffd98a"); }
+        arrow(c, bx, by, 0, k, "#ffd9b0", s * 0.014); label(c, "ওজন", bx, by + k + s * 0.055, s * 0.055, "#ffe6cb", ink);
+        arrow(c, bx, by, -Math.sin(th) * ten, -Math.cos(th) * ten, "#fff", s * 0.014); label(c, "টান", bx - Math.sin(th) * ten + s * 0.1, by - Math.cos(th) * ten, s * 0.055, "#fff", ink);
+        if (Math.abs(v) > s * 0.03) { arrow(c, bx, by, Math.cos(th) * v, -Math.sin(th) * v, "#ffc247", s * 0.014); label(c, "বেগ", bx + Math.cos(th) * (v + Math.sign(v) * s * 0.1), by - Math.sin(th) * (v + Math.sign(v) * s * 0.1), s * 0.055, "#ffd98a", ink); }
       }
 
       if (mini()) return;
       // সময়ের সঙ্গে কোণ
       const gx = f.x - s * 1.0, gw = s * 2, gy = f.y + s * 0.6, gh = s * 0.36, my = gy + gh * 0.5, px = (q: number) => gx + gw * (1 - (time - q) / SPAN);
       c.fillStyle = "rgb(18 6 2 / .62)"; box(c, gx, gy, gw, gh, s * 0.06); c.fill(); line(c, "rgb(255 230 204 / .22)", 1); c.stroke(); seg(c, gx + s * 0.04, my, gx + gw - s * 0.04, my);
-      const top = Math.max(A, 12 * RAD), high = gh * 0.25; c.save(); box(c, gx, gy, gw, gh, s * 0.06); c.clip();
+      const top = Math.max(A, 12 * RAD), high = gh * 0.22; c.save(); box(c, gx, gy, gw, gh, s * 0.06); c.clip();
       line(c, "#ffb45e", Math.max(2, s * 0.011)); c.lineJoin = "round"; c.beginPath(); past.forEach(([q, v], i) => { const yy = my - (v / top) * high; if (i) c.lineTo(px(q), yy); else c.moveTo(px(q), yy); }); c.stroke(); c.restore();
       if (past.length > 1) { const [q, v] = past[past.length - 1]; put(c, glow("255 190 110"), px(q) - 2, my - (v / top) * high, s * 0.09); dot(c, px(q) - 2, my - (v / top) * high, s * 0.018, "#fff"); }
       const n = ups.length; if (n > 1 && ups[n - 2] > time - SPAN + 0.1) { const a = px(ups[n - 2]), b = px(ups[n - 1]), yy = gy + gh * 0.12; line(c, "rgb(255 255 255 / .8)", 1.4); seg(c, a, yy, b, yy); seg(c, a, yy - 4, a, yy + 4); seg(c, b, yy - 4, b, yy + 4); c.fillStyle = "#2a1006"; const tw = s * 0.07; c.fillRect((a + b) / 2 - tw / 2, yy - tw / 2, tw, tw); text(c, "T", (a + b) / 2, yy, s * 0.065, "#fff", MATH_FONT); }
