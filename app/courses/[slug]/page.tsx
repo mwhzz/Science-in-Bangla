@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Art } from "@/components/Art";
 import { Buy } from "@/components/Buy";
 import { CourseCard } from "@/components/CourseCard";
 import { Curriculum, type Step } from "@/components/Curriculum";
 import { Icon } from "@/components/Icon";
 import { Lab } from "@/components/Labs";
 import { Prose, Tx } from "@/components/Rich";
+import { SceneCanvas } from "@/components/SceneCanvas";
 import { COURSES, courseOf, lessonsOf, lite, LITE } from "@/content";
 import { POINTS } from "@/content/points";
 import { bn, minutes } from "@/lib/format";
@@ -35,13 +35,14 @@ export default async function Page({ params }: P) {
     <div className={`s-${c.subject}`}>
       <div className="cd">
         <header className="cd-hero">
+          <span className={`hero-bg bg-${c.subject}`} data-now /><SceneCanvas scene={c.art} />
           <div className="cd-say">
             <nav className="crumbs" aria-label="অবস্থান"><Link href={`/subjects/${s.id}/`}>{s.name}</Link><span aria-hidden="true">/</span><Link href={`/subjects/${s.id}/#${t.id}`}>{t.name}</Link></nav>
             <h1>{c.title}</h1>
             <p>{c.subtitle}</p>
             <ul><li><Icon name="user" />{lv.name}</li><li><Icon name="clock" />{minutes(l.minutes)}</li><li><Icon name="book" />{bn(l.lessons)}টি পাঠ</li></ul>
           </div>
-          <div className="on-color cd-art"><Art name={c.art} /></div>
+          <div className="hero-art cd-art" />
         </header>
 
         <aside className="cd-side"><div className="card cd-buy">

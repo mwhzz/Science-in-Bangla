@@ -21,7 +21,7 @@ npm run dev
 | কোর্স ও পাঠ | `content/math.ts`, `physics.ts`, `chemistry.ts`, `biology.ts` |
 | কোর্সের মূল পয়েন্ট | `content/points.ts` |
 | রং ও ডিজাইন | `app/globals.css` (ওপরের `:root` অংশ) |
-| কোর্সের ছবি | `components/Art.tsx` |
+| কোর্সের চলমান ছবি | `lib/arts/` (বিষয় ধরে চারটা ফাইল, আঁকার সাধারণ জিনিস `lib/draw.ts`-এ) |
 | ল্যাব | `components/Labs.tsx` |
 
 ### পাঠে ভিডিও যোগ করা

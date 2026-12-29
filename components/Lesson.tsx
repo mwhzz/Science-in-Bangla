@@ -6,7 +6,7 @@ import type { CourseLite, FlatLesson, Question } from "@/content";
 import { bn, minutes, taka } from "@/lib/format";
 import { QUIZ_PASS } from "@/lib/site";
 import { actions, useProgress, useReady, useStore } from "@/lib/store";
-import { Art } from "./Art";
+import { Cover } from "./Cover";
 import { Icon } from "./Icon";
 import { Lab } from "./Labs";
 import { Prose, Tx } from "./Rich";
@@ -50,7 +50,7 @@ export function LessonView({ course, lesson, list }: { course: CourseLite; lesso
   return (
     <div className={`learn s-${course.subject}`}>
       <article className="card stage">
-        {lesson.video && open ? <Video url={lesson.video} title={lesson.title} /> : !lesson.lab && !lesson.quiz && <div className="cover glow"><span className="on-color"><Art name={course.art} /></span></div>}
+        {lesson.video && open ? <Video url={lesson.video} title={lesson.title} /> : !lesson.lab && !lesson.quiz && <Cover c={course} className="cover" />}
         <div className="body">
           <Link className="link mute" href={`/courses/${course.slug}/`}><Icon name="back" />{course.title}</Link>
           <h1>{lesson.title}</h1>

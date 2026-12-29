@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { bn } from "@/lib/format";
 import { LabTex } from "./LabTex";
@@ -136,4 +137,10 @@ export function LabPlayground({ first = "ph" }: { first?: LabId }) {
       <div className={`card s-${cur.subject}`}><Lab id={id} /></div>
     </>
   );
+}
+/** ল্যাবের পাতা: ঠিকানায় ?lab=ph থাকলে সেই ল্যাবটাই আগে খোলে */
+export function LabsPage() {
+  const want = useSearchParams().get("lab");
+  const id = LABS.find((l) => l.id === want)?.id ?? "pendulum";
+  return <LabPlayground key={id} first={id} />;
 }

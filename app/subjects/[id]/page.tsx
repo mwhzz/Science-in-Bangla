@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
+import { Rest } from "@/components/Extra";
 import { SceneCanvas } from "@/components/SceneCanvas";
 import { LITE } from "@/content";
 import { bn } from "@/lib/format";
-import { classOf, SUBJECTS, subjectOf } from "@/lib/site";
+import { classOf, LABS, SUBJECTS, subjectOf } from "@/lib/site";
 
 type P = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function Page({ params }: P) {
   const s = subjectOf((await params).id);
-  const list = LITE.filter((c) => c.subject === s.id);
+  const list = LITE.filter((c) => c.subject === s.id), lab = LABS.find((l) => l.subject === s.id)!;
   return (
     <div className={`s-${s.id}`}>
       <div className="hero mini">
@@ -33,9 +34,10 @@ export default async function Page({ params }: P) {
             const inner = <><h3>{t.name}</h3><span className="mute">{t.blurb}</span>{c.length ? <span className="tag">{bn(c.length)}টি কোর্স, {c.map((x) => classOf(x.level)).join(", ")}</span> : <span className="tag plain">কোর্স আসছে</span>}</>;
             return c.length ? <Link key={t.id} id={t.id} className="card topic-card" href={c.length === 1 ? `/courses/${c[0].slug}/` : `/courses/?subject=${s.id}&topic=${t.id}`}>{inner}</Link> : <div key={t.id} id={t.id} className="card topic-card">{inner}</div>;
           })}
+          {s.topics.length % 2 > 0 && <Link className="card topic-card lab-card" href={`/labs/?lab=${lab.id}`}><h3>{lab.name}</h3><span className="mute">{lab.blurb}</span><span className="tag">ল্যাব, সবার জন্য খোলা</span></Link>}
         </div>
       </section>
-      <section className="block"><div className="block-head"><h2>{s.name} কোর্স</h2></div><div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}</div></section>
+      <section className="block"><div className="block-head"><h2>{s.name} কোর্স</h2></div><div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest scene={s.id} title="কোনটা আগে নেবে?" text="প্রতিটি কোর্সের প্রথম পাঠ ফ্রি। একটা করে পড়ে দেখো, যেটা তোমার জন্য ঠিক মনে হয় সেটা দিয়ে শুরু করো।" href={`/courses/?subject=${s.id}`} cta="ক্লাস ধরে বাছো" /></div></section>
     </div>
   );
 }

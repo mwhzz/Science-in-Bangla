@@ -3,8 +3,9 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { CourseLite } from "@/content";
 import { bn } from "@/lib/format";
-import { LEVELS, SUBJECTS, subjectOf, topicOf } from "@/lib/site";
+import { classOf, LEVELS, SUBJECTS, subjectOf, topicOf, type SubjectId } from "@/lib/site";
 import { CourseCard } from "./CourseCard";
+import { Rest, Suggest } from "./Extra";
 import { Icon } from "./Icon";
 
 export function Catalog({ courses }: { courses: CourseLite[] }) {
@@ -45,8 +46,8 @@ export function Catalog({ courses }: { courses: CourseLite[] }) {
         <p className="mute" aria-live="polite">{bn(list.length)}টি কোর্স</p>
         </div>
       </div>
-      {list.length ? <div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}</div>
-        : <div className="card empty"><h2>এমন কোর্স এখনো নেই</h2><p className="mute">অন্য শব্দ দিয়ে খোঁজো, অথবা বাছাইগুলো তুলে দাও।</p><button className="btn" onClick={() => window.history.replaceState(null, "", location.pathname)}>সব কোর্স দেখাও</button></div>}
+      {list.length ? <div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest key={subject} scene={(subject || "physics") as SubjectId} title="নিজের ক্লাস ধরে বাছো" text="কোনটা দিয়ে শুরু করবে বুঝতে না পারলে ক্লাসটা চেপে দাও।"><div className="choices">{LEVELS.map((l) => <button key={l.id} aria-pressed={level === l.id} onClick={() => { set({ q: "", subject: "", topic: "", price: "", level: level === l.id ? "" : l.id }); scrollTo({ top: 0 }); }}>{classOf(l.id)}</button>)}</div></Rest></div>
+        : <><div className="card empty"><h2>এমন কোর্স এখনো নেই</h2><p className="mute">অন্য শব্দ দিয়ে খোঁজো, অথবা বাছাইগুলো তুলে দাও।</p><button className="btn" onClick={() => window.history.replaceState(null, "", location.pathname)}>সব কোর্স দেখাও</button></div><Suggest courses={courses} title="এগুলো দেখতে পারো" /></>}
     </>
   );
 }

@@ -4,8 +4,9 @@ import type { CourseLite } from "@/content";
 import { bn } from "@/lib/format";
 import { LEVELS, SUBJECTS } from "@/lib/site";
 import { actions, useProgress, useReady, useStore } from "@/lib/store";
-import { Art } from "./Art";
+import { Cover } from "./Cover";
 import { CourseCard } from "./CourseCard";
+import { Rest } from "./Extra";
 import { Icon } from "./Icon";
 
 const DAYS = ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহ", "শুক্র", "শনি"];
@@ -17,7 +18,7 @@ function Going({ c }: { c: CourseLite }) {
   while (next < c.lessons && done[`${c.slug}/${next}`]) next++;
   return (
     <div className={`card go s-${c.subject}`}>
-      <div className="thumb"><Art name={c.art} /></div>
+      <Cover c={c} />
       <div className="t"><h3>{c.title}</h3><div className="bar"><i style={{ width: `${pct}%` }} /></div><span className="mute small">{bn(n)}/{bn(c.lessons)} পাঠ শেষ</span></div>
       {pct === 100 ? <Link className="btn soft" href={`/certificate/?c=${c.slug}`}><Icon name="award" />সনদ</Link> : <Link className="btn" href={`/learn/${c.slug}/${next}/`}>{n ? "চালিয়ে যাও" : "শুরু করো"}</Link>}
     </div>
@@ -55,8 +56,8 @@ export function My({ courses }: { courses: CourseLite[] }) {
       <section className="block" style={{ marginTop: 44 }}><div className="block-head"><h2>চলছে</h2></div>
         {mine.length ? <div className="stack">{mine.map((c) => <Going key={c.slug} c={c} />)}</div> : <div className="card empty"><h3>এখনো কোনো কোর্স নাওনি</h3><p className="mute">দুটি কোর্স একদম ফ্রি, সেখান থেকে শুরু করতে পারো।</p><Link className="btn" href="/courses/?price=free">ফ্রি কোর্স দেখো</Link></div>}
       </section>
-      {saved.length > 0 && <section className="block"><div className="block-head"><h2>পছন্দের তালিকা</h2></div><div className="courses">{saved.map((c) => <CourseCard key={c.slug} c={c} />)}</div></section>}
-      {suggest.length > 0 && <section className="block"><div className="block-head"><h2>তোমার লেভেলের কোর্স</h2></div><div className="courses">{suggest.map((c) => <CourseCard key={c.slug} c={c} />)}</div></section>}
+      {saved.length > 0 && <section className="block"><div className="block-head"><h2>পছন্দের তালিকা</h2></div><div className="courses">{saved.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest scene="math" title="আরও জমিয়ে রাখো" text="কোর্সের কার্ডে হৃদয় চিহ্নে চাপ দিলে সেটা এখানে এসে জমা হয়।" href="/courses/" cta="কোর্স খোঁজো" /></div></section>}
+      {suggest.length > 0 && <section className="block"><div className="block-head"><h2>তোমার লেভেলের কোর্স</h2></div><div className="courses">{suggest.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest scene="physics" title="সহজ বা কঠিন লাগছে?" text="ওপরে তোমার লেভেল বদলালে এই তালিকাও বদলে যাবে। অথবা সব লেভেলের কোর্স একসঙ্গে দেখো।" href="/courses/" cta="সব কোর্স" /></div></section>}
     </>
   );
 }

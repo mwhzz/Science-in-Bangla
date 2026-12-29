@@ -1,53 +1,14 @@
+import { arrow, ball, glow, gridBack, hexBack, line, MATH_FONT, motesBack, put, ring, rnd, seg, setZoom, starsBack, TAU, text, zoom, type Scene, type Stage } from "./draw";
+import { ARTS, ART_START } from "./arts";
 import type { SubjectId } from "./site";
 
 /** হিরোর চলমান দৃশ্য। প্রতিটা একটা ফাংশন: ক্যানভাস, দৃশ্যের কেন্দ্র আর সময় পেলে একটা ফ্রেম আঁকে।
  *  সাইটের থিমের ওপর নির্ভর করে না: পেছনের রং CSS দেয়, এখানে শুধু হালকা রেখা আর আলো। */
-export type Stage = { w: number; h: number; x: number; y: number; s: number; mx: number; my: number; zoom: number };
-type C = CanvasRenderingContext2D;
-type Scene = (c: C, f: Stage, t: number) => void;
-const TAU = Math.PI * 2;
-
-// ---- একবার এঁকে রাখা ছোট ছবি: আলোর আভা আর গোলক ----
-const cache = new Map<string, HTMLCanvasElement>();
-function sprite(key: string, size: number, paint: (c: C, r: number) => void) {
-  let el = cache.get(key);
-  if (!el) { el = document.createElement("canvas"); el.width = el.height = size; paint(el.getContext("2d")!, size / 2); cache.set(key, el); }
-  return el;
-}
-function put(c: C, img: HTMLCanvasElement, x: number, y: number, r: number, a = 1) {
-  if (r <= 0 || a <= 0) return;
-  const old = c.globalAlpha; c.globalAlpha = old * Math.min(1, a); c.drawImage(img, x - r, y - r, r * 2, r * 2); c.globalAlpha = old;
-}
-const glow = (rgb: string) => sprite("g" + rgb, 256, (c, r) => {
-  const g = c.createRadialGradient(r, r, 0, r, r, r);
-  for (const [k, a] of [[0, 1], [0.18, 0.62], [0.4, 0.24], [0.7, 0.06], [1, 0]]) g.addColorStop(k, `rgb(${rgb} / ${a})`);
-  c.fillStyle = g; c.fillRect(0, 0, r * 2, r * 2);
-});
-const ball = (hi: string, mid: string, low: string) => sprite(hi + mid + low, 160, (c, r) => {
-  const g = c.createRadialGradient(r * 0.68, r * 0.58, r * 0.04, r, r, r * 1.02);
-  g.addColorStop(0, "#fff"); g.addColorStop(0.16, hi); g.addColorStop(0.62, mid); g.addColorStop(1, low);
-  c.fillStyle = g; c.beginPath(); c.arc(r, r, r - 1, 0, TAU); c.fill();
-});
-const rnd = (i: number, k: number) => { const v = Math.sin((i + 1) * k) * 43758.5453; return v - Math.floor(v); };
-const line = (c: C, col: string, w: number) => { c.strokeStyle = col; c.lineWidth = w; };
-const seg = (c: C, a: number, b: number, x: number, y: number) => { c.beginPath(); c.moveTo(a, b); c.lineTo(x, y); c.stroke(); };
-const ring = (c: C, x: number, y: number, r: number) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); };
-
-// ছোট কার্ডে পুরো দৃশ্যটা ছোট করে আঁকা হয় (zoom); যে লেখা পড়া যাবে না সেটা তখন বাদ
-let zoom = 1;
-const text = (c: C, s: string, x: number, y: number, px: number, col: string, font = "600 {} system-ui, sans-serif") => { if (px * zoom < 8.5) return; c.font = font.replace("{}", `${px.toFixed(1)}px`); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = col; c.fillText(s, x, y); };
-const MATH_FONT = "italic 400 {} KaTeX_Main, Georgia, serif";
-const arrow = (c: C, x: number, y: number, dx: number, dy: number, col: string, w: number) => { const q = Math.atan2(dy, dx), h = w * 3.6, X = x + dx, Y = y + dy; line(c, col, w); c.lineCap = "round"; seg(c, x, y, X - Math.cos(q) * h * 0.7, Y - Math.sin(q) * h * 0.7); c.fillStyle = col; c.beginPath(); c.moveTo(X, Y); c.lineTo(X - h * Math.cos(q - 0.45), Y - h * Math.sin(q - 0.45)); c.lineTo(X - h * Math.cos(q + 0.45), Y - h * Math.sin(q + 0.45)); c.fill(); };
 
 // ---- গণিত: তিনটা চাকা একটার মাথায় আরেকটা ঘোরে, শেষ বিন্দুটা ঢেউ আঁকে (sin θ + sin 3θ/3 + sin 5θ/5) ----
 const TERMS = [1, 3, 5];
 const math: Scene = (c, f, t) => {
-  const g = 46, px = f.mx * -10, py = f.my * -10;
-  line(c, "rgb(255 255 255 / .055)", 1); c.beginPath();
-  for (let x = ((f.x + px) % g) - g; x < f.w + g; x += g) { c.moveTo(x, 0); c.lineTo(x, f.h); }
-  for (let y = ((f.y + py) % g) - g; y < f.h + g; y += g) { c.moveTo(0, y); c.lineTo(f.w, y); }
-  c.stroke();
-
+  const px = f.mx * -10, py = f.my * -10; gridBack(c, f);
   const R = f.s * 0.47, cx = f.x - f.s * 0.56 + px, cy = f.y + py, a = t * 0.85, x0 = cx + R * 1.86, k = R * 0.3;
   put(c, glow("120 180 255"), cx, cy, R * 3, 0.42);
   line(c, "rgb(255 255 255 / .22)", 1.2); seg(c, cx - R * 1.75, cy, f.w, cy); seg(c, cx, cy - R * 1.6, cx, cy + R * 1.6); seg(c, x0, cy - R * 1.25, x0, cy + R * 1.25);
@@ -79,7 +40,7 @@ const math: Scene = (c, f, t) => {
   // তিনটা আলাদা ঢেউ, যোগ হয়ে বড়টা
   TERMS.forEach((n, i) => { c.beginPath(); for (let p = 0; p <= end; p += 4) c.lineTo(x0 + p, cy - (R * Math.sin(n * (a - p / k))) / n); line(c, `rgb(190 224 255 / ${0.42 - i * 0.07})`, 1.3); c.setLineDash(i ? [2, 5] : [6, 5]); c.stroke(); c.setLineDash([]); });
   // অক্ষে π-র ঘর, ঢেউয়ের সঙ্গে সরে
-  for (let m = 0; m < 12; m++) { const p = k * ((a % TAU) + m * Math.PI); if (p > 14 && p < end - 12) { line(c, "rgb(255 255 255 / .6)", 1.4); seg(c, x0 + p, cy - 5, x0 + p, cy + 5); text(c, m % 2 ? "π" : "2π", x0 + p, cy + 17, Math.max(11, R * 0.13), "rgb(255 255 255 / .72)", MATH_FONT); } }
+  for (let m = 0; m < 12; m++) { const p = k * ((a % TAU) + m * Math.PI); if (p > 14 && p < end - 12) { line(c, "rgb(255 255 255 / .6)", 1.4); seg(c, x0 + p, cy - 5, x0 + p, cy + 5); text(c, m % 2 ? "π" : "2π", x0 + p + R * 0.15, cy + 14, Math.max(11, R * 0.13), "rgb(255 255 255 / .72)", MATH_FONT); } }
   c.lineJoin = "round"; trace(); line(c, "rgb(140 196 255 / .28)", 11); c.stroke(); trace(); line(c, "#fff", 3.4); c.stroke();
   c.setLineDash([3, 7]); line(c, "rgb(255 255 255 / .75)", 1.6); seg(c, x, y, x0, y); c.setLineDash([]);
   put(c, glow("190 224 255"), x, y, 30, 0.9); put(c, glow("190 224 255"), x0, y, 26, 0.8);
@@ -90,7 +51,7 @@ const math: Scene = (c, f, t) => {
 const PLANETS = [{ r: 0.62, z: 0.046, at: -3.6 }, { r: 1.02, z: 0.078, at: -1.1 }, { r: 1.72, z: 0.1, at: -0.75 }];
 const physics: Scene = (c, f, t) => {
   const { s } = f, X = f.x + f.mx * -14, Y = f.y + s * 0.02 + f.my * -10, tilt = 0.37 + f.my * 0.05;
-  for (let i = 0; i < 110; i++) { const a = 0.18 + 0.6 * rnd(i, 4.58) * (0.6 + 0.4 * Math.sin(t * 0.9 + i)); c.fillStyle = `rgb(255 232 208 / ${a.toFixed(3)})`; c.beginPath(); c.arc(rnd(i, 12.98) * f.w + f.mx * -5, rnd(i, 78.23) * f.h * 0.8 + f.my * -4, 0.5 + rnd(i, 37.7) ** 3 * 1.3, 0, TAU); c.fill(); }
+  starsBack(c, f, t);
   const dip = (r: number) => (s * 0.62) / (1 + (r * 2.1) ** 1.5), at = (r: number, q: number): [number, number] => [X + r * s * Math.cos(q), Y + r * s * Math.sin(q) * tilt + dip(r)];
   const fade = (r: number) => Math.max(0, 0.62 * (1 - r / 3.3) ** 1.3);
   put(c, glow("255 150 66"), X, Y + s * 0.3, s * 1.9, 0.5);
@@ -132,9 +93,7 @@ const H2: Atom[] = [[-0.065, 0, 0.085, "H"], [0.065, 0, 0.085, "H"]], O2: Atom[]
 const MOLS: { m: Atom[]; x: number; y: number }[] = [{ m: H2, x: -0.98, y: -0.42 }, { m: H2, x: -0.72, y: 0.12 }, { m: O2, x: -1.02, y: 0.62 }, { m: W, x: 0.74, y: -0.5 }, { m: W, x: 0.98, y: 0.2 }];
 const chemistry: Scene = (c, f, t) => {
   const { s } = f, X = f.x + f.mx * -8, Y = f.y + f.my * -6, P = (x: number, y: number): [number, number] => [X + x * s, Y + y * s];
-  for (let i = 0; i < 46; i++) { const a = rnd(i, 4.58), y = (((rnd(i, 78.23) - t * (0.012 + a * 0.02)) % 1) + 1) % 1; put(c, glow("255 170 214"), rnd(i, 12.98) * f.w + f.mx * -10 * a, y * f.h, 3 + a * 9, 0.14 + a * 0.2); }
-  // পেছনে মৌচাকের মতো কার্বনের জাল
-  { const h = 34, W3 = h * Math.sqrt(3); line(c, "rgb(255 200 228 / .075)", 1.1); c.beginPath(); for (let j = -1; j * h * 1.5 < f.h + h; j++) for (let i = -1; i * W3 < f.w + W3; i++) { const hx = i * W3 + (j % 2 ? W3 / 2 : 0) + f.mx * -5, hy = j * h * 1.5 + f.my * -5; for (let k = 0; k < 4; k++) { const q = (k * TAU) / 6 - Math.PI / 2; if (k) c.lineTo(hx + h * Math.cos(q), hy + h * Math.sin(q)); else c.moveTo(hx + h * Math.cos(q), hy + h * Math.sin(q)); } } c.stroke(); }
+  hexBack(c, f, t);
   put(c, glow("255 96 172"), ...P(0, 0.45), s * 1.7, 0.55);
   c.fillStyle = "rgb(20 2 14 / .28)"; for (const k of [1, 0.8, 0.62]) { c.beginPath(); c.ellipse(...P(0, 0.985), s * 0.86 * k, s * 0.06 * k, 0, 0, TAU); c.fill(); }
   const nk = 0.135, top = -0.36, sh = -0.02, bw = 0.66, bot = 0.96, body = () => { c.beginPath(); c.moveTo(...P(-nk, top)); c.lineTo(...P(-nk, sh)); c.lineTo(...P(-bw + 0.05, bot - 0.17)); c.quadraticCurveTo(...P(-bw - 0.06, bot), ...P(-bw + 0.13, bot)); c.lineTo(...P(bw - 0.13, bot)); c.quadraticCurveTo(...P(bw + 0.06, bot), ...P(bw - 0.05, bot - 0.17)); c.lineTo(...P(nk, sh)); c.lineTo(...P(nk, top)); };
@@ -166,7 +125,7 @@ const chemistry: Scene = (c, f, t) => {
 const SEQ = "ATGCCGTAAGCTTGACGATCCAGTTACGGATCTAGC", PAIR: Record<string, string> = { A: "T", T: "A", G: "C", C: "G" }, INK: Record<string, string> = { A: "215 255 190", T: "120 226 150", G: "245 255 235", C: "76 196 128" };
 const biology: Scene = (c, f, t) => {
   const { s } = f, n = 30, gap = s * 0.128, R = s * 0.4, th = 0.42, ux = Math.sin(th), uy = -Math.cos(th), X = f.x + f.mx * -10, Y = f.y + f.my * -8;
-  for (let i = 0; i < 40; i++) { const a = rnd(i, 4.58), y = (((rnd(i, 78.23) - t * (0.006 + a * 0.012)) % 1) + 1) % 1; put(c, glow("170 255 200"), (rnd(i, 12.98) + 0.012 * Math.sin(t * 0.5 + i)) * f.w + f.mx * -12 * a, y * f.h, 3 + a * 13, 0.1 + a * 0.2); }
+  motesBack(c, f, t);
   // দূরে ভাসা কোষ: ঝিল্লি, নিউক্লিয়াস, ছোট অঙ্গাণু
   for (let i = 0; i < 7; i++) { const r = 34 + rnd(i, 5.2) * 58, x = (rnd(i, 14.7) + 0.02 * Math.sin(t * 0.13 + i * 2)) * f.w + f.mx * -16, y = (rnd(i, 61.3) + 0.03 * Math.cos(t * 0.11 + i)) * f.h + f.my * -12, wob = (k: number) => { c.beginPath(); for (let j = 0; j <= 40; j++) { const q = (j / 40) * TAU, m = r * k * (1 + 0.045 * Math.sin(q * 3 + t * 0.5 + i) + 0.03 * Math.sin(q * 5 - t * 0.4)); c.lineTo(x + m * Math.cos(q), y + m * Math.sin(q)); } };
     c.fillStyle = "rgb(150 255 195 / .035)"; wob(1); c.fill(); line(c, "rgb(170 255 208 / .16)", 1.6); c.stroke(); line(c, "rgb(170 255 208 / .08)", 1); wob(0.92); c.stroke(); c.fillStyle = "rgb(170 255 208 / .1)"; c.beginPath(); c.arc(x + r * 0.16, y - r * 0.1, r * 0.3, 0, TAU); c.fill(); c.beginPath(); c.arc(x + r * 0.2, y - r * 0.13, r * 0.11, 0, TAU); c.fill(); for (let k = 0; k < 4; k++) { const q = k * 1.7 + i + t * 0.05; c.beginPath(); c.ellipse(x + r * 0.62 * Math.cos(q), y + r * 0.62 * Math.sin(q), r * 0.11, r * 0.055, q, 0, TAU); c.fill(); } }
@@ -191,6 +150,7 @@ const biology: Scene = (c, f, t) => {
 };
 
 /** কোন মুহূর্ত থেকে শুরু করলে ছবিটা সবচেয়ে গোছানো দেখায় */
-export const START: Record<SubjectId, number> = { math: 8.3, physics: 6, chemistry: 6, biology: 6 };
-const SCENES: Record<SubjectId, Scene> = { math, physics, chemistry, biology };
-export function drawScene(id: SubjectId, c: C, f: Stage, t: number) { zoom = f.zoom; c.save(); SCENES[id](c, f, t); c.restore(); }
+export const START: Record<string, number> = { math: 8.3, physics: 6, chemistry: 6, biology: 6, ...ART_START };
+const SUBJECT_SCENES: Record<SubjectId, Scene> = { math, physics, chemistry, biology };
+const SCENES: Record<string, Scene> = { ...ARTS, ...SUBJECT_SCENES };
+export function drawScene(id: string, c: CanvasRenderingContext2D, f: Stage, t: number) { setZoom(f.zoom); c.save(); SCENES[id](c, f, t); c.restore(); }
