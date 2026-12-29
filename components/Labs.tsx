@@ -1,9 +1,9 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { bn } from "@/lib/format";
 import { bound, ELEMENTS, HALF, holds, makeAtom, SHELLS, steady, type Bit } from "@/lib/labs/atom";
-import { FIELD, makeCannon, near2, reach } from "@/lib/labs/cannon";
+import { FIELD, makeCannon, near2 } from "@/lib/labs/cannon";
 import { best, makeBox, MOST, SHEETS, volume } from "@/lib/labs/box";
 import { apart, ISLES, LOST, makeCoord, minus, TOWERS, type Leg as Way, type Spot } from "@/lib/labs/coord";
 import { CALM, makeForest, type ForestP, type Wood } from "@/lib/labs/forest";
@@ -35,33 +35,12 @@ import { makeScale, SUMS } from "@/lib/labs/scale";
 import { fall, LAST, makeTea, ROOM, temp, type Cup } from "@/lib/labs/tea";
 import { makeWheel } from "@/lib/labs/wheel";
 import { LABS, SUBJECTS, type LabId } from "@/lib/site";
-import { actions, useReady, useStore } from "@/lib/store";
+import { useReady, useStore } from "@/lib/store";
 import { makeSiren, makeTone } from "@/lib/tone";
-import { Icon } from "./Icon";
+import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
 import { LabTex } from "./LabTex";
 import { SceneCanvas } from "./SceneCanvas";
-
-/** চ্যালেঞ্জ: শর্তটা একটু সময় টিকলে তবেই পূরণ ধরা হয়, যাতে স্লাইডার টেনে পার হলেই না হয়ে যায় */
-function useGoals(id: LabId, list: { t: string; ok: boolean }[]) {
-  const { goals } = useStore(), [cheer, setCheer] = useState(0);
-  const met = list.map((g) => (g.ok ? "1" : "0")).join(""), done = list.map((_, i) => goals.includes(`${id}/${i}`)), had = done.map((d) => (d ? "1" : "0")).join("");
-  useEffect(() => {
-    const fresh = [...met].flatMap((m, i) => (m === "1" && had[i] !== "1" ? [i] : [])); if (!fresh.length) return;
-    const wait = setTimeout(() => { fresh.forEach((i) => actions.goal(`${id}/${i}`)); setCheer((n) => n + 1); }, 550);
-    return () => clearTimeout(wait);
-  }, [id, met, had]);
-  const n = done.filter(Boolean).length;
-  const view = (
-    <div className="goals"><p><b>চ্যালেঞ্জ</b><span aria-live="polite">{n === list.length ? "সব শেষ, দারুণ!" : `${bn(n)}/${bn(list.length)}`}</span></p>
-      <ul>{list.map((g, i) => <li key={g.t} data-done={done[i] || undefined}><i><Icon name="check" /></i><span>{g.t}{done[i] && <span className="sr"> (শেষ)</span>}</span></li>)}</ul>
-    </div>
-  );
-  return { cheer, view };
-}
-
-/** ভরাট দাগসহ স্লাইডার */
-const Range = (p: { min: string; max: string | number; step?: string; value: number; disabled?: boolean; onChange: React.ChangeEventHandler<HTMLInputElement> }) => <input type="range" {...p} style={{ "--v": `${((p.value - +p.min) / (+p.max - +p.min)) * 100}%` } as React.CSSProperties} />;
 
 const INDEX = [...THINGS.keys()];
 function PhLab() {
@@ -87,8 +66,6 @@ function PhLab() {
   );
 }
 
-const quiet = () => matchMedia("(prefers-reduced-motion: reduce)");
-const useQuiet = () => useSyncExternalStore((f) => { const m = quiet(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, () => quiet().matches, () => false);
 function PendulumLab() {
   const calm = useQuiet();
   const [L, setL] = useState(60), [place, setPlace] = useState(0), [go, setGo] = useState<boolean | null>(null), [force, setForce] = useState(false), [m, setM] = useState<{ T: number; amp: number } | null>(null);
@@ -847,7 +824,40 @@ function AirLab() {
   );
 }
 
-const MAP: Record<LabId, () => React.ReactElement> = { ph: PhLab, pendulum: PendulumLab, fraction: FractionLab, genes: GenesLab, atom: AtomLab, cannon: CannonLab, light: LightLab, gas: GasLab, doppler: DopplerLab, motion: MotionLab, force: ForceLab, flight: FlightLab, heat: HeatLab, thrust: ThrustLab, fluid: FluidLab, air: AirLab, magnet: MagnetLab, clock: ClockLab, wheel: WheelLab, coord: CoordLab, scale: ScaleLab, tea: TeaLab, matrix: MatrixLab, newton: NewtonLab, galton: GaltonLab, box: BoxLab, rocket: RocketLab, partial: PartialLab, fourier: FourierLab, signal: SignalLab, satellite: SatelliteLab, forest: ForestLab };
+const MAP: Record<LabId, () => React.ReactElement> = {
+  ph: PhLab,
+  pendulum: PendulumLab,
+  fraction: FractionLab,
+  genes: GenesLab,
+  atom: AtomLab,
+  cannon: CannonLab,
+  light: LightLab,
+  gas: GasLab,
+  doppler: DopplerLab,
+  motion: MotionLab,
+  force: ForceLab,
+  flight: FlightLab,
+  heat: HeatLab,
+  thrust: ThrustLab,
+  fluid: FluidLab,
+  air: AirLab,
+  magnet: MagnetLab,
+  clock: ClockLab,
+  wheel: WheelLab,
+  coord: CoordLab,
+  scale: ScaleLab,
+  tea: TeaLab,
+  matrix: MatrixLab,
+  newton: NewtonLab,
+  galton: GaltonLab,
+  box: BoxLab,
+  rocket: RocketLab,
+  partial: PartialLab,
+  fourier: FourierLab,
+  signal: SignalLab,
+  satellite: SatelliteLab,
+  forest: ForestLab,
+};
 export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
