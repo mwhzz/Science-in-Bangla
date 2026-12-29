@@ -1,6 +1,7 @@
 import type { Scene } from "../draw";
 import { makeAtom } from "./atom";
 import { makeCannon } from "./cannon";
+import { ISLES, LOST, makeCoord, type CoordP } from "./coord";
 import { makeForest } from "./forest";
 import { makeFraction } from "./fraction";
 import { makeGenes } from "./genes";
@@ -28,6 +29,7 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-genes": tile(makeGenes, (t) => ({ ...[{ a: "Tt", b: "Tt" }, { a: "Tt", b: "tt" }][Math.floor(t / 4) % 2], garden: null, planted: 0 })),
   "lab-atom": tile(makeAtom, () => ({ p: 6, n: 6, e: 6, add: no }), 1.7, 0.2),
   "lab-cannon": tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12),
+  "lab-coord": tile<CoordP>(makeCoord, (t) => { const [x, y] = [[3, 2], [-3, 3], [-2, -3], [4, -2]][Math.floor(t / 2.4) % 4]; return { step: "place", x, y, isle: ISLES[0], lost: LOST[0], set: no }; }, 1.15, 0),
   "lab-wheel": tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27),
   "lab-rocket": tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17),
   "lab-satellite": tile(makeSatellite, (t) => ({ on: true, brake: 14, kick: Math.floor(t / 6), tell: no }), 1.02, -0.07),
