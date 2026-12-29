@@ -1,12 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
 import type { CourseLite } from "@/content";
 import { bn, minutes, taka } from "@/lib/format";
-import { classOf, SUBJECTS, subjectOf, type SubjectId } from "@/lib/site";
+import { classOf, subjectOf } from "@/lib/site";
 import { actions, useStore } from "@/lib/store";
 import { Cover } from "./Cover";
-import { Rest } from "./Extra";
 import { Icon } from "./Icon";
 
 export function SaveButton({ slug, className = "" }: { slug: string; className?: string }) {
@@ -27,24 +25,5 @@ export function CourseCard({ c }: { c: CourseLite }) {
         <div className="foot"><span className="mute small">{bn(c.lessons)}টি পাঠ, {minutes(c.minutes)}</span><span className="price">{mine ? <span className="tag">তোমার কোর্স</span> : taka(c.price)}</span></div>
       </div>
     </article>
-  );
-}
-
-/** হোমপেজের কোর্স, বিষয় ধরে বাছাই করা যায় */
-export function CourseTabs({ courses }: { courses: CourseLite[] }) {
-  const [s, setS] = useState("");
-  const list = courses.filter((c) => !s || c.subject === s).slice(0, 8);
-  return (
-    <>
-      <div className="block-head">
-        <h2>কোর্সগুলো দেখো</h2>
-        <div className="seg" role="group" aria-label="বিষয় বাছাই">
-          <button aria-pressed={!s} onClick={() => setS("")}>সব</button>
-          {SUBJECTS.map((x) => <button key={x.id} aria-pressed={s === x.id} onClick={() => setS(x.id)}>{x.name}</button>)}
-        </div>
-      </div>
-      <div className="courses few">{list.map((c) => <CourseCard key={c.slug} c={c} />)}{list.length < 8 && <Rest scene={s as SubjectId} title="কোনটা দিয়ে শুরু?" text="প্রতিটি কোর্সের প্রথম পাঠ ফ্রি। একটা করে পড়ে দেখো, যেটা তোমার জন্য ঠিক মনে হয় সেটা দিয়ে শুরু করো।" href={`/subjects/${s}/`} cta="শাখাগুলো দেখো" />}</div>
-      <p style={{ marginTop: 20 }}><Link className="btn soft" href="/courses/">সব কোর্স দেখো<Icon name="arrow" /></Link></p>
-    </>
   );
 }

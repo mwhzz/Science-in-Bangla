@@ -1,0 +1,27 @@
+/* ---------- কোর্সের কার্ড ও তালিকা ---------- */
+.courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.course { position: relative; padding: 8px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.course:hover { transform: translateY(-3px); box-shadow: var(--hover); }
+.thumb { aspect-ratio: 16 / 9; }
+:is(.thumb, .cover) .hero-art { position: absolute; inset: 0; min-height: 0; }
+.thumb .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
+.course:hover .scene { scale: 1.04; }
+.course .in { padding: 14px 10px 8px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
+.course .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.course h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.course .foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+@media (min-width: 1000px) and (max-width: 1239px) {
+  .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .few > :nth-child(4):last-child, .few > :nth-child(n + 7) { display: none; }
+}
+@media (max-width: 619px) {
+  .courses { grid-template-columns: minmax(0, 1fr); }
+  .few > :nth-child(n + 5) { display: none; }
+}
+.price { font-size: 1.25rem; font-weight: 500; }
+.save { position: absolute; z-index: 1; top: 16px; right: 16px; background: var(--sf); border-color: var(--edge); width: 40px; height: 40px; box-shadow: var(--pop); }
+.save[aria-pressed="true"] { color: var(--heart, #e0246f); }
+@media screen {
+  [data-theme="dark"] .save { background: rgb(20 24 35 / .82); }
+}
+@media (min-width: 620px) and (max-width: 999px) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

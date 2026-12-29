@@ -8,12 +8,12 @@ import { useStore } from "@/lib/store";
 /** লেভেল বাছাই: রসায়নের ‘ডাইলিউশন সিরিজ’। প্লে-তে হালকা, অ্যাডভান্সডে গাঢ়। */
 const TINT = [["#d3ecff", "#a9d6ff"], ["#aad8ff", "#7dbdff"], ["#7fc0ff", "#4f9fff"], ["#549fff", "#2c7fff"], ["#3584ff", "#1f5cf5"], ["#2a62f2", "#2a3fdc"], ["#2f41d8", "#2a14b4"]];
 
-export function Tubes({ counts }: { counts: number[] }) {
+export function Levels({ counts }: { counts: number[] }) {
   const mine = useStore().level;
   const [on, setOn] = useState<number | null>(null);
   const cur = on === null ? null : LEVELS[on];
   return (
-    <section className="block card levels">
+    <section className="sec card levels">
       <div>
         <h2>তুমি কোন ক্লাসে পড়ো?</h2>
         <p>{cur ? <><b>{cur.name}</b><span>{cur.age}</span><span>{bn(counts[on!])}টি কোর্স</span></> : "তোমার টিউবে চাপ দাও, ওই ক্লাসের সব কোর্স একসঙ্গে পাবে।"}</p>

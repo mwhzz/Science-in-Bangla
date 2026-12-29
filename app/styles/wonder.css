@@ -1,0 +1,17 @@
+/* ---------- ভাবনার প্রশ্ন ---------- */
+.wonders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.wonder { min-height: 236px; padding: 26px; border-radius: var(--r); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--c) 42%, var(--mix)), transparent 80%), linear-gradient(160deg, var(--mix), var(--cs)); }
+@media (min-width: 761px) and (max-width: 1160px) {
+  .wonders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.wonder h3 { font-size: 1.5rem; font-weight: 500; }
+.wonder p { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .wonders { grid-template-columns: minmax(0, 1fr); }
+  .wonder { min-height: 170px; }
+}
+@media screen {
+  [data-theme="dark"] .wonder { border: 1.5px solid var(--edge); }
+  [data-theme="dark"] .wonder .btn.white { background: rgb(255 255 255 / .11); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / .14) inset; }
+  [data-theme="dark"] .wonder .btn.white:hover { background: rgb(255 255 255 / .19); filter: none; }
+}

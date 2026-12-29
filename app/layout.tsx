@@ -3,12 +3,24 @@ import { Anek_Bangla } from "next/font/google";
 import Link from "next/link";
 import { LabTexProvider } from "@/components/LabTex";
 import { Logo } from "@/components/Logo";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SITE, SUBJECTS } from "@/lib/site";
 import { rich } from "@/lib/tex";
 import { PAGE, THEME_SCRIPT } from "@/lib/theme";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./styles/nav.css";
+import "./styles/hero.css";
+import "./styles/continue.css";
+import "./styles/levels.css";
+import "./styles/home-lab.css";
+import "./styles/subjects.css";
+import "./styles/courses.css";
+import "./styles/wonder.css";
+import "./styles/how.css";
+import "./styles/faq.css";
+import "./styles/footer.css";
 
 const font = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--font", display: "swap" });
 
@@ -32,14 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             quaslits: rich("$\\lambda = \\dfrac{h}{\\sqrt{2mE}}$"), quadots: rich("$E \\propto \\dfrac{1}{L^2}$"), quatunnel: rich("$I \\propto e^{-2\\kappa d}$"), grabend: rich("$\\theta \\approx \\dfrac{4GM}{c^2 b}$"), graclock: rich("$\\dfrac{\\Delta t}{t} \\approx \\dfrac{\\Delta\\Phi}{c^2} - \\dfrac{v^2}{2c^2}$"), grasqueeze: rich("$R_s = \\dfrac{2GM}{c^2}$"), plasplit: rich("$\\dfrac{n_e n_i}{n_0} \\propto T^{3/2} e^{-I/kT}$"), plaengine: rich("$v = \\sqrt{\\dfrac{2qV}{m}}$"), plarace: rich("$\\Delta v = u \\ln \\dfrac{m_0}{m}$"),
             shaketank: rich("$f = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}$"), shakequake: rich("$\\text{দোল} \\approx \\dfrac{1}{2\\zeta}$"), shakebridge: rich("$N = \\dfrac{8\\pi f \\zeta M}{k}$"),
             frcpush: rich("$a = \\dfrac{F - f}{m}$"), frchit: rich("$m_1u_1 = m_1v_1 + m_2v_2$"), frcegg: rich("$F = \\dfrac{\\Delta p}{\\Delta t}$"), flywing: rich("$L = \\dfrac{1}{2}\\rho v^2 S C_L$"), flyrise: rich("$L \\ge mg$"), flyglide: rich("$\\dfrac{\\text{দূরত্ব}}{\\text{উচ্চতা}} = \\dfrac{L}{D}$"), kinhand: rich("$v = \\dfrac{\\Delta x}{\\Delta t}$"), kingain: rich("$s = ut + \\dfrac{1}{2}at^2$"), kinbrake: rich("$s = v\\,t_0 + \\dfrac{v^2}{2a}$"), magshake: rich("$\\varepsilon = -N\\,\\dfrac{d\\Phi}{dt}$"), magspin: rich("$\\varepsilon = N\\Phi_0\\,\\omega\\sin\\omega t$"), magdrop: rich("$mg = k\\,v$"), timetick: rich("$\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}$"), timetwins: rich("$t_0 = \\dfrac{t}{\\gamma}$"), timemuon: rich("$N = N_0\\,e^{-h/\\gamma v\\tau}$"), place: rich("$P = (x,\\ y)$"), dist: rich("$d = \\sqrt{\\Delta x^2 + \\Delta y^2}$"), control: rich("$\\theta'' = -k\\,\\theta - c\\,\\theta'$"), tea: rich("$T' = -k\\,(T - T_{\\text{ঘর}})$"), galton: rich("$\\dbinom{10}{k}\\,p^k (1-p)^{10-k}$"), newton: rich("$x' = \\dfrac{1}{2}\\left(x + \\dfrac{n}{x}\\right)$"), box: rich("$V = x\\,(a-2x)(b-2x)$"), far: rich("$s = \\displaystyle\\int_0^t v\\,dt$"), rate: rich("$a = \\dfrac{dv}{dt}$") }}>{children}</LabTexProvider></main>
-          <footer>
-            <div>
-              <Link href="/" className="logo"><Logo size={36} /></Link>
-              <p>প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় বিজ্ঞান ও গণিত। তোমার অগ্রগতি শুধু এই ব্রাউজারেই সেভ থাকে।</p>
-            </div>
-            <div><h2>বিষয়</h2><ul>{SUBJECTS.map((s) => <li key={s.id}><Link href={`/subjects/${s.id}/`}>{s.name}</Link></li>)}</ul></div>
-            <div><h2>শেখা</h2><ul><li><Link href="/courses/">সব কোর্স</Link></li><li><Link href="/courses/?price=free">ফ্রি কোর্স</Link></li><li><Link href="/labs/">ভার্চুয়াল ল্যাব</Link></li><li><Link href="/my/">আমার শেখা</Link></li></ul></div>
-          </footer>
+          <Footer />
         </div>
       </body>
     </html>

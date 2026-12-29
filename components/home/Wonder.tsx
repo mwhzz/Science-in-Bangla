@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { subjectOf } from "@/lib/site";
-import { Icon } from "./Icon";
+import { Icon } from "../Icon";
+import { SectionHead } from "../SectionHead";
 
 const QS = [
   { s: "math", q: "০.৯৯৯… কি ১-এর সমান?", a: "হ্যাঁ, একদম সমান। ১-কে ৩ দিয়ে ভাগ করলে হয় ০.৩৩৩…, আর সেটাকে আবার ৩ দিয়ে গুণ করলে ০.৯৯৯…। ভাগ করে গুণ করলে তো আগের সংখ্যাই ফেরে।" },
@@ -14,6 +15,7 @@ const QS = [
 export function Wonder() {
   const [open, setOpen] = useState<number[]>([]);
   return (
+    <section className="sec"><SectionHead title="আগে নিজে ভাবো, তারপর উত্তর দেখো" />
     <div className="wonders">
       {QS.map((x, i) => (
         <div key={x.q} className={`wonder s-${x.s}`}>
@@ -22,6 +24,6 @@ export function Wonder() {
             : <button className="btn white" onClick={() => setOpen([...open, i])}>উত্তর দেখো</button>}</div>
         </div>
       ))}
-    </div>
+    </div></section>
   );
 }

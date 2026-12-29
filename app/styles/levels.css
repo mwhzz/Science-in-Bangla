@@ -1,0 +1,37 @@
+/* ---------- ক্লাস বাছাই ---------- */
+.levels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px 40px; align-items: center; padding: 30px 28px 28px 36px; --r: 30px; background: radial-gradient(70% 130% at 88% 60%, #cfe0f8, transparent 80%), linear-gradient(120deg, #fff 30%, #e6effb); }
+.levels p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; min-height: 3.4em; align-content: start; margin-top: 8px; color: var(--mute); font-size: 1.08rem; max-width: 34ch; }
+.levels p b { flex: 1 0 100%; font-weight: 600; color: var(--ink); }
+.rack { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 12px 12px; }
+.rack::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 74px; border-radius: 20px; background: linear-gradient(rgb(255 255 255 / .92), rgb(255 255 255 / .74)); box-shadow: 0 1px 0 #fff inset, 0 16px 30px -18px rgb(20 50 120 / .5); }
+.tube { position: relative; display: grid; grid-template-columns: 100%; justify-items: center; gap: 10px; color: var(--ink); border-radius: 16px; }
+.glass { position: relative; width: min(46px, 74%); height: 220px; margin-bottom: 6px; border-radius: 9px 9px 30px 30px; border: 2.5px solid #fff; outline: 1px solid rgb(40 80 150 / .2); background: linear-gradient(90deg, rgb(255 255 255 / .8), rgb(255 255 255 / .25) 45%, rgb(255 255 255 / .6)); box-shadow: 0 12px 24px -12px rgb(20 50 120 / .45); overflow: hidden; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.glass::after { content: ""; position: absolute; top: 12px; bottom: 26px; left: 6px; width: 5px; border-radius: 3px; background: rgb(255 255 255 / .6); }
+.liquid { position: absolute; inset: auto 0 0; height: var(--fill); background: linear-gradient(var(--t1), var(--t2)); border-radius: 0 0 26px 26px; animation: pour 1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 70ms); transform-origin: bottom; }
+.liquid::before { content: ""; position: absolute; inset: -4px 0 auto; height: 8px; border-radius: 50%; background: var(--t1); filter: brightness(1.12); }
+.liquid i { position: absolute; bottom: 10px; left: 52%; width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .75); opacity: 0; }
+.liquid i:nth-child(2) { left: 32%; width: 5px; height: 5px; animation-delay: .5s !important; }
+.liquid i:nth-child(3) { left: 66%; width: 5px; height: 5px; animation-delay: .9s !important; }
+.tube:hover .glass, .tube:focus-visible .glass { transform: translateY(-12px); }
+.liquid i:first-child { animation: bubble 4.5s ease-in calc(var(--i) * .7s + 1s) infinite; }
+.tube:hover .liquid i, .tube:focus-visible .liquid i { animation: bubble 1.5s ease-in infinite; }
+.lab-tag { position: relative; font-weight: 500; font-size: .97rem; white-space: nowrap; padding: 2px 9px; border-radius: 9px; transition: background .2s; }
+.tube:hover .lab-tag, .tube[aria-current] .lab-tag { background: #1b4fe0; color: #fff; }
+@media (max-width: 760px) {
+  .levels { padding: 24px 12px 14px; }
+  .levels > div { padding: 0 8px; }
+  .levels p { min-height: 3.4em; }
+  .glass { height: 170px; }
+  .rack { padding: 0 4px 10px; }
+  .rack::before { height: 62px; }
+  .lab-tag { font-size: .77rem; padding: 2px 3px; }
+}
+@media screen {
+  [data-theme="dark"] .levels { background: radial-gradient(70% 130% at 88% 60%, #16305f, transparent 80%), linear-gradient(120deg, var(--card-top) 30%, #10192e); }
+  [data-theme="dark"] .glass { outline: 0; }
+  [data-theme="dark"] .rack::before { background: linear-gradient(rgb(19 22 33 / .9), rgb(19 22 33 / .74)); box-shadow: 0 1px 0 rgb(255 255 255 / .16) inset, 0 20px 34px -18px rgb(0 0 0 / .8); }
+  [data-theme="dark"] .glass { border-color: rgb(255 255 255 / .62); background: linear-gradient(90deg, rgb(255 255 255 / .26), rgb(255 255 255 / .05) 45%, rgb(255 255 255 / .17)); box-shadow: 0 12px 24px -12px rgb(0 0 0 / .7); }
+  [data-theme="dark"] .glass::after { background: rgb(255 255 255 / .42); }
+  [data-theme="dark"] .liquid { box-shadow: 0 0 26px 2px color-mix(in srgb, var(--t1) 55%, transparent); }
+}
+@media (max-width: 999px) { .levels { grid-template-columns: minmax(0, 1fr); } }

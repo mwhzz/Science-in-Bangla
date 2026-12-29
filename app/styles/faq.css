@@ -1,0 +1,5 @@
+/* ---------- প্রশ্নোত্তর ---------- */
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 0; font-weight: 500; font-size: 1.08rem; border-radius: 8px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:first-of-type { border: 0; }
+.faq p { padding: 0 32px 16px 0; color: var(--mute); }

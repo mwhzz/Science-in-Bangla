@@ -33,7 +33,7 @@ import { BEST, makeSatellite, type Tell } from "@/lib/labs/satellite";
 import { makeScale, SUMS } from "@/lib/labs/scale";
 import { fall, LAST, makeTea, ROOM, temp, type Cup } from "@/lib/labs/tea";
 import { makeWheel } from "@/lib/labs/wheel";
-import { LABS, subjectOf, type LabId } from "@/lib/site";
+import { type LabId } from "@/lib/site";
 import { makeSiren, makeTone } from "@/lib/tone";
 import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
@@ -43,7 +43,6 @@ import { PlasmaLab } from "./labs/PlasmaLab";
 import { LabTex } from "./LabTex";
 import { RadioLab } from "./labs/RadioLab";
 import { ShakeLab } from "./labs/ShakeLab";
-import { SceneCanvas } from "./SceneCanvas";
 import { LensLab } from "./labs/LensLab";
 import { StressLab } from "./labs/StressLab";
 
@@ -873,16 +872,4 @@ const MAP: Record<LabId, () => React.ReactElement> = {
 export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
-}
-/** হোমের ছোট ল্যাব: চার বিষয় থেকে একটা করে, এখানেই চালানো যায় */
-const TASTE: LabId[] = ["ph", "flight", "wheel", "forest"];
-export function LabPlayground() {
-  const [id, setId] = useState<LabId>(TASTE[0]);
-  return (
-    <>
-      <div className="labtabs" role="group" aria-label="ল্যাব বাছাই">{TASTE.map((x) => { const l = LABS.find((q) => q.id === x)!;
-        return <button key={x} className={`labtab s-${l.subject}`} aria-pressed={x === id} onClick={() => setId(x)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${x}`} calm /><span className="hero-art" /><small>{subjectOf(l.subject).name}</small><strong>{l.name}</strong></button>; })}</div>
-      <Lab key={id} id={id} />
-    </>
-  );
 }
