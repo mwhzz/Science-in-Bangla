@@ -7,7 +7,8 @@ import { SubjectCard } from "@/components/SubjectCard";
 import { Tubes } from "@/components/Tubes";
 import { Wonder } from "@/components/Wonder";
 import { COURSES, LITE } from "@/content";
-import { LEVELS, SITE, SUBJECTS, type SubjectId } from "@/lib/site";
+import { bn } from "@/lib/format";
+import { LABS, LEVELS, SITE, SUBJECTS, type SubjectId } from "@/lib/site";
 import { rich } from "@/lib/tex";
 
 // হোমের হিরো: প্রতি বিষয়ের প্রশ্ন, কথা, খোঁজার শর্টকাট, আর দৃশ্যের সঙ্গে মেলানো সূত্র (দৃশ্যগুলো lib/scenes.ts-এ)
@@ -43,7 +44,7 @@ export default function Home() {
       <Tubes counts={counts} />
 
       <section className="block">
-        <div className="block-head"><h2>ল্যাবে ঢোকো, নিজের হাতে চালাও</h2><Link className="link" href="/labs/">ল্যাবের পাতায় যাও<Icon name="arrow" /></Link></div>
+        <div className="block-head"><h2>ল্যাবে ঢোকো, নিজের হাতে চালাও</h2><Link className="link" href="/labs/">সব {bn(LABS.length)}টি ল্যাব দেখো<Icon name="arrow" /></Link></div>
         <LabPlayground />
       </section>
 

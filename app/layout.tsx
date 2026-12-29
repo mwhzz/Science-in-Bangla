@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: PAGE.light };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={font.variable} suppressHydrationWarning>
+    <html lang="bn" className={font.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <div className="frame">

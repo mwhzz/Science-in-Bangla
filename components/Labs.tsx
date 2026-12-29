@@ -1,5 +1,4 @@
 "use client";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { bn } from "@/lib/format";
 import { bound, ELEMENTS, HALF, holds, makeAtom, SHELLS, steady, type Bit } from "@/lib/labs/atom";
@@ -34,8 +33,7 @@ import { BEST, makeSatellite, type Tell } from "@/lib/labs/satellite";
 import { makeScale, SUMS } from "@/lib/labs/scale";
 import { fall, LAST, makeTea, ROOM, temp, type Cup } from "@/lib/labs/tea";
 import { makeWheel } from "@/lib/labs/wheel";
-import { LABS, SUBJECTS, type LabId } from "@/lib/site";
-import { useReady, useStore } from "@/lib/store";
+import { LABS, subjectOf, type LabId } from "@/lib/site";
 import { makeSiren, makeTone } from "@/lib/tone";
 import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
@@ -876,25 +874,15 @@ export function Lab({ id }: { id: LabId }) {
   const C = MAP[id];
   return <C />;
 }
-export function LabPlayground({ first = "ph" }: { first?: LabId }) {
-  const [id, setId] = useState<LabId>(first), { goals } = useStore(), ready = useReady(), strip = useRef<HTMLDivElement>(null);
-  // ফোনে সারিটা পাশে গড়ায়, তাই খোলা ল্যাবের কার্ডটা মাঝখানে এনে রাখে
-  useEffect(() => { const row = strip.current, on = row?.querySelector<HTMLElement>("[aria-pressed=true]"); if (row && on) row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: "smooth" }); }, [id]);
-  const now = LABS.find((l) => l.id === id)!.subject, shown = LABS.filter((l) => l.subject === now);
+/** হোমের ছোট ল্যাব: চার বিষয় থেকে একটা করে, এখানেই চালানো যায় */
+const TASTE: LabId[] = ["ph", "flight", "wheel", "forest"];
+export function LabPlayground() {
+  const [id, setId] = useState<LabId>(TASTE[0]);
   return (
     <>
-      <div className="seg labsubs" role="group" aria-label="বিষয় বাছাই">{SUBJECTS.map((s) => <button key={s.id} aria-pressed={s.id === now} onClick={() => setId(LABS.find((l) => l.subject === s.id)!.id)}>{s.name}<small>{bn(LABS.filter((l) => l.subject === s.id).length)}</small></button>)}</div>
-      <div className="labtabs" data-many={shown.length > 6 || undefined} style={{ "--row": Math.ceil(shown.length / (shown.length > 16 ? 3 : 2)) } as React.CSSProperties} ref={strip} role="group" aria-label="ল্যাব বাছাই">
-        {shown.map((l) => { const n = ready ? goals.filter((g) => g.startsWith(l.id + "/")).length : 0;
-          return <button key={l.id} className={`labtab s-${l.subject}`} aria-pressed={l.id === id} onClick={() => setId(l.id)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${l.id}`} calm /><span className="hero-art" /><small>{l.branch}</small><strong>{l.name}</strong><span className="stars">{[0, 1, 2].map((k) => <i key={k} data-on={k < n || undefined} />)}<span className="sr">৩টার মধ্যে {bn(n)}টা চ্যালেঞ্জ শেষ</span></span></button>; })}
-      </div>
+      <div className="labtabs" role="group" aria-label="ল্যাব বাছাই">{TASTE.map((x) => { const l = LABS.find((q) => q.id === x)!;
+        return <button key={x} className={`labtab s-${l.subject}`} aria-pressed={x === id} onClick={() => setId(x)}><span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${x}`} calm /><span className="hero-art" /><small>{subjectOf(l.subject).name}</small><strong>{l.name}</strong></button>; })}</div>
       <Lab key={id} id={id} />
     </>
   );
-}
-/** ল্যাবের পাতা: ঠিকানায় ?lab=ph থাকলে সেই ল্যাবটাই আগে খোলে */
-export function LabsPage() {
-  const want = useSearchParams().get("lab");
-  const id = LABS.find((l) => l.id === want)?.id ?? "pendulum";
-  return <LabPlayground key={id} first={id} />;
 }

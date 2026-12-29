@@ -3,10 +3,12 @@ import Link from "next/link";
 import { CourseCard } from "@/components/CourseCard";
 import { Rest } from "@/components/Extra";
 import { Icon } from "@/components/Icon";
+import { LabCards } from "@/components/LabCards";
 import { SceneCanvas } from "@/components/SceneCanvas";
 import { LITE } from "@/content";
 import { bn } from "@/lib/format";
-import { classOf, LABS, SUBJECTS, subjectOf } from "@/lib/site";
+import { LAB_GROUPS } from "@/lib/labs/list";
+import { classOf, SUBJECTS, subjectOf } from "@/lib/site";
 
 type P = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function Page({ params }: P) {
   const s = subjectOf((await params).id);
-  const list = LITE.filter((c) => c.subject === s.id), labs = LABS.filter((l) => l.subject === s.id);
+  const list = LITE.filter((c) => c.subject === s.id), sets = LAB_GROUPS.filter((g) => g.subject === s.id);
   return (
     <div className={`s-${s.id}`}>
       <div className="hero mini">
@@ -39,7 +41,7 @@ export default async function Page({ params }: P) {
         </div>
       </section>
       <section className="block"><div className="block-head"><h2>{s.name} ল্যাব</h2><Link className="link" href="/labs/">সব ল্যাব দেখো<Icon name="arrow" /></Link></div>
-        <div className="labpair" data-many={labs.length > 4 || undefined}>{labs.map((lab) => <Link key={lab.id} className={`labtab s-${s.id}`} href={`/labs/?lab=${lab.id}`}><span className={`hero-bg bg-${s.id}`} data-now /><SceneCanvas scene={`lab-${lab.id}`} calm /><span className="hero-art" /><span className="tag">{lab.branch}</span><strong>{lab.name}</strong><span className="blurb">{lab.blurb}</span></Link>)}</div>
+        {sets.map((g) => <div key={g.name} className="labset">{sets.length > 1 && <h3>{g.name}</h3>}<LabCards ids={g.ids} /></div>)}
       </section>
       <section className="block"><div className="block-head"><h2>{s.name} কোর্স</h2></div><div className="courses">{list.map((c) => <CourseCard key={c.slug} c={c} />)}<Rest scene={s.id} title="কোনটা আগে নেবে?" text="প্রতিটি কোর্সের প্রথম পাঠ ফ্রি। একটা করে পড়ে দেখো, যেটা তোমার জন্য ঠিক মনে হয় সেটা দিয়ে শুরু করো।" href={`/courses/?subject=${s.id}`} cta="ক্লাস ধরে বাছো" /></div></section>
     </div>
