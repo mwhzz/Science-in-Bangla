@@ -41,6 +41,7 @@ import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
 import { QuantaLab } from "./labs/QuantaLab";
 import { GravityLab } from "./labs/GravityLab";
+import { PlasmaLab } from "./labs/PlasmaLab";
 import { LabTex } from "./LabTex";
 import { SceneCanvas } from "./SceneCanvas";
 
@@ -847,6 +848,7 @@ const MAP: Record<LabId, () => React.ReactElement> = {
   clock: ClockLab,
   quanta: QuantaLab,
   gravity: GravityLab,
+  plasma: PlasmaLab,
   wheel: WheelLab,
   coord: CoordLab,
   scale: ScaleLab,

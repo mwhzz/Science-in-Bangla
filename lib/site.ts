@@ -101,6 +101,7 @@ export const LABS = [
   { id: "gas", subject: "physics" as SubjectId, branch: "তাপ", name: "গ্যাসের বাক্স", blurb: "গরম করো বা চাপ দাও। অণুর ধাক্কা থেকেই চাপের সূত্র বেরিয়ে আসে।" },
   { id: "heat", subject: "physics" as SubjectId, branch: "তাপগতিবিদ্যা", name: "তাপ কোথায় যায়?", blurb: "গরম-ঠান্ডা মেশাও, কণা এলোমেলো হতে দেখো, তাপ দিয়ে ইঞ্জিন চালাও।" },
   { id: "thrust", subject: "physics" as SubjectId, branch: "প্রপালশন", name: "রকেট ঠেলে কে?", blurb: "মহাশূন্যে ব্যাগ ছুড়ে জাহাজে ফেরো, তারপর রকেট তোলো কক্ষপথে।" },
+  { id: "plasma", subject: "physics" as SubjectId, branch: "প্লাজমা", name: "প্লাজমা ইঞ্জিন", blurb: "গরমে গ্যাস ভেঙে প্লাজমা বানাও, বিদ্যুতে আয়ন ছোড়ো, রকেটকে দৌড়ে হারাও।" },
   { id: "magnet", subject: "physics" as SubjectId, branch: "চুম্বক", name: "চুম্বকে বিদ্যুৎ", blurb: "কয়েলের ভেতর চুম্বক নাড়াও, বাতি জ্বলে। থামলেই নিভে যায়।" },
   { id: "clock", subject: "physics" as SubjectId, branch: "আপেক্ষিকতা", name: "সময় ধীর হয়", blurb: "রকেট যত জোরে চলে, তার ঘড়ি তত ধীর। ফিরে এসে দেখে, যমজ বুড়ো।" },
   { id: "gravity", subject: "physics" as SubjectId, branch: "মহাকর্ষ", name: "আলোও বাঁকে", blurb: "কৃষ্ণগহ্বরের পাশ দিয়ে আলো ছোড়ো, GPS ঘড়ি মেলাও, পৃথিবীকে চেপে ছোট করো।" },
