@@ -40,6 +40,7 @@ import { makeSiren, makeTone } from "@/lib/tone";
 import { Range, useGoals, useQuiet } from "./lab-kit";
 import { LabStage } from "./LabStage";
 import { QuantaLab } from "./labs/QuantaLab";
+import { GravityLab } from "./labs/GravityLab";
 import { LabTex } from "./LabTex";
 import { SceneCanvas } from "./SceneCanvas";
 
@@ -845,6 +846,7 @@ const MAP: Record<LabId, () => React.ReactElement> = {
   magnet: MagnetLab,
   clock: ClockLab,
   quanta: QuantaLab,
+  gravity: GravityLab,
   wheel: WheelLab,
   coord: CoordLab,
   scale: ScaleLab,

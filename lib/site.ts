@@ -103,6 +103,7 @@ export const LABS = [
   { id: "thrust", subject: "physics" as SubjectId, branch: "প্রপালশন", name: "রকেট ঠেলে কে?", blurb: "মহাশূন্যে ব্যাগ ছুড়ে জাহাজে ফেরো, তারপর রকেট তোলো কক্ষপথে।" },
   { id: "magnet", subject: "physics" as SubjectId, branch: "চুম্বক", name: "চুম্বকে বিদ্যুৎ", blurb: "কয়েলের ভেতর চুম্বক নাড়াও, বাতি জ্বলে। থামলেই নিভে যায়।" },
   { id: "clock", subject: "physics" as SubjectId, branch: "আপেক্ষিকতা", name: "সময় ধীর হয়", blurb: "রকেট যত জোরে চলে, তার ঘড়ি তত ধীর। ফিরে এসে দেখে, যমজ বুড়ো।" },
+  { id: "gravity", subject: "physics" as SubjectId, branch: "মহাকর্ষ", name: "আলোও বাঁকে", blurb: "কৃষ্ণগহ্বরের পাশ দিয়ে আলো ছোড়ো, GPS ঘড়ি মেলাও, পৃথিবীকে চেপে ছোট করো।" },
   { id: "quanta", subject: "physics" as SubjectId, branch: "কোয়ান্টাম", name: "কণা না ঢেউ?", blurb: "একটা একটা ইলেকট্রন ছুড়ে ডোরা বানাও, দানা ছোট করে আলোর রং বদলাও।" },
   { id: "fraction", subject: "math" as SubjectId, branch: "ভগ্নাংশ", name: "ভগ্নাংশের পিৎজা", blurb: "পিৎজা কাটো, টুকরো নাও, ভগ্নাংশ নিজে বানাও।" },
   { id: "scale", subject: "math" as SubjectId, branch: "বীজগণিত", name: "দাঁড়িপাল্লায় x", blurb: "দুপাশে একই কাজ করো, পাল্লা সমান রেখে x বের করো।" },
