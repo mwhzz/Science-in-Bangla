@@ -94,6 +94,8 @@ export const LABS = [
   { id: "motion", subject: "physics" as SubjectId, branch: "গতিবিদ্যা", name: "গতির গ্রাফ", blurb: "গাড়ি টেনে গ্রাফ মেলাও, ত্বরণ দাও। গরুর আগে ব্রেক কষতে পারবে?" },
   { id: "force", subject: "physics" as SubjectId, branch: "বল ও ভরবেগ", name: "ঠেলা আর ধাক্কা", blurb: "বাক্স ঠেলো, গাড়ি ঠোকাও। ৩ মিটার থেকে ফেলে ডিম বাঁচাতে পারবে?" },
   { id: "flight", subject: "physics" as SubjectId, branch: "উড়ান", name: "প্লেন ওড়ে কেন?", blurb: "ডানা ঘুরিয়ে বাতাস দেখো, রানওয়ে থেকে ওড়াও, তারপর ইঞ্জিন বন্ধ করো।" },
+  { id: "air", subject: "physics" as SubjectId, branch: "অ্যারোডাইনামিকস", name: "বল বাঁকে কেন?", blurb: "আকার বদলে বাতাসের বাধা দেখো, প্যারাস্যুটে নামো, বাঁকানো ফ্রি কিক মারো।" },
+  { id: "fluid", subject: "physics" as SubjectId, branch: "প্রবাহী", name: "পানির চাপ", blurb: "গভীরে নেমে বেলুন চাপো, এক হাতে গাড়ি তোলো, সরু নলে পানি ছোটাও।" },
   { id: "light", subject: "physics" as SubjectId, branch: "আলো", name: "আলো বাঁকাও", blurb: "লেজার ঘুরিয়ে দেখো, কখন আলো হীরার ভেতরেই আটকে যায়।" },
   { id: "doppler", subject: "physics" as SubjectId, branch: "তরঙ্গ", name: "অ্যাম্বুলেন্সের সুর", blurb: "কাছে এলে সুর চড়া, দূরে গেলে নিচু। কানে শোনো, তারপর শব্দকেই হারাও।" },
   { id: "gas", subject: "physics" as SubjectId, branch: "তাপ", name: "গ্যাসের বাক্স", blurb: "গরম করো বা চাপ দাও। অণুর ধাক্কা থেকেই চাপের সূত্র বেরিয়ে আসে।" },

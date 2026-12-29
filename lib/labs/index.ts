@@ -18,6 +18,8 @@ import { makeForce, type ForceP } from "./force";
 import { makeFlight, type FlightP } from "./flight";
 import { makeHeat, type HeatP } from "./heat";
 import { makeThrust, type ThrustP } from "./thrust";
+import { makeAir, type AirP } from "./air";
+import { makeFluid, type FluidP } from "./fluid";
 import { makeMagnet, type MagnetP } from "./magnet";
 import { makeGas, type GasP } from "./gas";
 import { makeLight, type LightP } from "./light";
@@ -42,6 +44,8 @@ export const LAB_TILES: Record<string, Scene> = {
   "lab-genes": tile(makeGenes, (t) => ({ ...[{ a: "Tt", b: "Tt" }, { a: "Tt", b: "tt" }][Math.floor(t / 4) % 2], garden: null, planted: 0 })),
   "lab-atom": tile(makeAtom, () => ({ p: 6, n: 6, e: 6, add: no }), 1.7, 0.2),
   "lab-cannon": tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12),
+  "lab-fluid": tile<FluidP>(makeFluid, () => ({ step: "pipe", at: 48, pick: 1, run: true, set: no }), 1.15, 0),
+  "lab-air": tile<AirP>(makeAir, () => ({ step: "drag", at: 80, pick: 1, run: true, set: no }), 1.3, 0),
   "lab-light": tile<LightP>(makeLight, (t) => ({ step: "out", mat: 1, deg: 38 - 20 * Math.cos(t * 0.7), run: true, aim: no }), 1.02, -0.17),
   "lab-gas": tile<GasP>(makeGas, (t) => ({ step: "float", at: 400 - 170 * Math.cos(t * 0.8), n: 1.5, run: true, set: no, tell: no }), 1.04, -0.06),
   "lab-doppler": tile<DopplerP>(makeDoppler, () => ({ step: "pass", kmh: 480, run: true, hear: no, tell: no }), 1.1, -0.02),
