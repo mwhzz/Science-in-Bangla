@@ -1,0 +1,26 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:I[22016,["$3","$4"],""]
+c:I[97367,["$3","$4"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4"],"$12"]
+14:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","div",null,{"className":"card empty","style":{"marginTop":28},"children":[["$","h1",null,{"children":"পাতাটা খুঁজে পাওয়া গেল না"}],["$","p",null,{"className":"mute","children":"ঠিকানা বদলে গেছে, অথবা লিংকে ভুল আছে।"}],["$","$Lb",null,{"className":"btn","href":"/","children":"হোমে ফেরো"}]]}],["$","section",null,{"className":"block","children":[["$","div",null,{"className":"block-head","children":["$","h2",null,{"children":"এখান থেকে শুরু করতে পারো"}]}],["$","div",null,{"style":{"display":"flex","flexWrap":"wrap","gap":10},"children":[["$","$Lb","math",{"className":"btn soft","href":"/subjects/math/","children":"গণিত"}],["$","$Lb","physics",{"className":"btn soft","href":"/subjects/physics/","children":"পদার্থবিজ্ঞান"}],["$","$Lb","chemistry",{"className":"btn soft","href":"/subjects/chemistry/","children":"রসায়ন"}],["$","$Lb","biology",{"className":"btn soft","href":"/subjects/biology/","children":"জীববিজ্ঞান"}]]}]]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$9"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"বাংলায় বিজ্ঞান | প্লে থেকে অ্যাডভান্সড"}],["$","meta","1",{"name":"description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L14","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$9"}},"u":"$@16","b":"2nAz4WxYq-uMhG5UYR7oU"}
+e:null
+16:true
+9:300
+9:C
+7:"$undefined"
+15:"$undefined"
+f:"$undefined"

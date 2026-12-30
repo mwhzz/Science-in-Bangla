@@ -1,0 +1,8 @@
+:HL["/Science-in-Bangla/_next/static/chunks/0ma5s1alglm8l.css","style"]
+:HL["/Science-in-Bangla/_next/static/chunks/0ojf2yh1jlee5.css","style"]
+:HL["/Science-in-Bangla/_next/static/media/4604d69aff8a2c04-s.p.0ue44297wro2j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Science-in-Bangla/_next/static/media/df14e2e040848ad1-s.p.43q446cqtmrkj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"doppler","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"labs","h":262208,"c":"$Q2"}]]
+0:{"b":"2nAz4WxYq-uMhG5UYR7oU","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

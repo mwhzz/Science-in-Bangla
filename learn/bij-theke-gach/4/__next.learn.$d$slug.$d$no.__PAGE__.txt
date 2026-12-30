@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js"
+10:"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js"
+11:I[1259,["$3","$4","$f","$10"],"LessonView"]
+12:I[97367,["$3","$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$3","$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$3","$4"],"$18"]
+1a:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$L11","bij-theke-gach/4",{"course":{"slug":"bij-theke-gach","title":"বীজ থেকে গাছ","subtitle":"একটা ছোলা, এক সপ্তাহ, একটা চারা","subject":"biology","topic":"plants","level":"early","art":"sprout","price":250,"lessons":4,"minutes":23,"hasLab":false},"lesson":{"title":"ছোট্ট কুইজ","minutes":4,"quiz":[{"q":"বীজ থেকে সবার আগে কী বের হয়?","options":["ফুল","পাতা","শিকড়"],"answer":2,"why":"শিকড় আগে বের হয়ে পানি টানে।"},{"q":"গাছ খাবার বানায় কোথায়?","options":["পাতায়","ফুলে","মাটিতে"],"answer":0,"why":"সবুজ পাতায় আলো দিয়ে খাবার তৈরি হয়।"}],"no":4,"id":"bij-theke-gach/4","section":"গাছের খাবার"},"list":[{"id":"bij-theke-gach/1","no":1,"title":"ঘুমন্ত বীজ","section":"বীজ বোনা","minutes":6,"preview":true},{"id":"bij-theke-gach/2","no":2,"title":"আগে শিকড়, পরে পাতা","section":"বীজ বোনা","minutes":6},{"id":"bij-theke-gach/3","no":3,"title":"পাতার রান্নাঘর","section":"গাছের খাবার","minutes":7},{"id":"bij-theke-gach/4","no":4,"title":"ছোট্ট কুইজ","section":"গাছের খাবার","minutes":4}]}]],[["$","script","script-0",{"src":"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js","async":true}],["$","script","script-1",{"src":"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"no","t":"d","k":"4","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"bij-theke-gach","s":[]},"h":393312,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"learn","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ছোট্ট কুইজ, বীজ থেকে গাছ | বাংলায় বিজ্ঞান"}],["$","meta","1",{"name":"description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"2nAz4WxYq-uMhG5UYR7oU"}
+14:null
+1c:true
+9:300
+9:C
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

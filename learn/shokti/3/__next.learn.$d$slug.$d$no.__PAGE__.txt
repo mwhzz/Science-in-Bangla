@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js"
+10:"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js"
+11:I[1259,["$3","$4","$f","$10"],"LessonView"]
+13:I[97367,["$3","$4"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$3","$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+12:T98b,<p>দুই বন্ধু একই ওজনের বস্তা একই তলায় তুলল। একজন ১০ সেকেন্ডে, আরেকজন ২০ সেকেন্ডে। কাজ সমান, কিন্তু প্রথমজনের <strong>ক্ষমতা</strong> দ্বিগুণ।</p><div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>W</mi><mi>t</mi></mfrac></mstyle></mrow></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>একক <strong>ওয়াট</strong>। ১০ ওয়াটের বাতি প্রতি সেকেন্ডে ১০ জুল শক্তি নেয়।</p><p>বিদ্যুৎ বিলের <strong>১ ইউনিট</strong> হলো ১ কিলোওয়াট-ঘণ্টা। ১০০০ ওয়াটের ইস্ত্রি এক ঘণ্টা চালালে ঠিক এক ইউনিট।</p>e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$L11","shokti/3",{"course":{"slug":"shokti","title":"কাজ, শক্তি ও ক্ষমতা","subtitle":"শক্তি হারায় না, শুধু রূপ বদলায়","subject":"physics","topic":"energy","level":"middle","art":"energy","price":550,"lessons":6,"minutes":69,"hasLab":true},"lesson":{"title":"কে বেশি ক্ষমতাবান","minutes":10,"body":"$12","no":3,"id":"shokti/3","section":"হিসাব"},"list":[{"id":"shokti/1","no":1,"title":"ভারী ব্যাগ ধরে দাঁড়িয়ে থাকা","section":"কাজ মানে কী","minutes":9,"preview":true},{"id":"shokti/2","no":2,"title":"জমা শক্তি আর চলার শক্তি","section":"কাজ মানে কী","minutes":11},{"id":"shokti/3","no":3,"title":"কে বেশি ক্ষমতাবান","section":"হিসাব","minutes":10},{"id":"shokti/4","no":4,"title":"কুইজ: শক্তি","section":"হিসাব","minutes":7},{"id":"shokti/5","no":5,"title":"লেন্স, দুরবিন আর লেজার","section":"আলোর যন্ত্র","minutes":16},{"id":"shokti/6","no":6,"title":"কতটা টানলে ছেঁড়ে?","section":"টান, চাপ আর শক্ত জিনিস","minutes":16}]}]],[["$","script","script-0",{"src":"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js","async":true}],["$","script","script-1",{"src":"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"no","t":"d","k":"3","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"shokti","s":[]},"h":393312,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"learn","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"কে বেশি ক্ষমতাবান, কাজ, শক্তি ও ক্ষমতা | বাংলায় বিজ্ঞান"}],["$","meta","1",{"name":"description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"2nAz4WxYq-uMhG5UYR7oU"}
+15:null
+1d:true
+9:300
+9:C
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

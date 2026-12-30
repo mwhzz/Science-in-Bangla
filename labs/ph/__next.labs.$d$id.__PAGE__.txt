@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:"/Science-in-Bangla/_next/static/chunks/2asslrhi21-2g.js"
+e:"/Science-in-Bangla/_next/static/chunks/0x_8yz-e2h9gr.js"
+f:I[22016,["$3","$4","$d","$e"],""]
+10:I[84430,["$3","$4","$d","$e"],"LabPicker"]
+11:I[79586,["$3","$4","$d","$e"],"Morph"]
+12:I[8890,["$3","$4","$d","$e"],"LabTexProvider"]
+13:I[81977,["$3","$4","$d","$e"],"Lab"]
+14:I[95365,["$3","$4","$d","$e"],"LabCards"]
+15:I[97367,["$3","$4"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3","$4"],"$1b"]
+1d:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"labview s-chemistry","children":[["$","div",null,{"className":"labbar","children":[["$","$Lf",null,{"className":"round","href":"/labs/#ph","aria-label":"সব ল্যাবে ফিরে যাও","children":["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-back","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M19 12H5M11 6l-6 6 6 6"}]}]}],["$","div",null,{"className":"labname","children":[["$","h1",null,{"children":"অ্যাসিড না ক্ষার?"}],["$","p",null,{"children":"ঘরের জিনিস ইন্ডিকেটরে মেশাও, রং দেখে pH বোঝো।"}]]}],["$","$L10",null,{"id":"ph"}],["$","div",null,{"className":"steps2","children":[["$","$Lf",null,{"className":"round","href":"/labs/quanta/","aria-label":"আগের ল্যাব: কণা না ঢেউ?","title":"কণা না ঢেউ?","children":["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-left","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M15 6l-6 6 6 6"}]}]}],["$","$Lf",null,{"className":"round","href":"/labs/atom/","aria-label":"পরের ল্যাব: পরমাণু বানাও","title":"পরমাণু বানাও","children":["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-right","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M9 6l6 6-6 6"}]}]}]]}]]}],["$","$L11",null,{"name":"lab-ph","children":["$","$L12",null,{"value":{},"children":["$","$L13","ph",{"id":"ph"}]}]}],["$","$Lf",null,{"className":"card labwhy","href":"/learn/acid-khar/2/","children":[["$","span",null,{"className":"round","children":["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-book","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-4a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4z"}]}]}],["$","span",null,{"className":"t","children":[["$","b",null,{"children":"কেন এমন হয়, জানতে চাও?"}],["$","span",null,{"className":"mute","children":["“","ল্যাব: pH মাপো","” পাঠে বুঝিয়ে বলা আছে। কোর্স: ","অ্যাসিড, ক্ষার ও লবণ",", ","SSC"]}]]}],["$","span",null,{"className":"link","children":["ফ্রি পাঠটা পড়ো",["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-arrow","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M5 12h14M13 6l6 6-6 6"}]}]]}]]}],["$","section",null,{"className":"block","children":[["$","div",null,{"className":"block-head","children":[["$","h2",null,{"children":"এরপর চালাও"}],["$","$Lf",null,{"className":"link","href":"/labs/","children":["সব ল্যাব দেখো",["$","svg",null,{"width":18,"height":18,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","className":"i-arrow","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","children":["$","path",null,{"d":"M5 12h14M13 6l6 6-6 6"}]}]]}]]}],["$","$L14",null,{"ids":["atom","forest","genes"]}]]}]]}],[["$","script","script-0",{"src":"/Science-in-Bangla/_next/static/chunks/2asslrhi21-2g.js","async":true}],["$","script","script-1",{"src":"/Science-in-Bangla/_next/static/chunks/0x_8yz-e2h9gr.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"id","t":"d","k":"ph","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"labs","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"অ্যাসিড না ক্ষার? ল্যাব | বাংলায় বিজ্ঞান"}],["$","meta","1",{"name":"description","content":"ঘরের জিনিস ইন্ডিকেটরে মেশাও, রং দেখে pH বোঝো।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$9"}},"u":"$@1f","b":"2nAz4WxYq-uMhG5UYR7oU"}
+17:null
+1f:true
+9:300
+9:C
+b:"$undefined"
+7:"$undefined"
+1e:"$undefined"
+18:"$undefined"

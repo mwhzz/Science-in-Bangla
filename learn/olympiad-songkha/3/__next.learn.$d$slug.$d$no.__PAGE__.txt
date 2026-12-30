@@ -1,0 +1,32 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js"
+10:"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js"
+11:I[1259,["$3","$4","$f","$10"],"LessonView"]
+13:I[97367,["$3","$4"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$3","$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+12:T74b,<p>7 এর ঘাতের শেষ অঙ্ক: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn><mo separator="true">,</mo><mn>9</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>9</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo></mrow></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span> প্রতি <strong>৪ ধাপে</strong> ঘুরে আসে।</p><p>100 কে 4 দিয়ে ভাগ করলে ভাগশেষ 0, তাই শেষ অঙ্ক চক্রের চতুর্থটি: <strong>1</strong>।</p>e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$L11","olympiad-songkha/3",{"course":{"slug":"olympiad-songkha","title":"ম্যাথ অলিম্পিয়াড: সংখ্যাতত্ত্ব","subtitle":"মৌলিক সংখ্যা, ভাগশেষ আর সুন্দর প্রমাণ","subject":"math","topic":"olympiad","level":"advanced","art":"primes","price":1500,"lessons":4,"minutes":54,"hasLab":false},"lesson":{"title":"7¹⁰⁰ এর শেষ অঙ্ক","minutes":14,"body":"$12","no":3,"id":"olympiad-songkha/3","section":"সমস্যা সমাধান"},"list":[{"id":"olympiad-songkha/1","no":1,"title":"মৌলিক সংখ্যা কি শেষ হয়?","section":"মৌলিক সংখ্যা","minutes":16,"preview":true},{"id":"olympiad-songkha/2","no":2,"title":"ঘড়ির গণিত","section":"মৌলিক সংখ্যা","minutes":15},{"id":"olympiad-songkha/3","no":3,"title":"7¹⁰⁰ এর শেষ অঙ্ক","section":"সমস্যা সমাধান","minutes":14},{"id":"olympiad-songkha/4","no":4,"title":"কুইজ: ভাগশেষ","section":"সমস্যা সমাধান","minutes":9}]}]],[["$","script","script-0",{"src":"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js","async":true}],["$","script","script-1",{"src":"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"no","t":"d","k":"3","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"olympiad-songkha","s":[]},"h":393312,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"learn","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"7¹⁰⁰ এর শেষ অঙ্ক, ম্যাথ অলিম্পিয়াড: সংখ্যাতত্ত্ব | বাংলায় বিজ্ঞান"}],["$","meta","1",{"name":"description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1b","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"2nAz4WxYq-uMhG5UYR7oU"}
+15:null
+1d:true
+9:300
+9:C
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

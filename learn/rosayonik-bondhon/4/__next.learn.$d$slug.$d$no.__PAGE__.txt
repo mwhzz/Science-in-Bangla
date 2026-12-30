@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:"/Science-in-Bangla/_next/static/chunks/1fkze3a33fkmr.js"
+4:"/Science-in-Bangla/_next/static/chunks/0jb046wvqovph.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+f:"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js"
+10:"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js"
+11:I[1259,["$3","$4","$f","$10"],"LessonView"]
+17:"ViewportBoundary"
+18:I[97367,["$3","$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3","$4"],"$19"]
+1b:"$Sreact.suspense"
+1c:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+12:T66d,<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">N</mi><msub><mpadded width="0px"><mphantom><mi>X</mi></mphantom></mpadded><mpadded height="0px"><mn>2</mn></mpadded></msub></mrow></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathrm">N</span><span class="mord"><span class="mord"><span class="mord rlap"><span class="katex-inner"><span class="mord" style="color:transparent;"><span class="mord mathnormal" style="margin-right:0.0785em;color:transparent;">X</span></span></span><span class="katex-fix"></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:-0.15em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> অণুতে কয় জোড়া ইলেকট্রন ভাগ হয়?e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$L11","rosayonik-bondhon/4",{"course":{"slug":"rosayonik-bondhon","title":"রাসায়নিক বন্ধন","subtitle":"পরমাণু হাত ধরে কেন, আর কীভাবে","subject":"chemistry","topic":"bonding","level":"ssc","art":"lattice","price":750,"lessons":4,"minutes":42,"hasLab":false},"lesson":{"title":"কুইজ: বন্ধন","minutes":8,"quiz":[{"q":"<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">O</mi></mrow></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathrm\">MgO</span></span></span></span></span></span> এর বন্ধন কোন ধরনের?","options":["আয়নিক","সমযোজী","ধাতব"],"answer":0,"why":"ধাতু ম্যাগনেসিয়াম ২টা ইলেকট্রন দেয়, অধাতু অক্সিজেন নেয়।"},{"q":"$12","options":["১ জোড়া","২ জোড়া","৩ জোড়া"],"answer":2,"why":"প্রতিটা নাইট্রোজেনের ৩টা ইলেকট্রন কম, তাই ত্রিবন্ধন।"},{"q":"কঠিন লবণে বিদ্যুৎ যায় না কেন?","options":["আয়ন নেই","আয়ন নড়তে পারে না","ইলেকট্রন খুব বেশি"],"answer":1,"why":"আয়নগুলো কেলাসে আটকে থাকে। গললে বা দ্রবীভূত হলে নড়তে পারে।"}],"no":4,"id":"rosayonik-bondhon/4","section":"বন্ধন থেকে ধর্ম"},"list":[{"id":"rosayonik-bondhon/1","no":1,"title":"লবণের জন্ম: আয়নিক বন্ধন","section":"দেওয়া-নেওয়া আর ভাগাভাগি","minutes":11,"preview":true},{"id":"rosayonik-bondhon/2","no":2,"title":"ভাগ করে নেওয়া: সমযোজী বন্ধন","section":"দেওয়া-নেওয়া আর ভাগাভাগি","minutes":12},{"id":"rosayonik-bondhon/3","no":3,"title":"লবণ, মোম আর তামার তার","section":"বন্ধন থেকে ধর্ম","minutes":11},{"id":"rosayonik-bondhon/4","no":4,"title":"কুইজ: বন্ধন","section":"বন্ধন থেকে ধর্ম","minutes":8}]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+c:[["children",{"s":{"n":"no","t":"d","k":"4","s":[]},"h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"rosayonik-bondhon","s":[]},"h":393312,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"learn","h":262208,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":262160,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f5f7"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"কুইজ: বন্ধন, রাসায়নিক বন্ধন | বাংলায় বিজ্ঞান"}],["$","meta","1",{"name":"description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","2",{"property":"og:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","3",{"property":"og:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","meta","4",{"property":"og:locale","content":"bn_BD"}],["$","meta","5",{"property":"og:type","content":"website"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"বাংলায় বিজ্ঞান"}],["$","meta","8",{"name":"twitter:description","content":"প্লে থেকে অ্যাডভান্সড পর্যন্ত বাংলায় গণিত, পদার্থবিজ্ঞান, রসায়ন ও জীববিজ্ঞান শেখার অনলাইন স্কুল।"}],["$","link","9",{"rel":"icon","href":"/Science-in-Bangla/icon.svg?icon.14tiy_ha9l4p7.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1c","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1d","v":null,"s":"$9"}},"u":"$@1e","b":"2nAz4WxYq-uMhG5UYR7oU"}
+1f:I[97367,["$3","$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/Science-in-Bangla/_next/static/chunks/2lw7xg4fuqjh3.js","async":true}]
+14:["$","script","script-1",{"src":"/Science-in-Bangla/_next/static/chunks/31_wddu3b7808.js","async":true}]
+15:["$","$L1f",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]
+1e:true
+9:300
+20:null
+9:C
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1d:"$undefined"
+16:"$undefined"
