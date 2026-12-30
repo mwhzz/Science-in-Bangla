@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Warp = "bend" | "clock" | "squeeze";
 /** at: আলোর নিশানা (ব্যাসার্ধের কত গুণ), উচ্চতা (কিমি) বা চেপে কত ঘর ছোট করা (১০-এর ঘাত) ; pick: তিন বোতামের কোনটা */
@@ -112,3 +112,6 @@ export function makeGravity(): Sim<GravityP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<GravityP>(makeGravity, () => ({ step: "bend", at: 2.9, pick: 0, run: true, set: no }), 1.2, 0);

@@ -1,6 +1,6 @@
 import { ball, dot, glow, gridBack, line, MATH_FONT, put, ring, seg, TAU, text, zoom, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, mini, near, label, type Sim } from "./sim";
+import { box, mini, near, label, no, tile, type Sim } from "./sim";
 
 export type WheelP = { deg: number; run: boolean; turn: (deg: number) => void; hold: () => void };
 const RAD = Math.PI / 180, SIN = "#7fd4ff", COS = "#c3a6ff";
@@ -47,3 +47,6 @@ export function makeWheel(): Sim<WheelP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeWheel, () => ({ deg: 52, run: true, turn: no, hold: no }), 1.2, 0.27);

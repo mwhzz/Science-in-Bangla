@@ -1,7 +1,6 @@
-import { leaf } from "../arts/biology";
-import { ball, dot, glow, line, motesBack, put, rnd, TAU, text, type C, type Stage } from "../draw";
+import { ball, dot, glow, leaf, line, motesBack, put, rnd, TAU, text, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, near, label, left, type Sim } from "./sim";
+import { box, clamp, near, label, left, tile, type Sim } from "./sim";
 
 export type GenesP = { a: string; b: string; garden: string[] | null; planted: number };
 /** দুই গাছ থেকে চার রকম সন্তান */
@@ -77,3 +76,6 @@ export function makeGenes(): Sim<GenesP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeGenes, (t) => ({ ...[{ a: "Tt", b: "Tt" }, { a: "Tt", b: "tt" }][Math.floor(t / 4) % 2], garden: null, planted: 0 }));

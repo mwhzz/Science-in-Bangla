@@ -1,11 +1,11 @@
-import { arrow, ball, bounce, dot, glow, line, MATH_FONT, mod, poly, put, ring, rnd, seg, spot, starsBack, TAU, text, type Scene } from "../draw";
+import { arrow, ball, bounce, dot, glow, line, MATH_FONT, mod, poly, put, ring, rnd, seg, snug, spot, starsBack, TAU, text, type Scene } from "../draw";
 
 const EMBER = "255 150 66", CREAM = "255 226 190";
 const sunBall = () => ball("#fffaf0", "#ffe0a6", "#ffb452"), bronze = () => ball("#fff4e4", "#f0b87e", "#5e260c");
 
 /** ফুটকির পৃথিবী ঘুরছে: সূর্যের দিকে দিন, উল্টো দিকে রাত। উত্তর ওপরে, তাই মাটি বাঁ থেকে ডানে (পশ্চিম থেকে পূবে) সরে */
 const daynight: Scene = (c, f, t) => {
-  starsBack(c, f, t, 70); const { X, Y, s, P } = spot(f), cx = X + s * 0.2, cy = Y, R = s * 0.72, sun = P(-1.42, -0.18);
+  starsBack(c, f, t, 70); const { X, Y, s, P } = spot(snug(f, 1, -0.13)), cx = X + s * 0.2, cy = Y, R = s * 0.72, sun = P(-1.42, -0.18);
   put(c, glow(EMBER), ...sun, s * 1.5, 0.75); put(c, glow("255 244 222"), ...sun, s * 0.62, 1); put(c, sunBall(), ...sun, s * 0.27);
   c.lineCap = "round"; for (let i = 0; i < 6; i++) { const y = (i - 2.5) * 0.2, k = mod(t * 0.35 + i * 0.31, 1); line(c, `rgb(255 226 170 / ${0.55 * Math.sin(k * Math.PI)})`, 2); seg(c, ...P(-1.02 + k * 0.42, y), ...P(-0.88 + k * 0.42, y)); }
   put(c, glow("255 190 120"), cx - s * 0.1, cy, R * 1.5, 0.45); const g = c.createLinearGradient(cx - R, 0, cx + R, 0); g.addColorStop(0, "#ffd9a6"); g.addColorStop(0.36, "#e08a3c"); g.addColorStop(0.52, "#5a2208"); g.addColorStop(1, "#1b0702"); dot(c, cx, cy, R, "#000"); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.fill();
@@ -27,7 +27,7 @@ const magnet: Scene = (c, f, t) => {
 
 /** ছোড়া বল: পাশে সমান বেগ, নিচের দিকে সমান ত্বরণ */
 const motion: Scene = (c, f, t) => {
-  starsBack(c, f, t, 60); const { s, P } = spot(f), gy = 0.72, pos = (u: number): [number, number] => [-1.25 + 2.5 * u, gy - 0.07 - 5.4 * u * (1 - u)], u = mod(t * 0.3, 1.12) / 1, p = Math.min(1, u);
+  starsBack(c, f, t, 60); const { s, P } = spot(snug(f, 0.78)), gy = 0.72, pos = (u: number): [number, number] => [-1.25 + 2.5 * u, gy - 0.07 - 5.4 * u * (1 - u)], u = mod(t * 0.3, 1.12) / 1, p = Math.min(1, u);
   put(c, glow(EMBER), ...P(0, -0.1), s * 1.7, 0.5); c.fillStyle = "rgb(20 6 0 / .3)"; c.fillRect(0, P(0, gy)[1], f.w, f.h); line(c, "rgb(255 236 210 / .8)", 2); seg(c, 0, P(0, gy)[1], f.w, P(0, gy)[1]); line(c, "rgb(255 220 184 / .2)", 1.2); for (let i = 0; i <= 10; i++) seg(c, ...P(-1.25 + i * 0.25, gy), ...P(-1.25 + i * 0.25, pos(i / 10)[1]));
   c.beginPath(); for (let i = 0; i <= 50; i++) c.lineTo(...P(...pos(i / 50))); c.setLineDash([3, 7]); c.lineCap = "round"; line(c, "rgb(255 236 210 / .75)", 2); c.stroke(); c.setLineDash([]);
   for (let i = 0; i <= 10; i++) put(c, bronze(), ...P(...pos(i / 10)), s * 0.055, 0.45);
@@ -38,30 +38,31 @@ const motion: Scene = (c, f, t) => {
 
 /** দুই চিড়: ঢেউ মিশে পর্দায় উজ্জ্বল আর অন্ধকার ডোরা */
 const quantum: Scene = (c, f, t) => {
-  starsBack(c, f, t, 30); const { s, P } = spot(f), bx = -0.62, d = 0.26, lam = 0.155, sx = 1.18, I = (y: number) => { const q = Math.sin(Math.atan2(y, sx - bx)), a = (Math.PI * d * 2 * q) / lam, b = (Math.PI * 0.09 * q) / lam; return Math.cos(a) ** 2 * (b ? (Math.sin(b) / b) ** 2 : 1); };
-  put(c, glow(EMBER), ...P(bx, 0), s * 1.7, 0.6); const ph = mod(t * 0.13, lam); for (let i = 0; i < 9; i++) { const x = bx - 1.24 + i * lam + ph; if (x < bx - 0.02) { line(c, `rgb(255 226 190 / ${0.15 + 0.07 * i})`, 2.4); seg(c, ...P(x, -0.92), ...P(x, 0.92)); } }
+  starsBack(c, f, t, 30); const { s, P } = spot(snug(f, 0.74, -0.18)), bx = -0.62, d = 0.26, lam = 0.155, sx = 1.18, up = f.slim ? 1.5 : 1.1, I = (y: number) => { const q = Math.sin(Math.atan2(y, sx - bx)), a = (Math.PI * d * 2 * q) / lam, b = (Math.PI * 0.09 * q) / lam; return Math.cos(a) ** 2 * (b ? (Math.sin(b) / b) ** 2 : 1); };
+  put(c, glow(EMBER), ...P(bx, 0), s * 1.7, 0.6); const ph = mod(t * 0.13, lam); for (let i = 0; i < 9; i++) { const x = bx - 1.24 + i * lam + ph; if (x < bx - 0.02) { line(c, `rgb(255 226 190 / ${0.15 + 0.07 * i})`, 2.4); seg(c, ...P(x, 0.18 - up), ...P(x, up - 0.18)); } }
   c.save(); c.beginPath(); c.rect(...P(bx, -1.6), (sx - bx) * s, 3.2 * s); c.clip(); for (const k of [-1, 1]) { const o = P(bx, k * d); for (let i = 0; i < 13; i++) { const r = i * lam + ph; line(c, `rgb(255 226 190 / ${Math.max(0, 0.62 - r * 0.28).toFixed(3)})`, 1.9); c.beginPath(); c.arc(...o, r * s, -Math.PI / 2, Math.PI / 2); c.stroke(); } put(c, glow("255 240 214"), ...o, s * 0.22, 0.9); } c.restore();
   c.fillStyle = "#ffe9d0"; const w = s * 0.05; for (const [a, b] of [[-1.7, -d - 0.05], [-d + 0.05, d - 0.05], [d + 0.05, 1.7]]) { const [x, y] = P(bx, a); c.beginPath(); c.roundRect(x - w / 2, y, w, (b - a) * s, w * 0.4); c.fill(); }
-  const [qx] = P(sx, 0); for (let y = -1.1; y < 1.1; y += 0.022) { const v = I(y); put(c, glow("255 214 160"), qx, P(0, y)[1], s * 0.085, v * 0.55); c.fillStyle = `rgb(255 246 230 / ${(0.1 + v * 0.9).toFixed(3)})`; c.fillRect(qx - s * 0.018, P(0, y)[1], s * 0.036, s * 0.023); }
-  c.beginPath(); for (let y = -1.1; y < 1.1; y += 0.015) c.lineTo(...P(sx + 0.08 + I(y) * 0.34, y)); line(c, "rgb(255 255 255 / .9)", 2.2); c.stroke();
+  const [qx] = P(sx, 0); for (let y = -up; y < up; y += 0.022) { const v = I(y); put(c, glow("255 214 160"), qx, P(0, y)[1], s * 0.085, v * 0.55); c.fillStyle = `rgb(255 246 230 / ${(0.1 + v * 0.9).toFixed(3)})`; c.fillRect(qx - s * 0.018, P(0, y)[1], s * 0.036, s * 0.023); }
+  c.beginPath(); for (let y = -up; y < up; y += 0.015) c.lineTo(...P(sx + 0.08 + I(y) * 0.34, y)); line(c, "rgb(255 255 255 / .9)", 2.2); c.stroke();
   for (let i = 0; i < 40; i++) { const k = Math.floor(t * 0.5 + i / 40) * 40 + i; let y = 0; for (let j = 0; j < 9; j++) { y = (rnd(k * 9 + j, 2.93) - 0.5) * 2; if (rnd(k * 9 + j, 7.71) < I(y)) break; } dot(c, ...P(sx - 0.05 - rnd(k, 1.7) * 0.05, y), 1.5, `rgb(255 255 255 / ${(1 - mod(t * 0.5 + i / 40, 1)).toFixed(2)})`); }
 };
 
 /** বাটির ভেতরে বল: ওপরে বিভবশক্তি, নিচে গতিশক্তি, যোগফল একই */
 const energy: Scene = (c, f, t) => {
-  starsBack(c, f, t, 60); const { s, P } = spot(f), y = (x: number) => 0.6 - 0.98 * ((x + 0.35) / 0.98) ** 2, x = -0.35 + 0.84 * Math.sin(t * 1.5), E = 0.98 * (0.84 / 0.98) ** 2, U = 0.6 - y(x), pe = U / E;
+  starsBack(c, f, t, 60); const { s, P } = spot(snug(f, 0.96, 0.35)), y = (x: number) => 0.6 - 0.98 * ((x + 0.35) / 0.98) ** 2, x = -0.35 + 0.84 * Math.sin(t * 1.5), E = 0.98 * (0.84 / 0.98) ** 2, U = 0.6 - y(x), pe = U / E;
   put(c, glow(EMBER), ...P(-0.35, 0.2), s * 1.5, 0.55); const g = c.createLinearGradient(0, P(0, -0.4)[1], 0, P(0, 0.95)[1]); g.addColorStop(0, "rgb(255 200 140 / .34)"); g.addColorStop(1, "rgb(255 150 66 / .05)");
   c.beginPath(); for (let i = -1; i <= 1.001; i += 0.05) c.lineTo(...P(-0.35 + i * 0.98, y(-0.35 + i * 0.98))); c.lineTo(...P(0.63, 0.92)); c.lineTo(...P(-1.33, 0.92)); c.closePath(); c.fillStyle = g; c.fill();
   c.beginPath(); for (let i = -1; i <= 1.001; i += 0.05) c.lineTo(...P(-0.35 + i * 0.98, y(-0.35 + i * 0.98))); c.lineCap = "round"; line(c, "rgb(255 180 98 / .3)", 13); c.stroke(); line(c, "#fff0dc", 4); c.stroke();
   const on = (q: number): [number, number] => { const m = (-2 * (q + 0.35)) / 0.98, n = Math.hypot(1, m); return [q + (m / n) * 0.13, y(q) - (1 / n) * 0.13]; };
   c.setLineDash([4, 7]); line(c, "rgb(255 236 210 / .5)", 1.5); seg(c, ...P(-1.3, 0.6 - E - 0.11), ...P(0.62, 0.6 - E - 0.11)); c.setLineDash([]);
   for (let k = 14; k > 0; k--) put(c, glow("255 206 150"), ...P(...on(-0.35 + 0.84 * Math.sin((t - k * 0.028) * 1.5))), s * 0.13, 0.26 * (1 - k / 14)); const b = P(...on(x)); put(c, glow("255 214 160"), ...b, s * 0.36, 0.8); put(c, ball("#fff8ee", "#ffb866", "#8a3406"), ...b, s * 0.125);
+  if (f.slim) return;
   [[0.98, pe, "U", "#fff0dc", "#d98a45"], [1.32, 1 - pe, "K", "#ffc27a", "#c8500e"]].forEach(([bx, v, n, a, d]) => { const [px, top] = P(bx as number, -0.28), w = s * 0.2, h = s * 0.92, q = Math.max(0.03, v as number) * h; c.fillStyle = "rgb(255 236 210 / .13)"; c.beginPath(); c.roundRect(px - w / 2, top, w, h, w * 0.3); c.fill(); const l = c.createLinearGradient(0, top, 0, top + h); l.addColorStop(0, a as string); l.addColorStop(1, d as string); c.save(); c.clip(); c.fillStyle = l; c.fillRect(px - w / 2, top + h - q, w, q); c.restore(); line(c, "rgb(255 255 255 / .6)", 1.4); c.beginPath(); c.roundRect(px - w / 2, top, w, h, w * 0.3); c.stroke(); text(c, n as string, px, top + h + s * 0.15, s * 0.17, "#fff", MATH_FONT); });
 };
 
 /** শব্দ: বাতাসের কণা ঘন আর পাতলা হয়ে এগোয়, নিচে সেটারই চাপের রেখা */
 const sound: Scene = (c, f, t) => {
-  starsBack(c, f, t, 24); const { s, P } = spot(f), sx = -1.18, sy = -0.14, k = 11, w = 4.2; put(c, glow(EMBER), ...P(sx, sy), s * 1.7, 0.7); const right = f.w / s;
+  starsBack(c, f, t, 24); const { s, P } = spot(snug(f, 0.72, 0.5)), sx = -1.18, sy = -0.14, k = 11, w = 4.2; put(c, glow(EMBER), ...P(sx, sy), s * 1.7, 0.7); const right = f.w / s;
   for (let r = 0.34; r < right; r += 0.075) { const n = Math.max(5, Math.round(r * 15)); for (let i = 0; i <= n; i++) { const q = -0.78 + (1.56 * i) / n, d = r + 0.045 * Math.sin(k * r - w * t), p = -Math.cos(k * r - w * t), a = Math.max(0, 0.9 - r * 0.3) * (0.45 + 0.4 * p); dot(c, ...P(sx + d * Math.cos(q), sy + d * Math.sin(q)), s * (0.0125 + 0.006 * p), `rgb(255 226 190 / ${Math.max(0.05, a).toFixed(3)})`); } }
   const push = 0.028 * Math.sin(-w * t), [bx, by] = P(sx, sy); const g = c.createLinearGradient(bx - s * 0.3, 0, bx + s * 0.2, 0); g.addColorStop(0, "#8a3406"); g.addColorStop(1, "#ffe9d0"); c.fillStyle = g; c.beginPath(); c.roundRect(bx - s * 0.42, by - s * 0.15, s * 0.22, s * 0.3, s * 0.05); c.fill(); poly(c, [P(sx - 0.22, sy - 0.13), P(sx + 0.1 + push, sy - 0.34), P(sx + 0.1 + push, sy + 0.34), P(sx - 0.22, sy + 0.13)]); c.fill(); c.fillStyle = "#fff6ea"; c.beginPath(); c.ellipse(bx + (0.1 + push) * s, by, s * 0.075, s * 0.35, 0, 0, TAU); c.fill(); c.fillStyle = "#d98a45"; c.beginPath(); c.ellipse(bx + (0.11 + push) * s, by, s * 0.03, s * 0.14, 0, 0, TAU); c.fill();
   const yy = 0.74, wave = () => { c.beginPath(); for (let x = -0.75; x < right; x += 0.02) c.lineTo(...P(x, yy + 0.13 * Math.cos(k * (x - sx) - w * t))); }; line(c, "rgb(255 255 255 / .25)", 1.2); seg(c, ...P(-0.75, yy), ...P(right, yy)); wave(); line(c, "rgb(255 180 98 / .3)", 10); c.stroke(); wave(); line(c, "#fff", 3); c.stroke();
@@ -79,12 +80,12 @@ const heat: Scene = (c, f, t) => {
 
 /** বলয়ওয়ালা গ্রহ আর তার চাঁদেরা */
 const space: Scene = (c, f, t) => {
-  starsBack(c, f, t, 130); const { X, Y, s } = spot(f), tilt = -0.36, R = s * 0.52; put(c, glow(EMBER), X - s * 0.5, Y - s * 0.4, s * 2, 0.4); put(c, glow("255 214 160"), X, Y, s * 1.15, 0.35);
+  starsBack(c, f, t, 130); const { X, Y, s } = spot(snug(f, 0.86)), tilt = -0.36, R = s * 0.52; put(c, glow(EMBER), X - s * 0.5, Y - s * 0.4, s * 2, 0.4); put(c, glow("255 214 160"), X, Y, s * 1.15, 0.35);
   const half = (from: number) => { c.save(); c.translate(X, Y); c.rotate(tilt); for (let i = 0; i < 17; i++) { const k = 1.34 + i * 0.058; if (i === 10 || i === 11) continue; line(c, `rgb(255 ${228 - i * 2} ${196 - i * 4} / ${(0.34 + 0.5 * rnd(i, 4.7)).toFixed(2)})`, R * 0.05); c.beginPath(); c.ellipse(0, 0, R * k, R * k * 0.27, 0, from, from + Math.PI); c.stroke(); } c.restore(); };
-  const moons = (front: boolean) => [[2.75, 0.54, 0.07, 0], [3.15, 0.44, 0.045, 2.4], [2.55, 0.6, 0.038, 4.2]].forEach(([k, v, r, at]) => { const q = at - t * v, z = Math.sin(q); if (z > 0 !== front) return; const a = Math.cos(q) * R * k, b = z * R * k * 0.2; put(c, ball("#fff", "#ecd3b8", "#5e3820"), X + a * Math.cos(tilt) - b * Math.sin(tilt), Y + a * Math.sin(tilt) + b * Math.cos(tilt), r * s * (1 + z * 0.15)); });
+  const moons = (front: boolean) => (f.slim ? [] : [[2.75, 0.54, 0.07, 0], [3.15, 0.44, 0.045, 2.4], [2.55, 0.6, 0.038, 4.2]]).forEach(([k, v, r, at]) => { const q = at - t * v, z = Math.sin(q); if (z > 0 !== front) return; const a = Math.cos(q) * R * k, b = z * R * k * 0.2; put(c, ball("#fff", "#ecd3b8", "#5e3820"), X + a * Math.cos(tilt) - b * Math.sin(tilt), Y + a * Math.sin(tilt) + b * Math.cos(tilt), r * s * (1 + z * 0.15)); });
   moons(false); half(Math.PI); put(c, ball("#ffe9c8", "#e39a52", "#3d1404"), X, Y, R);
   c.save(); c.beginPath(); c.arc(X, Y, R * 0.995, 0, TAU); c.clip(); c.translate(X, Y); c.rotate(tilt); for (let i = 0; i < 9; i++) { const o = -0.8 + i * 0.2; line(c, i % 2 ? "rgb(255 240 214 / .17)" : "rgb(110 42 8 / .2)", R * (0.07 + 0.05 * rnd(i, 3.3))); c.beginPath(); c.ellipse(0, o * R - R * 0.1, R * 1.1, R * 0.2, 0, 0, Math.PI); c.stroke(); } { const q = t * 0.25, z = Math.cos(q); if (z > 0) { c.fillStyle = "rgb(255 244 224 / .4)"; c.beginPath(); c.ellipse(Math.sin(q) * R * 0.9, R * (0.24 + 0.1 * z), R * 0.09 * z, R * 0.06, 0, 0, TAU); c.fill(); } } c.restore();
   const sh = c.createRadialGradient(X - R * 0.45, Y - R * 0.5, R * 0.5, X - R * 0.2, Y - R * 0.2, R * 1.45); sh.addColorStop(0, "rgb(20 4 0 / 0)"); sh.addColorStop(1, "rgb(20 4 0 / .8)"); c.fillStyle = sh; c.beginPath(); c.arc(X, Y, R, 0, TAU); c.fill(); half(0); moons(true);
 };
 
-export const PHYSICS: Record<string, Scene> = { daynight, magnet, motion, quantum, energy, sound, heat, space };
+export const PHYSICS = { daynight, magnet, motion, quantum, energy, sound, heat, space } satisfies Record<string, Scene>;

@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, mod, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Blow = "push" | "hit" | "egg";
 /** at: ঠেলা (N), বাঁ গাড়ির ভর (kg) বা উচ্চতা (m); pick: তিন বোতামের কোনটা */
@@ -92,3 +92,6 @@ export function makeForce(): Sim<ForceP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<ForceP>(makeForce, () => ({ step: "hit", at: 4, pick: 0, run: true, set: no }), 1.3, 0);

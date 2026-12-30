@@ -1,5 +1,5 @@
 /** ছবি আঁকার ছোট ছোট হাতিয়ার: lib/scenes.ts (বিষয়) আর lib/arts.ts (কোর্স) দুটোই ব্যবহার করে */
-export type Stage = { w: number; h: number; x: number; y: number; s: number; mx: number; my: number; zoom: number };
+export type Stage = { w: number; h: number; x: number; y: number; s: number; mx: number; my: number; zoom: number; /** প্রায় চারকোনা ছোট ছবি (ফোনের তালিকা): পাশের জিনিস ধরে না */ slim?: boolean };
 export type C = CanvasRenderingContext2D;
 export type Scene = (c: C, f: Stage, t: number) => void;
 export const TAU = Math.PI * 2;
@@ -59,6 +59,8 @@ export const motesBack = (c: C, f: Stage, t: number) => { for (let i = 0; i < 40
 // ---- কোর্সের ছবির জন্য বাড়তি হাতিয়ার ----
 /** দৃশ্যের মাঝখান ধরে মাপ: x প্রায় -১.৭ থেকে ১.৭, y -১ থেকে ১ */
 export const spot = (f: Stage, k = 8) => { const X = f.x + f.mx * -k, Y = f.y + f.my * -k; return { X, Y, s: f.s, P: (x: number, y: number): [number, number] => [X + x * f.s, Y + y * f.s] }; };
+/** চারকোনা ছবিতে মূল জিনিসটা যেন পুরো ধরে: k গুণ ছোট করে (x, y) সরায়। চওড়া ছবিতে কিছুই বদলায় না */
+export const snug = (f: Stage, k: number, x = 0, y = 0): Stage => { if (!f.slim) return f; const s = f.s * Math.min(1, (k * f.w) / f.s / 2.1); return { ...f, s, x: f.x + x * s, y: f.y + y * s }; };
 export const dot = (c: C, x: number, y: number, r: number, col: string) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
 export const poly = (c: C, pts: [number, number][], close = true) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); if (close) c.closePath(); };
 export const mod = (v: number, m: number) => ((v % m) + m) % m;
@@ -68,3 +70,5 @@ export const soft = (v: number) => { const k = Math.min(1, Math.max(0, v)); retu
 let bangla = "";
 /** সাইটের বাংলা ফন্টে ছবির ভেতরের লেখা */
 export const label = (c: C, s: string, x: number, y: number, px: number, col: string) => { bangla ||= getComputedStyle(document.body).fontFamily; text(c, s, x, y, px, col, `600 {} ${bangla}`); };
+/** পাতা: চারাগাছ, প্রজাপতির ছবি আর জিনের ল্যাবে */
+export const leaf = (c: C, x: number, y: number, q: number, l: number, a = "#d2ffdd", b = "#1f9e5a") => { c.save(); c.translate(x, y); c.rotate(q); const g = c.createLinearGradient(0, -l * 0.25, l, l * 0.25); g.addColorStop(0, b); g.addColorStop(1, a); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * 0.25, -l * 0.42, l * 0.75, -l * 0.36, l, 0); c.bezierCurveTo(l * 0.7, l * 0.22, l * 0.25, l * 0.24, 0, 0); c.fill(); line(c, "rgb(255 255 255 / .6)", 1.5); c.beginPath(); c.moveTo(l * 0.04, 0); c.quadraticCurveTo(l * 0.5, -l * 0.07, l * 0.93, 0); c.stroke(); line(c, "rgb(255 255 255 / .28)", 1); for (let i = 1; i < 5; i++) { seg(c, l * 0.17 * i, -l * 0.03, l * (0.17 * i + 0.1), -l * 0.17); seg(c, l * 0.17 * i, -l * 0.03, l * (0.17 * i + 0.1), l * 0.1); } c.restore(); };

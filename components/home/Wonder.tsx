@@ -3,16 +3,17 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SUBJECTS, type SubjectId } from "@/lib/site";
 import { Icon } from "../Icon";
+import { useGlide } from "@/lib/motion";
 import { SceneCanvas } from "../SceneCanvas";
 import { SectionHead } from "../SectionHead";
 
 /** say: ওই আন্দাজের নিজের জবাব, ঠিকটায় থাকে না। why: সবার জন্য একই কারণ */
 type Q = { s: SubjectId; scene: string; q: string; picks: { t: string; say?: string }[]; why: string; go: [string, string] };
 const QS: Q[] = [
-  { s: "math", scene: "balance", q: "০.৯৯৯… কি ১-এর সমান?", go: ["/labs/fraction/", "ল্যাবে পিৎজা ভাগ করো"],
+  { s: "math", scene: "lab-fraction", q: "০.৯৯৯… কি ১-এর সমান?", go: ["/labs/fraction/", "ল্যাবে পিৎজা ভাগ করো"],
     picks: [{ t: "একটুখানি কম", say: "দেখতে কম লাগে, কিন্তু ৯ কখনো ফুরায় না, তাই ফাঁকও থাকে না।" }, { t: "একদম সমান" }, { t: "কাছে যায়, পৌঁছায় না", say: "সংখ্যাটা কোথাও যাচ্ছে না। সব ৯ আগে থেকেই আছে।" }],
     why: "১ ÷ ৩ = ০.৩৩৩…, আবার ০.৩৩৩… × ৩ = ০.৯৯৯…। ভাগ করে গুণ করলে আগের সংখ্যাই ফেরে, মানে ১।" },
-  { s: "physics", scene: "daynight", q: "আকাশ নীল কেন?", go: ["/labs/light/", "ল্যাবে আলো বাঁকাও"],
+  { s: "physics", scene: "lab-light", q: "আকাশ নীল কেন?", go: ["/labs/light/", "ল্যাবে আলো বাঁকাও"],
     picks: [{ t: "সমুদ্রের রং আকাশে পড়ে", say: "সমুদ্র থেকে বহু দূরের মরুভূমিতেও আকাশ নীল।" }, { t: "বাতাসে নীল ধুলা ভাসে", say: "ধুলা কম থাকলে আকাশ বরং আরও গাঢ় নীল দেখায়।" }, { t: "বাতাস নীল আলো বেশি ছড়ায়" }],
     why: "সূর্যের আলোয় সব রং থাকে। বাতাসের অণু লালের চেয়ে নীল অনেক বেশি ছড়ায়। বেগুনি ছড়ায় আরও বেশি, তবে আমাদের চোখ সেটা কম দেখে।" },
   { s: "chemistry", scene: "flask", q: "বরফ পানিতে ভাসে কেন?", go: ["/subjects/chemistry/", "রসায়নের কোর্স দেখো"],
@@ -24,14 +25,20 @@ const QS: Q[] = [
 ];
 
 export function Wonder() {
-  const [at, setAt] = useState(0), [pick, setPick] = useState<number | null>(null), panes = useRef<HTMLDivElement>(null), jump = useRef(false);
+  const [at, setAt] = useState(0), [pick, setPick] = useState<number | null>(null), panes = useRef<HTMLDivElement>(null), seg = useRef<HTMLDivElement>(null), jump = useRef(false);
+  useGlide(seg, "[aria-pressed=true]", at);
   const x = QS[at], show = (i: number) => { setAt(i); setPick(null); };
+  const choose = (el: HTMLElement, k: number) => {
+    const b = el.getBoundingClientRect(), a = panes.current!.getBoundingClientRect();
+    panes.current!.style.setProperty("--t", `${b.top - a.top}px`); panes.current!.style.setProperty("--b", `${a.bottom - b.bottom}px`);
+    jump.current = true; setPick(k);
+  };
   // চাপা বোতামটা সরে যায়, তাই ফোকাস নতুন ঘরে নিতে হয়; স্ক্রিন রিডারও তখন উত্তরটা পড়ে
   useEffect(() => { if (!jump.current) return; jump.current = false; panes.current?.querySelector<HTMLElement>("[data-now]")?.focus({ preventScroll: true }); }, [at, pick]);
   return (
     <section className="sec wond">
       <SectionHead title="আগে ভাবো, তারপর উত্তর দেখো">
-        <div className="seg" role="group" aria-label="কোন বিষয়ের প্রশ্ন">{QS.map((q, i) => <button key={q.s} aria-pressed={i === at} onClick={() => show(i)}>{SUBJECTS.find((s) => s.id === q.s)!.name}</button>)}</div>
+        <div className="seg" ref={seg} role="group" aria-label="কোন বিষয়ের প্রশ্ন">{QS.map((q, i) => <button key={q.s} aria-pressed={i === at} onClick={() => show(i)}>{SUBJECTS.find((s) => s.id === q.s)!.name}</button>)}</div>
       </SectionHead>
       <article className={`card wond-card s-${x.s}`}>
         <div className="wond-pic">
@@ -44,7 +51,7 @@ export function Wonder() {
           {QS.map((q, i) => [
             <div key={q.s} className="wond-pane" data-now={(i === at && pick === null) || undefined} role="group" aria-labelledby="wond-q" tabIndex={-1}>
               <p className="wond-cue">তোমার কী মনে হয়?</p>
-              {q.picks.map((o, k) => <button key={o.t} className="wond-opt" data-on={(i === at && pick === k) || undefined} onClick={() => { jump.current = true; setPick(k); }}>{o.t}</button>)}
+              {q.picks.map((o, k) => <button key={o.t} className="wond-opt" data-on={(i === at && pick === k) || undefined} onClick={(e) => choose(e.currentTarget, k)}>{o.t}</button>)}
             </div>,
             ...q.picks.map((o, k) => (
               <div key={q.s + k} className="wond-pane wond-ans" data-now={(i === at && pick === k) || undefined} role="group" aria-labelledby={`wond-${i}-${k}`} aria-describedby={`wond-${i}-${k}-w`} tabIndex={-1}>

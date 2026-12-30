@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Gust = "drag" | "fall" | "kick";
 /** at: বেগ (কিমি/ঘণ্টা), প্যারাস্যুটের ব্যাস (m) বা সেকেন্ডে কত পাক; pick: তিন বোতামের কোনটা */
@@ -91,3 +91,6 @@ export function makeAir(): Sim<AirP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<AirP>(makeAir, () => ({ step: "drag", at: 80, pick: 1, run: true, set: no }), 1.3, 0);

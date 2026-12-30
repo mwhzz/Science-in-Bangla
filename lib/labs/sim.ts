@@ -21,6 +21,8 @@ export const tile = <P,>(make: () => Sim<P>, p: (t: number) => P, k = 1, dy = 0)
     const dt = Math.min(0.05, Math.max(0, t - one.last)); one.last = t; const z = zoom; setZoom(Math.min(z, 0.95)); /* কার্ড বড় হলেও ছবি ছোট কার্ডের মতোই সরল */ one.sim.draw(c, { ...f, s: f.s * k, y: f.y + dy * f.s * k }, t, dt, p(t)); setZoom(z);
   };
 };
+/** কার্ডের ছবিতে কারও কিছু জানানোর নেই */
+export const no = () => {};
 export const mini = () => zoom < 1;
 export const box = (c: C, x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 /** ল্যাবের ভেতরের লেখা: ফোনেও অন্তত ১১ পিক্সেল। halo দিলে চারপাশে গাঢ় কিনারা পড়ে, তাই দাগের ওপর এলেও পড়া যায় */

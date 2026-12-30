@@ -1,4 +1,4 @@
-import { arrow, ball, dot, glow, hexBack, line, mod, put, ring, rnd, seg, soft, spot, TAU, text, type C, type Scene } from "../draw";
+import { arrow, ball, dot, glow, hexBack, line, mod, put, ring, rnd, seg, snug, soft, spot, TAU, text, type C, type Scene } from "../draw";
 
 const ROSE = "255 96 172", BLUSH = "255 214 234";
 const O = () => ball("#ffc2dd", "#e23d8c", "#6f0a44"), H = () => ball("#ffffff", "#f6dbe8", "#b98aa2"), CC = () => ball("#d9b7cc", "#5b2447", "#1d0616");
@@ -12,13 +12,14 @@ const colors: Scene = (c, f, t) => {
   const disc = (k: number) => { c.beginPath(); c.arc(...at[k], R, 0, TAU); }, fill = (ids: number[], col: string) => { c.save(); ids.slice(1).forEach((k) => { disc(k); c.clip(); }); disc(ids[0]); c.fillStyle = col; c.fill(); c.restore(); };
   c.save(); c.shadowColor = "rgb(20 2 14 / .5)"; c.shadowBlur = s * 0.2; c.shadowOffsetY = s * 0.07; ["#ffcf3a", "#3d8bff", "#f5486b"].forEach((k, i) => fill([i], k)); c.restore(); fill([0, 1], "#3cbf6c"); fill([0, 2], "#ff8a35"); fill([1, 2], "#8b4fe0"); fill([0, 1, 2], "#6b4152");
   for (const p of at) { const g = c.createRadialGradient(p[0] - R * 0.35, p[1] - R * 0.45, 0, ...p, R); g.addColorStop(0, "rgb(255 255 255 / .5)"); g.addColorStop(0.5, "rgb(255 255 255 / .06)"); g.addColorStop(1, "rgb(255 255 255 / 0)"); c.fillStyle = g; c.beginPath(); c.arc(...p, R, 0, TAU); c.fill(); line(c, "rgb(255 255 255 / .6)", 1.8); ring(c, ...p, R); }
+  if (f.slim) return;
   [["#ffcf3a", -1.28, -0.42], ["#3d8bff", 1.3, 0.3], ["#f5486b", -1.12, 0.5], ["#3cbf6c", 1.12, -0.46]].forEach(([col, x, y], i) => { const px = X + (x as number) * s, py = Y + ((y as number) + 0.05 * Math.sin(t * 1.1 + i * 2)) * s, r = s * (0.07 + 0.02 * (i % 3)); dot(c, px, py, r, col as string); dot(c, px - r * 0.3, py - r * 0.35, r * 0.28, "rgb(255 255 255 / .75)"); });
 };
 
 /** কার্বন পরমাণু: ৬ প্রোটন, ৬ নিউট্রন, খোলসে ২ আর ৪ ইলেকট্রন */
 const NUC = Array.from({ length: 12 }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / 12, q = i * 2.39996, r = Math.sqrt(1 - y * y); return [Math.cos(q) * r, y, Math.sin(q) * r]; });
 const atom: Scene = (c, f, t) => {
-  hexBack(c, f, t); const { X, Y, s } = spot(f); put(c, glow(ROSE), X, Y, s * 1.8, 0.6);
+  hexBack(c, f, t); const { X, Y, s } = spot(snug(f, 0.88)); put(c, glow(ROSE), X, Y, s * 1.8, 0.6);
   const shells = [[0.52, 0.2, 2, 1.1], [1.12, 0.36, 4, 0.55]].map(([a, b, n, v], k) => ({ a: a * s, b: b * s, n, v, rot: k ? -0.22 : 0.3 }));
   const pt = (o: (typeof shells)[0], q: number): [number, number] => { const x = o.a * Math.cos(q), y = o.b * Math.sin(q); return [X + x * Math.cos(o.rot) - y * Math.sin(o.rot), Y + x * Math.sin(o.rot) + y * Math.cos(o.rot)]; };
   const arc = (o: (typeof shells)[0], from: number, a: number) => { c.beginPath(); for (let i = 0; i <= 40; i++) c.lineTo(...pt(o, from + (i / 40) * Math.PI)); line(c, `rgb(255 214 234 / ${a})`, 1.7); c.stroke(); };
@@ -45,7 +46,7 @@ const flask: Scene = (c, f, t) => {
 
 /** বেনজিন: ছয় কার্বনের বলয়, ওপরে-নিচে ছড়ানো ইলেকট্রনের মেঘ */
 const benzene: Scene = (c, f, t) => {
-  hexBack(c, f, t); const { X, Y, s } = spot(f), a = t * 0.35, tilt = 1.02 + 0.12 * Math.sin(t * 0.4), R = 0.56, at = (k: number, r: number, lift = 0): [number, number, number] => { const q = (k * TAU) / 6 + a, x = r * Math.cos(q), z = r * Math.sin(q); return [X + x * s, Y + (z * Math.cos(tilt) - lift * Math.sin(tilt)) * s * 1.25, z]; };
+  hexBack(c, f, t); const { X, Y, s } = spot(snug(f, 0.92)), a = t * 0.35, tilt = 1.02 + 0.12 * Math.sin(t * 0.4), R = 0.56, at = (k: number, r: number, lift = 0): [number, number, number] => { const q = (k * TAU) / 6 + a, x = r * Math.cos(q), z = r * Math.sin(q); return [X + x * s, Y + (z * Math.cos(tilt) - lift * Math.sin(tilt)) * s * 1.25, z]; };
   put(c, glow(ROSE), X, Y, s * 1.8, 0.6); const cloud = (lift: number) => { for (let i = 0; i < 40; i++) { const [x, y] = at((i / 40) * 6, R * 0.9, lift); put(c, glow("255 130 196"), x, y, s * 0.19, 0.26); } c.beginPath(); for (let i = 0; i <= 40; i++) { const [x, y] = at((i / 40) * 6, R * 0.8, lift); c.lineTo(x, y); } line(c, "rgb(255 226 240 / .75)", 2); c.stroke(); for (let i = 0; i < 3; i++) { const [x, y] = at(i * 2 + t * (lift > 0 ? 1.6 : -1.6), R * 0.8, lift); put(c, glow("255 240 248"), x, y, s * 0.13, 1); } };
   cloud(-0.24); const items: { z: number; d: () => void }[] = []; for (let k = 0; k < 6; k++) { const p = at(k, R), n = at(k + 1, R), h = at(k, R * 1.78); items.push({ z: (p[2] + n[2]) / 2 - 0.02, d: () => stick(c, [p[0], p[1]], [n[0], n[1]], s * 0.055) }, { z: (p[2] + h[2]) / 2 - 0.02, d: () => stick(c, [p[0], p[1]], [h[0], h[1]], s * 0.04) }, { z: p[2], d: () => { const r = s * 0.15 * (1 + p[2] * 0.25); put(c, CC(), p[0], p[1], r); text(c, "C", p[0], p[1], r * 0.95, "rgb(255 255 255 / .92)"); } }, { z: h[2], d: () => { const r = s * 0.1 * (1 + h[2] * 0.25); put(c, H(), h[0], h[1], r); text(c, "H", h[0], h[1], r, "#7c2a56"); } }); } items.sort((u, v) => u.z - v.z).forEach((i) => i.d()); cloud(0.24);
 };
@@ -68,9 +69,9 @@ const lattice: Scene = (c, f, t) => {
 type A = [number, number, number, "C" | "H" | "O"];
 const CH4: A[] = [[-0.14, -0.13, 0.085, "H"], [0.14, -0.13, 0.085, "H"], [0, 0, 0.145, "C"], [-0.13, 0.14, 0.085, "H"], [0.13, 0.14, 0.085, "H"]], O2: A[] = [[-0.1, 0, 0.125, "O"], [0.1, 0, 0.125, "O"]], CO2: A[] = [[-0.21, 0, 0.125, "O"], [0.21, 0, 0.125, "O"], [0, 0, 0.14, "C"]], H2O: A[] = [[-0.12, 0.1, 0.085, "H"], [0.12, 0.1, 0.085, "H"], [0, 0, 0.13, "O"]];
 const reaction: Scene = (c, f, t) => {
-  hexBack(c, f, t); const { X, Y, s, P } = spot(f), pic = { C: CC, H, O }; put(c, glow(ROSE), X, Y, s * 1.7, 0.5); put(c, glow("255 190 160"), X, Y, s * (0.72 + 0.05 * Math.sin(t * 5)), 0.85); for (let i = 0; i < 16; i++) { const p = mod(t * 0.4 + rnd(i, 3.3), 1), q = rnd(i, 8.1) * TAU; put(c, glow("255 224 196"), X + Math.cos(q) * p * s * 0.55, Y + Math.sin(q) * p * s * 0.45, s * 0.045 * (1 - p * 0.5), Math.sin(p * Math.PI)); }
+  hexBack(c, f, t); const { X, Y, s, P } = spot(snug(f, 0.74)), pic = { C: CC, H, O }; put(c, glow(ROSE), X, Y, s * 1.7, 0.5); put(c, glow("255 190 160"), X, Y, s * (0.72 + 0.05 * Math.sin(t * 5)), 0.85); for (let i = 0; i < 16; i++) { const p = mod(t * 0.4 + rnd(i, 3.3), 1), q = rnd(i, 8.1) * TAU; put(c, glow("255 224 196"), X + Math.cos(q) * p * s * 0.55, Y + Math.sin(q) * p * s * 0.45, s * 0.045 * (1 - p * 0.5), Math.sin(p * Math.PI)); }
   arrow(c, X - s * 0.25, Y, s * 0.5, 0, "#fff", 4);
   const mols: [A[], number, number, number][] = [[CH4, -1.02, -0.44, 1], [O2, -0.72, 0.18, 1], [O2, -1.12, 0.62, 1], [CO2, 1, -0.5, -1], [H2O, 0.72, 0.14, -1], [H2O, 1.18, 0.54, -1]]; mols.forEach(([m, x, y, side], i) => { const q = 0.3 * Math.sin(t * 0.7 + i * 2), co = Math.cos(q), si = Math.sin(q), [ox, oy] = P(x + 0.05 * side * Math.sin(t * 0.8 + i), y + 0.04 * Math.sin(t + i * 1.7)); m.forEach(([a, b, r, k]) => { const px = ox + (a * co - b * si) * s, py = oy + (a * si + b * co) * s; put(c, pic[k](), px, py, r * s); text(c, k, px, py + 1, r * s, k === "H" ? "#7c2a56" : "rgb(255 255 255 / .95)"); }); });
 };
 
-export const CHEMISTRY: Record<string, Scene> = { colors, atom, flask, benzene, table, lattice, reaction };
+export const CHEMISTRY = { colors, atom, flask, benzene, table, lattice, reaction } satisfies Record<string, Scene>;

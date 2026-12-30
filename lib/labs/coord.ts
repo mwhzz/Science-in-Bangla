@@ -1,6 +1,6 @@
 import { arrow, dot, glow, gridBack, line, poly, put, ring, seg, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { clamp, knob, label, mini, near, type Sim } from "./sim";
+import { clamp, knob, label, mini, near, no, tile, type Sim } from "./sim";
 
 export type Spot = readonly [number, number];
 export type Leg = "place" | "dist" | "find";
@@ -71,3 +71,6 @@ export function makeCoord(): Sim<CoordP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<CoordP>(makeCoord, (t) => { const [x, y] = [[3, 2], [-3, 3], [-2, -3], [4, -2]][Math.floor(t / 2.4) % 4]; return { step: "place", x, y, isle: ISLES[0], lost: LOST[0], set: no }; }, 1.15, 0);

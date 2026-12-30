@@ -1,6 +1,6 @@
 import { dot, glow, line, mod, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, label, mini, near, tall, tile, type Sim } from "./sim";
 
 export type Trek = "tick" | "twins" | "muon";
 /** at: আলোর বেগের শতকরা কত; pick: তিনটা বোতামের কোনটা (তারা বা উচ্চতা) */
@@ -85,3 +85,6 @@ export function makeClock(): Sim<TimeP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<TimeP>(makeClock, () => ({ step: "tick", at: 80, pick: 0, run: true }), 1.5, 0);

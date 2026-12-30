@@ -1,5 +1,7 @@
 /* ---------- টোকেন ---------- */
 :root {
+  /* নড়াচড়ার মাপ: হাতের ছোঁয়া, ছোট বদল, বড় বদল; ease ধীরে থামে, spring একটু দুলে থামে */
+  --quick: 140ms; --mid: 260ms; --slow: 480ms; --ease: cubic-bezier(.2, .8, .2, 1); --spring: linear(0, .32 9%, .78 20%, 1.02 31%, 1.07 38%, 1.05 47%, 1 63%, .995 78%, 1);
   --ink: #0e0f12; --mute: #63656c; --faint: #70737b;
   --page: #f4f5f7; --card: #fcfcfd; --well: #e9eaee; --line: #dfdfe2; --white: #fff;
   /* sf: উঁচু সাদা জিনিস, mix: হালকা রং যার সঙ্গে মেশে, edge: কার্ডের ধার, halo: ছবির ফাঁকের রং */
@@ -33,7 +35,10 @@ h1, h2, h3 { font-weight: 500; line-height: 1.3; text-wrap: balance; }
 h1 { font-weight: 400; font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.7rem); line-height: 1.22; letter-spacing: -.015em; }
 h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 400; }
 h3 { font-size: 1.2rem; }
-:focus-visible { outline: 2.5px solid var(--c); outline-offset: 2px; }
+:focus-visible { outline: 2.5px solid var(--ct); outline-offset: 2px; }
+.skip { position: fixed; z-index: 99; top: 10px; left: 12px; padding: 10px 18px; border-radius: 14px; background: var(--ink); color: var(--page); font-weight: 500; } .skip:not(:focus) { clip-path: inset(50%); } main:focus { outline: 0; }
+/* পাশে সরে যাওয়া নড়াচড়া যেন ফোনের পাতাকে চওড়া না করে */
+@media (max-width: 760px) { html { scroll-padding-bottom: 88px; } .frame { overflow-x: clip; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .mute { color: var(--mute); } .small { font-size: .9rem; }
 
@@ -47,8 +52,16 @@ main { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; }
 .block-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
 .page-head { padding: 26px 0 24px; }
 .page-head p { color: var(--mute); max-width: 68ch; margin-top: 6px; font-size: 1.08rem; }
-.sec { margin-top: var(--sec); } .hero + .sec { margin-top: 36px; }
-.sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 20px; } .sec-head h2 { font-size: var(--t-sec); font-weight: 500; line-height: 1.28; letter-spacing: -.012em; } .sec-head p { margin-top: 2px; color: var(--mute); font-size: 1.04rem; line-height: 1.55; max-width: 60ch; } .sec-head .link { min-height: 40px; }
+.sec { margin-top: var(--sec); } .hero + .sec, .cont + .sec { margin-top: 36px; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 20px; } .sec-head h2 { font-size: var(--t-sec); font-weight: 500; line-height: 1.28; letter-spacing: -.012em; } .sec-head p { margin-top: 2px; color: var(--mute); font-size: 1.04rem; line-height: 1.55; max-width: 60ch; } .sec-head .link { min-height: 40px; margin-bottom: -7px; } :is(.block-head, .cd-body) h2 { font-size: var(--t-sec); font-weight: 500; line-height: 1.28; letter-spacing: -.012em; }
+/* হোমের নিচের অংশগুলো পর্দার কাছে আসার আগে ব্রাউজার সাজায় না, তাই দুর্বল ফোনেও পাতা তাড়াতাড়ি দেখা যায়।
+   --tall: অংশটার আসল উচ্চতার মাপ (চওড়া পর্দা), যাতে স্ক্রলবার না লাফায়; নিচে ট্যাব আর ফোনের মাপ। অংশ লম্বা-খাটো হলে এগুলোও বদলাতে হবে */
+.sec:is(.hlab, .subj, .crs, .wond, .howto, .faqs), main:has(> .faqs) ~ footer { content-visibility: auto; contain-intrinsic-block-size: auto var(--tall); overflow-clip-margin: 48px; }
+.hlab { --tall: 664px; } .subj { --tall: 480px; } .crs { --tall: 818px; } .wond { --tall: 355px; } .howto { --tall: 384px; } .faqs { --tall: 378px; } main ~ footer { --tall: 210px; }
+@media (max-width: 999px) { .hlab { --tall: 545px; } .subj { --tall: 856px; } .crs { --tall: 1260px; } .wond { --tall: 385px; } .howto { --tall: 620px; } .faqs { --tall: 633px; } main ~ footer { --tall: 274px; } }
+@media (max-width: 760px) { .hlab { --tall: 487px; } .subj { --tall: 733px; } .wond { --tall: 450px; } .howto { --tall: 405px; } .faqs { --tall: 555px; } main ~ footer { --tall: 371px; } }
+@media (max-width: 619px) { .crs { --tall: 692px; } }
+@media print { .sec, main ~ footer { content-visibility: visible !important; } }
 @media (max-width: 760px) { .sec-head { margin-bottom: 14px; } .sec-head p { font-size: .98rem; } }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
@@ -272,6 +285,8 @@ summary::-webkit-details-marker { display: none; } summary > svg { flex: none; t
     --ink-a: #fff; --ink-b: #dfe4f0; --ink-c: #9aa4ba;
     --cs: #16264c; --ct: #a3c6ff; --a1: #62a3ff; --a2: #2f62ff; --a3: #223f82;
   }
+  /* --c যেখানে বদলায়, --hover-ও সেখানেই আবার হিসাব হয়; নইলে সব কার্ডে নীল আভা পড়ে */
+  [data-theme="dark"] :is(.s-math, .s-physics, .s-chemistry, .s-biology) { --hover: 0 1px 0 rgb(255 255 255 / .1) inset, 0 26px 50px -26px color-mix(in srgb, var(--c) 75%, transparent); }
   :where([data-theme="dark"]) .seg button[aria-pressed="true"] { background: rgb(255 255 255 / .13); }
   [data-theme="dark"] .s-math { --c: #2f7bff; --cs: #16264c; --ct: #a3c6ff; --a1: #62a3ff; --a2: #2f62ff; --a3: #223f82; }
   [data-theme="dark"] .s-physics { --cs: #382310; --ct: #ffbd80; --a1: #ffa04a; --a2: #ea5a10; --a3: #623a18; }

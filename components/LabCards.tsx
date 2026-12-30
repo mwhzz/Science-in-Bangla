@@ -1,10 +1,10 @@
 "use client";
-import Link from "next/link";
 import { bn } from "@/lib/format";
 import { GOALS_EACH, labOf } from "@/lib/labs/list";
 import type { LabId } from "@/lib/site";
 import { useReady, useStore } from "@/lib/store";
 import { Icon } from "./Icon";
+import { MorphLink } from "./Morph";
 import { SceneCanvas } from "./SceneCanvas";
 
 /** ১২ ঘরের সারিতে কোন কার্ড কত ঘর নেবে। যতগুলো কার্ডই থাকুক শেষে ফাঁকা ঘর থাকে না */
@@ -22,10 +22,10 @@ export function LabCards({ ids }: { ids: readonly LabId[] }) {
   return (
     <ul className="labgrid" data-four={ids.length === 4 || undefined}>
       {ids.map((id, i) => { const l = labOf(id)!;
-        return <li key={id} id={id} style={{ "--s": size[i] } as React.CSSProperties} data-wide={size[i] > 4 || undefined}><Link className={`labcard s-${l.subject}`} href={`/labs/${id}/`}>
+        return <li key={id} id={id} style={{ "--s": size[i] } as React.CSSProperties} data-wide={size[i] > 4 || undefined}><MorphLink name={`lab-${id}`} className={`labcard s-${l.subject}`} href={`/labs/${id}/`}>
           <span className={`hero-bg bg-${l.subject}`} data-now /><SceneCanvas scene={`lab-${id}`} calm /><span className="hero-art" />
           <strong>{l.name}</strong><span className="blurb">{l.blurb}</span><Won n={won(id)} />
-        </Link></li>; })}
+        </MorphLink></li>; })}
     </ul>
   );
 }

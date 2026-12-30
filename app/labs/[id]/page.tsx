@@ -4,7 +4,10 @@ import { Icon } from "@/components/Icon";
 import { LabCards } from "@/components/LabCards";
 import { LabPicker } from "@/components/LabPicker";
 import { Lab } from "@/components/Labs";
+import { LabTexProvider } from "@/components/LabTex";
+import { Morph } from "@/components/Morph";
 import { COURSES, lessonsOf } from "@/content";
+import { labTex } from "@/lib/lab-tex";
 import { LAB_GROUPS, LAB_ORDER, labOf } from "@/lib/labs/list";
 import { classOf, LABS, type LabId } from "@/lib/site";
 
@@ -31,7 +34,7 @@ export default async function Page({ params }: P) {
         <LabPicker id={id} />
         <div className="steps2"><Link className="round" href={`/labs/${prev.id}/`} aria-label={`আগের ল্যাব: ${prev.name}`} title={prev.name}><Icon name="left" /></Link><Link className="round" href={`/labs/${next.id}/`} aria-label={`পরের ল্যাব: ${next.name}`} title={next.name}><Icon name="right" /></Link></div>
       </div>
-      <Lab key={id} id={id} />
+      <Morph name={`lab-${id}`}><LabTexProvider value={labTex(id)}><Lab key={id} id={id} /></LabTexProvider></Morph>
       {lesson && <Link className="card labwhy" href={free ? `/learn/${course.slug}/${lesson.no}/` : `/courses/${course.slug}/`}>
         <span className="round"><Icon name="book" /></span>
         <span className="t"><b>কেন এমন হয়, জানতে চাও?</b><span className="mute">“{lesson.title}” পাঠে বুঝিয়ে বলা আছে। কোর্স: {course.title}, {classOf(course.level)}</span></span>

@@ -1,5 +1,5 @@
 import { ball, dot, glow, gridBack, line, MATH_FONT, poly, put, ring, rnd, seg, starsBack, TAU, text, zoom, type Stage } from "../draw";
-import { clamp, label, left, mini, near, type Sim } from "./sim";
+import { clamp, label, left, mini, near, no, tile, type Sim } from "./sim";
 
 /** took: ধাক্কার কত সেকেন্ড পরে স্থির হলো (এখনো না হলে ০); round: নিয়ন্ত্রণ ছাড়া পুরো এক পাক ঘুরেছে; swing: ধাক্কার পর কত সেকেন্ড ধরে দুলছে */
 export type Tell = { deg: number; moving: boolean; took: number; round: boolean; swing: number };
@@ -72,3 +72,6 @@ export function makeSatellite(): Sim<SatP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeSatellite, (t) => ({ on: true, brake: 14, kick: Math.floor(t / 6), tell: no }), 1.02, -0.07);

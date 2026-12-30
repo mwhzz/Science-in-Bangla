@@ -1,6 +1,6 @@
 import { dot, glow, line, MATH_FONT, poly, put, seg, starsBack, TAU, text, arrow, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Drive = "hand" | "gain" | "brake";
 export type Look = { state: "auto" | "ready" | "live" | "done"; x: number; v: number; score: number };
@@ -96,3 +96,6 @@ export function makeMotion(): Sim<MotionP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<MotionP>(makeMotion, () => ({ step: "gain", at: 3, pick: 0, auto: true, go: 0, set: no, hold: no, tell: no }), 1.1, 0);

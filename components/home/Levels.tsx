@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NearLink as Link } from "../NearLink";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { SectionHead } from "@/components/SectionHead";

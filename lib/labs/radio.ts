@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Wire = "charge" | "bend" | "talk";
 /** at: চার্জের দূরত্ব (cm), চুম্বক কত মিলিটেসলা, বা প্লেন কত কিমি ওপরে; pick: তিন বোতামের কোনটা */
@@ -135,3 +135,6 @@ export function makeRadio(): Sim<RadioP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<RadioP>(makeRadio, (t) => ({ step: "talk", at: 7 - 1.6 * Math.cos(t * 0.6), pick: 1, run: true, set: no }), 1.1, 0);

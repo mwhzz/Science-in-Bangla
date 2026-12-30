@@ -1,6 +1,6 @@
 import { dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, tall, no, tile, type Sim } from "./sim";
 
 export type Warm = "mix" | "mess" | "engine";
 /** at: জিনিসের তাপমাত্রা (°সে), কণার সংখ্যা বা আগুনের তাপমাত্রা (°সে); pick: তিন বোতামের কোনটা */
@@ -77,3 +77,6 @@ export function makeHeat(): Sim<HeatP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<HeatP>(makeHeat, () => ({ step: "engine", at: 700, pick: 1, run: true, set: no, tell: no }), 1.15, 0.05);

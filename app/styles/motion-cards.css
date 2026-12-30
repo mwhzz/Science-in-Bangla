@@ -1,0 +1,57 @@
+/* ---------- নড়াচড়া: কার্ড ---------- */
+/* সব কার্ডের এক আচরণ (ল্যাবের কার্ডের একই মাপ motion-labs.css-এ): মাউস এলে একটু ওঠে, ধার উজ্জ্বল হয়, ছবি কাছে আসে; চাপলে দেবে যায়।
+   ওঠা-নামা transform-এ, কারণ translate আর opacity স্ক্রলের নড়াচড়ার দখলে */
+.course, .subject, a.topic-card, .labwhy, .cont .card { transition: transform var(--mid) var(--ease), box-shadow var(--mid) var(--ease), border-color var(--mid) var(--ease); }
+:is(.course, .subject, .cont .card) .scene { transition: scale .6s var(--ease), opacity .3s; }
+a.topic-card:hover { transform: none; }
+
+@media (hover: hover) {
+  .course:hover, .subject:hover, a.topic-card:hover, .labwhy:hover, .cont .card:hover { box-shadow: var(--hover); border-color: color-mix(in srgb, var(--c) 30%, var(--edge)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course:hover, .subject:hover, a.topic-card:hover, .labwhy:hover, .cont .card:hover { transform: translateY(-4px); }
+  :is(.course, .subject, .cont .card):hover .scene { scale: 1.045; }
+  /* কার্ড উঠে গেলে নিচের ধারে মাউস যেন ফসকে না যায়, নইলে কাঁপে */
+  .subject { position: relative; }
+  :is(.course, .subject, a.topic-card, .labwhy, .cont .card):hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 6px; }
+  a.topic-card, .labwhy { position: relative; }
+  .subject .go svg, .labwhy .link svg { transition: translate var(--mid) var(--ease); }
+  .subject .glow:is(:hover, :focus-visible) .go svg, .labwhy:hover .link svg { translate: 3px; }
+}
+/* চাপ: আঙুল রাখলেই সাড়া, ছাড়লে ধীরে ফেরে। হৃদয় বা শাখায় চাপলে পুরো কার্ড নড়ে না */
+@media (prefers-reduced-motion: no-preference) {
+  .course:has(h3 a:active), .subject:has(.glow:active), a.topic-card:active, .labwhy:active, .cont .card:active { transform: scale(.982); transition-duration: var(--quick); }
+}
+
+/* ---------- পছন্দের হৃদয় ---------- */
+/* transition শুধু হাত দেওয়া অবস্থায়, তাই পাতা খোলার সময় জমানো হৃদয়গুলো লাফায় না */
+.heart::before { content: ""; position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--heart, #e0246f); scale: 0; pointer-events: none; }
+.heart[aria-pressed="true"]::before { scale: 1.7; opacity: 0; }
+.heart[aria-pressed="true"] svg { scale: 1.06; }
+@media (prefers-reduced-motion: no-preference) {
+  .heart:active { transform: scale(.9); }
+  .heart { transition: background var(--quick), border-color var(--quick), color var(--quick), transform var(--quick) var(--ease); }
+  .heart:is(:hover, :focus, :active) svg { transition: scale var(--mid) linear(0, 3.2 38%, 1.6 70%, 1); }
+  .heart[aria-pressed="true"]:is(:hover, :focus, :active) svg { transition: scale var(--slow) linear(0, 5 24%, 4.4 36%, -.6 58%, 1.5 78%, 1); }
+  .heart[aria-pressed="true"]:is(:hover, :focus, :active)::before { transition: scale var(--slow) var(--ease), opacity var(--slow) ease-in; }
+}
+
+/* ---------- হোমে বিষয় বাছলে ---------- */
+/* সাদা ঘরটা আগের বোতাম থেকে নতুনটায় সরে (useGlide), কোর্সের পাতার মতোই */
+:is(.crs, .wond) .seg { isolation: isolate; } :is(.crs, .wond) .seg button { position: relative; }
+:is(.crs, .wond) .seg button[aria-pressed="true"] { background: none; box-shadow: none; }
+:is(.crs, .wond) .seg button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sf); box-shadow: 0 1px 3px rgb(20 22 30 / .12); transform-origin: 0 50%; }
+@media screen { [data-theme="dark"] :is(.crs, .wond) .seg button[aria-pressed="true"]::before { background: rgb(255 255 255 / .13); } }
+/* যে কার্ড থাকে সে নতুন জায়গায় সরে, বাকিরা মিলিয়ে যায়। নাম শুধু চলার সময়, যাতে থিম বা পাতা বদলের সঙ্গে না লাগে */
+.crs .courses[data-flow] { view-transition-name: none; }
+.crs .courses[data-flow] > * { view-transition-name: match-element; }
+.crs .courses::view-transition { pointer-events: none; }
+.crs .courses::view-transition-group(*) { animation-duration: var(--slow); animation-timing-function: var(--ease); }
+.crs .courses::view-transition-old(*), .crs .courses::view-transition-new(*) { animation-duration: var(--mid); }
+.crs .courses::view-transition-old(*):only-child { animation: card-out var(--quick) ease-in both; }
+.crs .courses::view-transition-new(*):only-child { animation: card-in 300ms 80ms var(--ease) both; }
+@keyframes card-out { to { opacity: 0; scale: .97; } }
+@keyframes card-in { from { opacity: 0; scale: .97; } }
+/* যে ব্রাউজার শুধু তালিকাটা ধরে বদলাতে পারে না, সেখানে নতুন কার্ড আস্তে ফোটে */
+.crs .courses[data-soft] > * { transition: opacity var(--mid) var(--ease), scale var(--mid) var(--ease), transform var(--mid) var(--ease), box-shadow var(--mid) var(--ease), border-color var(--mid) var(--ease); }
+@starting-style { .crs .courses[data-soft] > * { opacity: 0; scale: .97; } }

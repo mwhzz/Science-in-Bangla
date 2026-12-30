@@ -1,6 +1,6 @@
 import { ball, dot, glow, hexBack, line, put, ring, rnd, TAU, text, zoom, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, mini, clamp, near, label, type Sim } from "./sim";
+import { box, mini, clamp, near, label, no, tile, type Sim } from "./sim";
 
 /** প্রতীক, নাম, কোথায় পাবে, স্থায়ী নিউক্লিয়াসে নিউট্রন কয়টা (সবচেয়ে বেশি যেটা পাওয়া যায় সেটা আগে) */
 export const ELEMENTS: [string, string, string, number[]][] = [
@@ -61,3 +61,6 @@ export function makeAtom(): Sim<AtomP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeAtom, () => ({ p: 6, n: 6, e: 6, add: no }), 1.7, 0.2);

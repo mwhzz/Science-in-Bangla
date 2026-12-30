@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Strain = "pull" | "wing" | "hole";
 /** at: কত কেজি ঝোলানো, ডানার দণ্ড কত সেমি পুরু, বা জানালা উচ্চতার কত % চওড়া; pick: তিন বোতামের কোনটা */
@@ -141,3 +141,6 @@ export function makeStress(): Sim<StressP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<StressP>(makeStress, () => ({ step: "pull", at: 32, pick: 0, run: true, set: no }), 1.25, 0.02);

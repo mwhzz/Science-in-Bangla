@@ -1,0 +1,43 @@
+/* ---------- নড়াচড়া: মেনু, বোতাম, ঘর ---------- */
+/* চাপ: ছুঁলেই একটু দেবে যায়, ছাড়লে নরম করে ফেরে। ল্যাব আর হৃদয়ের বোতামের নিজের নিয়ম আছে */
+.btn { transition: scale var(--mid) var(--ease), filter var(--quick), background-color var(--quick), opacity var(--mid); }
+.round:not(.heart, .lab *) { transition: scale var(--mid) var(--ease), background var(--quick), border-color var(--quick), color var(--quick); }
+.seg button, .choices button:not(.lab *) { transition: scale var(--mid) var(--ease), background var(--quick), color var(--quick), box-shadow var(--quick); }
+.btn:active { transform: none; }
+:is(.btn, .round:not(.heart), .seg button, .choices button):not(:disabled, .lab *):active { scale: .96; transition-duration: 70ms; }
+.btn.wide:not(:disabled):active { scale: .98; }
+.link { transition: opacity var(--quick); } .link:active { opacity: .6; }
+.btn > svg, .link > svg { transition: translate var(--mid) var(--ease); }
+@media (hover: hover) { .btn:hover > .i-arrow { translate: 3px; } .btn:hover > .i-back, .link:hover > .i-back { translate: -3px; } }
+/* ছোঁয়ার পর্দায় চাপ দেওয়ার পরে রং আটকে থাকে না */
+@media (hover: none) { .btn:hover { filter: none; } .btn.soft:not(:active):hover { background: var(--well); } }
+
+/* লেখার ঘর, বাছাইয়ের ঘর, খোঁজার ঘর: ফোকাসে একই ধার আর একই আভা */
+.field :is(input, select), .select, .find { transition: border-color var(--quick), box-shadow var(--mid) var(--ease), background-color var(--quick); box-shadow: 0 0 0 0 transparent; }
+.labtools .find { box-shadow: var(--pop); }
+@media (hover: hover) { .field :is(input, select):hover, .select:hover, .find:hover { border-color: var(--line2); } }
+:is(.field input, .field select, .select):focus-visible, .find:focus-within { outline: 2px solid var(--c); outline-offset: -1px; border-color: transparent; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent); }
+.filters .select[data-on] { border-color: var(--acc); color: var(--acc); font-weight: 500; } .select option { color: var(--ink); font-weight: 400; }
+
+/* বিষয় বাছাইয়ের সাদা ঘরটা মেনুর দাগের মতোই সরে (useGlide) */
+.filters .seg { isolation: isolate; } .filters .seg button { position: relative; }
+.filters .seg button[aria-pressed="true"] { background: none; box-shadow: none; }
+.filters .seg button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sf); box-shadow: 0 1px 3px rgb(20 22 30 / .12); transform-origin: 0 50%; }
+@media screen { [data-theme="dark"] .filters .seg button[aria-pressed="true"]::before { background: rgb(255 255 255 / .13); } }
+.count b { font-weight: 500; font-size: 1.15em; color: var(--ink); } .turn { display: inline-block; }
+
+/* কাজ হয়েছে: টিকটা বাঁ থেকে ডানে আঁকা হয়, লেখাটা উঠে বসে। data-new থাকে শুধু এইমাত্র ঘটলে */
+@keyframes tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { opacity: 0; translate: 0 8px; } }
+@keyframes bloom { from { opacity: 0; scale: .8; } }
+@keyframes ripple { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow, var(--c)) 45%, transparent); } to { box-shadow: 0 0 0 14px transparent; } }
+@keyframes sweep { from { translate: -100% 0; } to { translate: 100% 0; } }
+.btn[data-new] > .i-check { animation: tick 320ms 80ms var(--ease) both; } .btn[data-new] > span { animation: settle var(--mid) var(--ease) both; }
+.btn.soft.kept { color: var(--ct); } .btn.kept > svg { stroke-width: 2.2; }
+
+/* দুটো লেখা একই ঘরে থাকে, তাই অবস্থা বদলালে বোতাম চওড়া-সরু হয় না */
+.either { display: grid; } .either > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; visibility: hidden; opacity: 0; } .either > [data-on] { visibility: visible; opacity: 1; }
+.either[data-new] > * { translate: 0 -6px; transition: opacity var(--quick), translate var(--mid) var(--ease), visibility 0s var(--quick); } .either[data-new] > [data-on] { translate: 0 0; transition-delay: 60ms, 0s, 0s; }
+
+/* দাগের মাপ সঙ্গে সঙ্গে বসে, বাড়াটা দেখায় scaleX (Extra.tsx-এর Grow) */
+.bar i { transition: none; transform-origin: 0 50%; } .week i { transform-origin: 50% 100%; }

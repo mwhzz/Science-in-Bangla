@@ -1,6 +1,6 @@
 import { dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Heat = "heat" | "press" | "float";
 export type GasP = { step: Heat; at: number; n: number; run: boolean; set: (v: number) => void; tell: (kpa: number | null) => void };
@@ -105,3 +105,6 @@ export function makeGas(): Sim<GasP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<GasP>(makeGas, (t) => ({ step: "float", at: 400 - 170 * Math.cos(t * 0.8), n: 1.5, run: true, set: no, tell: no }), 1.04, -0.06);

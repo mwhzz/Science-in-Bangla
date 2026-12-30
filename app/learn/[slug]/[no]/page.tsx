@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { LabTexProvider } from "@/components/LabTex";
 import { LessonView } from "@/components/Lesson";
+import { labTex } from "@/lib/lab-tex";
 import { prose, rich } from "@/lib/tex";
 import { COURSES, courseOf, lessonsOf, lite } from "@/content";
 
@@ -16,5 +18,6 @@ export default async function Page(p: P) {
   // ফর্মুলা এখানেই HTML হয়ে যায়
   const l = list[i];
   const lesson = { ...l, body: l.body && prose(l.body), quiz: l.quiz?.map((q) => ({ ...q, q: rich(q.q), options: q.options.map(rich), why: rich(q.why) })) };
-  return <LessonView key={list[i].id} course={lite(c)} lesson={lesson} list={list.map(({ id, no, title, section, minutes, preview }) => ({ id, no, title, section, minutes, preview }))} />;
+  const view = <LessonView key={list[i].id} course={lite(c)} lesson={lesson} list={list.map(({ id, no, title, section, minutes, preview }) => ({ id, no, title, section, minutes, preview }))} />;
+  return l.lab ? <LabTexProvider value={labTex(l.lab)}>{view}</LabTexProvider> : view;
 }

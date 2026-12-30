@@ -15,11 +15,20 @@
 .liquid::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--t1) 72%, #fff); }
 .liquid i { position: absolute; bottom: 8px; left: 52%; width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .75); opacity: 0; }
 .liquid i:nth-child(2) { left: 34%; width: 5px; height: 5px; } .liquid i:nth-child(3) { left: 68%; width: 5px; height: 5px; }
-.tube:hover .liquid i, .tube:focus-visible .liquid i { animation: bubble 1.5s ease-in infinite; }
+/* তরলের সাড়া: মাউস এলে একটু ফুলে দোলে আর বুদ্‌বুদ ওঠে, চাপলে দেবে যায়। pour তালিকায় থাকে, নইলে মাউস সরলে আবার ঢালা শুরু হয় */
+.liquid { transition: scale var(--slow) var(--spring); }
+.tube:focus-visible .liquid i { animation: bubble 1.5s ease-in 2; }
+@media (hover: hover) {
+  .tube:hover .liquid { scale: 1 1.06; animation: pour .9s cubic-bezier(.2, .8, .2, 1) both, slosh .9s ease-out; animation-delay: calc(var(--i) * 60ms), 0s; }
+  .tube:hover .liquid i { animation: bubble 1.5s ease-in 2; }
+}
+@keyframes slosh { 18% { transform: skewY(6deg); } 42% { transform: skewY(-4.5deg); } 66% { transform: skewY(2.5deg); } 84% { transform: skewY(-1deg); } }
 .tube .liquid i:nth-child(2) { animation-delay: .5s; } .tube .liquid i:nth-child(3) { animation-delay: .9s; }
 .tube b { font-weight: 500; font-size: 1.08rem; line-height: 1.45; white-space: nowrap; }
 .tube small { color: var(--mute); font-size: .9rem; line-height: 1.45; white-space: nowrap; }
-.tube:hover, .tube:focus-visible { background: var(--sf); } .tube:hover .glass, .tube:focus-visible .glass { transform: translateY(-5px); } .tube:active .glass { transform: none; }
+@media (hover: hover) { .tube:hover { background: var(--sf); } .tube:hover .glass { transform: translateY(-5px); } }
+.tube:focus-visible { background: var(--sf); } .tube:focus-visible .glass { transform: translateY(-5px); }
+.tube:active { background: var(--sf); } .tube:active .glass { transform: translateY(1px) scale(.96); transition-duration: var(--quick); } .tube:active .liquid { scale: 1 .9; transition: scale var(--quick) var(--ease); }
 .tube:focus-visible { outline-color: var(--acc); outline-offset: -2px; }
 .tube[aria-current] { background: var(--acc-bg); } .tube[aria-current] :is(b, small) { color: var(--acc); }
 .tube.all { display: none; }
@@ -49,3 +58,4 @@
   [data-theme="dark"] .glass::after { background: rgb(255 255 255 / .42); }
   [data-theme="dark"] .tube:nth-child(n + 6) .liquid { filter: brightness(1.12); }
 }
+@media (max-width: 340px) { .levels { padding-inline: 4px; } .tube small { font-size: .79rem; word-spacing: -1px; } }

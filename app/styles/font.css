@@ -1,0 +1,5 @@
+/* Anek Bangla নামার আগে ফোনের বা কম্পিউটারের নিজের বাংলা ফন্ট দেখায়। মাপ মিলিয়ে নেওয়া, তাই ফন্ট এলে লাইন ভাঙে না, পাতা লাফায় না।
+   মাপ: হোমের ৯৭৮টা শব্দের চওড়া, Nirmala UI (Windows) আর Noto Sans Bengali (Android) */
+@font-face { font-family: "Bangla Wait"; font-weight: 400; src: local("Nirmala UI"); size-adjust: 93.5%; ascent-override: 133.7%; descent-override: 65.9%; line-gap-override: 0%; unicode-range: U+0964-0965, U+0980-09FE; }
+@font-face { font-family: "Bangla Wait"; font-weight: 500 700; src: local("Nirmala UI"); size-adjust: 94.6%; ascent-override: 132.1%; descent-override: 65.1%; line-gap-override: 0%; unicode-range: U+0964-0965, U+0980-09FE; }
+@font-face { font-family: "Bangla Wait Noto"; src: local("Noto Sans Bengali"), local("NotoSansBengali-Regular"); size-adjust: 101.2%; ascent-override: 123.5%; descent-override: 60.9%; line-gap-override: 0%; unicode-range: U+0964-0965, U+0980-09FE; }

@@ -1,24 +1,25 @@
 "use client";
-import Link from "next/link";
+import { NearLink as Link } from "./NearLink";
 import type { CourseLite } from "@/content";
 import { bn, minutes, taka } from "@/lib/format";
 import { classOf, subjectOf } from "@/lib/site";
 import { actions, useProgress, useStore } from "@/lib/store";
 import { Cover } from "./Cover";
 import { Icon } from "./Icon";
+import { Morph, usePick } from "./Morph";
 
-export function SaveButton({ slug, className = "" }: { slug: string; className?: string }) {
+export function SaveButton({ slug, title, className = "" }: { slug: string; /** এক পাতায় অনেক কার্ড থাকলে কোন কোর্সের বোতাম সেটা পড়ে শোনায় */ title?: string; className?: string }) {
   const on = useStore().saved.includes(slug);
-  return <button className={`round heart ${className}`} aria-pressed={on} aria-label="পছন্দের তালিকায় রাখো" onClick={() => actions.toggleSaved(slug)}><Icon name="heart" fill={on} /></button>;
+  return <button className={`round heart ${className}`} aria-pressed={on} aria-label={`${title ? `${title}: ` : ""}পছন্দের তালিকায় রাখো`} onClick={() => actions.toggleSaved(slug)}><Icon name="heart" fill={on} /></button>;
 }
 
 export function CourseCard({ c, className = "" }: { c: CourseLite; className?: string }) {
-  const mine = !!useStore().enrolled[c.slug], { n, pct } = useProgress(c.slug, c.lessons);
+  const mine = !!useStore().enrolled[c.slug], { n, pct } = useProgress(c.slug, c.lessons), [on, pick] = usePick(`course-${c.slug}`);
   return (
     <article className={`card course s-${c.subject} ${className}`}>
-      <Cover c={c} />
+      <Morph name={on}><Cover c={c} /></Morph>
       <div className="in">
-        <div className="course-name"><h3><Link href={`/courses/${c.slug}/`}>{c.title}</Link></h3><p>{c.subtitle}</p></div>
+        <div className="course-name"><h3><Link href={`/courses/${c.slug}/`} onClick={pick}>{c.title}</Link></h3><p>{c.subtitle}</p></div>
         <div className="course-foot">
           {mine && <span className="course-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>}
           <div className="course-facts">
@@ -28,7 +29,7 @@ export function CourseCard({ c, className = "" }: { c: CourseLite; className?: s
           {mine ? <span className="price own">তোমার কোর্স</span> : <span className="price">{taka(c.price)}</span>}
         </div>
       </div>
-      <SaveButton slug={c.slug} className="save" />
+      <SaveButton slug={c.slug} title={c.title} className="save" />
     </article>
   );
 }

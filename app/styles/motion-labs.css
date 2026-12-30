@@ -1,0 +1,86 @@
+/* ---------- নড়াচড়া: ল্যাব ---------- */
+@property --played { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* ---------- মঞ্চ ---------- */
+/* আঁকা হলে তবেই ছবিটা ফুটে ওঠে; data-drawn না থাকলেও কিছু লুকানো থাকে না */
+.lab-view[data-drawn] { animation: lab-in var(--mid) var(--ease); }
+@keyframes lab-in { from { opacity: 0; } }
+/* সংখ্যা বদলালে পাশের লেখা কাঁপে না। Anek Bangla-র অঙ্কগুলো নানা চওড়া আর tabular রূপ নেই, তাই সেখান থেকেই দশটা সমান চওড়া অঙ্ক */
+@font-face { font-family: "Lab Digits"; src: url("../fonts/lab-digits-400.woff2") format("woff2"); font-weight: 100 450; font-display: swap; unicode-range: U+9E6-9EF; }
+@font-face { font-family: "Lab Digits"; src: url("../fonts/lab-digits-500.woff2") format("woff2"); font-weight: 451 900; font-display: swap; unicode-range: U+9E6-9EF; }
+.lab :is(.read b, .field, .pair b, .facts b, .step b) { font-family: "Lab Digits", var(--font), "Noto Sans Bengali", sans-serif; font-variant-numeric: tabular-nums; }
+
+/* স্লাইডার: ভরাট অংশ ঠিক বোতামের মাঝ পর্যন্ত যায়। এতে transition নেই: ল্যাব চলার সময় মান বারবার বদলায়, তখন সেটা দামি */
+.lab input[type=range] { --rail: linear-gradient(#fff, #fff) 0 0 / 14px 100% no-repeat, linear-gradient(90deg, #fff var(--v), transparent var(--v)) 13px 0 / calc(100% - 26px) 100% no-repeat, rgb(255 255 255 / .28); }
+.lab input[type=range]::-webkit-slider-runnable-track { background: var(--rail); }
+.lab input[type=range]::-moz-range-track { background: var(--rail); }
+.lab input[type=range]::-webkit-slider-thumb { transition: scale var(--mid) var(--spring), box-shadow var(--quick); }
+.lab input[type=range]::-moz-range-thumb { transition: scale var(--mid) var(--spring), box-shadow var(--quick); }
+@media (hover: hover) { .lab input[type=range]:hover:enabled::-webkit-slider-thumb { scale: 1.08; } .lab input[type=range]:hover:enabled::-moz-range-thumb { scale: 1.08; } }
+.lab input[type=range]:active:enabled::-webkit-slider-thumb { scale: 1.22; box-shadow: 0 0 0 7px rgb(255 255 255 / .2), 0 4px 12px rgb(0 0 0 / .5); }
+.lab input[type=range]:active:enabled::-moz-range-thumb { scale: 1.22; box-shadow: 0 0 0 7px rgb(255 255 255 / .2), 0 4px 12px rgb(0 0 0 / .5); }
+
+/* বোতাম: চাপলে দেবে যায়, ছাড়লে ফিরে আসে */
+.lab :is(.choices, .step) button { transition: background var(--quick), color var(--quick), border-color var(--quick), scale var(--mid) var(--spring); }
+.lab :is(.choices, .step) button:active:enabled { scale: .94; transition-duration: var(--quick), var(--quick), var(--quick), 60ms; }
+.lab .step button:active:enabled { scale: .88; background: rgb(255 255 255 / .32); }
+
+/* শব্দের বোতামে লেখা বদলালে পাশের বোতাম সরে না */
+.lab :not(.duo) > .choices > .main:not(:last-child) { min-width: 6.7em; justify-content: center; }
+
+/* একটাই বাছা যায় এমন দলে সাদা দাগটা আগেরটা থেকে নতুনটায় সরে যায় */
+@supports (anchor-scope: --x) {
+  .lab .choices[role="group"] { position: relative; isolation: isolate; anchor-scope: --pick; }
+  .lab .choices[role="group"]:not(:has([aria-pressed="true"] ~ [aria-pressed="true"])) {
+    &:has([aria-pressed="true"])::before { content: ""; position: absolute; position-anchor: --pick; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); z-index: -1; border-radius: 11px; background: #fff; transition: inset var(--mid) var(--ease), opacity var(--quick), scale var(--mid) var(--ease); @starting-style { opacity: 0; scale: .9; } }
+    & > [aria-pressed="true"] { anchor-name: --pick; background: none; border-color: transparent; }
+  }
+  .labtools .seg { position: relative; isolation: isolate; anchor-scope: --pick; }
+  .labtools .seg::before { content: ""; position: absolute; position-anchor: --pick; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); z-index: -1; border-radius: 11px; background: var(--acc-bg); transition: inset var(--mid) var(--ease); }
+  .labtools .seg button[aria-pressed="true"] { anchor-name: --pick; background: none; }
+}
+.labtools .seg button { transition: color var(--quick), scale var(--mid) var(--spring); } .labtools .seg button:active { scale: .95; transition-duration: var(--quick), 60ms; }
+
+/* ---------- চ্যালেঞ্জ ---------- */
+/* --played: ল্যাবে একবার হাত পড়লে ১ হয়ে থেকে যায়। আগের জমানো জয় তাই পাতা খুললে চুপচাপ বসে, নতুন জয়ে উৎসব হয় */
+.lab { transition: --played 0s 1000000s; } .lab:is(:active, :focus-within) { --played: 1; transition: none; }
+.goals { position: relative; } .goals li { position: relative; }
+.goals i { position: relative; transition: background calc(var(--played) * 200ms), border-color calc(var(--played) * 200ms), scale calc(var(--played) * 480ms) var(--spring); } .goals [data-done] i { scale: 1; }
+.goals i > svg { grid-area: 1 / 1; } .goals i path { stroke-width: 2.6; stroke-dasharray: 21; stroke-dashoffset: 21; transition: stroke-dashoffset calc(var(--played) * 380ms) var(--ease) calc(var(--played) * 140ms); } .goals [data-done] path { stroke-dashoffset: 0; }
+.goals [data-done] i::after { content: ""; position: absolute; inset: -2px; border-radius: 10px; border: 2px solid #fff; opacity: 0; scale: 2.1; pointer-events: none; transition: opacity calc(var(--played) * 620ms) ease-out, scale calc(var(--played) * 620ms) var(--ease); @starting-style { opacity: .9; scale: .8; } }
+/* আলোর একটা রেখা একবার পার হয়: একটা শেষ হলে সেই সারিতে, সব শেষ হলে পুরোটায় */
+.goals, .goals li { overflow: clip; overflow-clip-margin: 14px; }
+.goals [data-done]::before, .goals:not(:has(li:not([data-done])))::before { content: ""; position: absolute; inset: 0 -14px; pointer-events: none; translate: 100%; background: linear-gradient(100deg, transparent 28%, rgb(255 255 255 / .36) 50%, transparent 72%); mask-image: linear-gradient(transparent, #000 35% 65%, transparent); transition: translate calc(var(--played) * 900ms) cubic-bezier(.35, 0, .3, 1) calc(var(--played) * 200ms); @starting-style { translate: -100%; } }
+.goals:not(:has(li:not([data-done])))::before { transition-delay: calc(var(--played) * 900ms); }
+
+/* পরের চ্যালেঞ্জটা একটু উজ্জ্বল, আগেরটায় টিক পড়ার পরে জ্বলে ওঠে */
+.goals li > span { opacity: .74; transition: opacity calc(var(--played) * 400ms) var(--ease) calc(var(--played) * 700ms); }
+.goals li:nth-child(1 of :not([data-done])) { & > span { opacity: 1; } & > i { border-color: #fff; background: rgb(255 255 255 / .22); transition-delay: calc(var(--played) * 700ms); } }
+
+/* ---------- ল্যাবের তালিকা ---------- */
+/* কার্ডটা হাতের নিচে একটু ওঠে, ভেতরের ছবিটা কাছে আসে; চাপলে দেবে যায় */
+.labgrid .labcard { transition: translate var(--mid) var(--ease), scale var(--mid) var(--spring); } .labgrid .labcard:hover { transform: none; } .labgrid .labcard .scene { transition: scale var(--slow) var(--ease); }
+.labgrid .labcard::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid rgb(255 255 255 / .5); opacity: 0; pointer-events: none; transition: opacity var(--quick); }
+@media (hover: hover) { .labgrid .labcard:hover { translate: 0 -4px; &::before { opacity: 1; } & .scene { scale: 1.045; } } }
+.labgrid .labcard:focus-visible .scene { scale: 1.045; }
+.labgrid .labcard:active { scale: .975; transition-duration: var(--quick), 70ms; } .labgrid .labcard:active::before { opacity: 1; }
+/* ফোনে লেখার নিচের ছবি পুরো ঢাকা, নইলে সেতুর দাগ লেখার ভেতর দিয়ে যায় */
+@media (max-width: 760px) { .labgrid .labcard::after { background: linear-gradient(90deg, transparent 84px, rgb(0 0 0 / .94) 148px); } }
+.recent a { transition: background var(--quick), scale var(--mid) var(--spring); } .recent a:active { scale: .96; transition-duration: var(--quick), 60ms; }
+
+/* ---------- ল্যাব বদলানোর তালিকা ---------- */
+/* কম্পিউটারে বোতামটা থেকে খোলে, ফোনে নিচ থেকে ওঠে। উচ্চতা বাঁধা, তাই খুঁজলে বাক্সটা লাফায় না।
+   পেছনে ঝাপসা নেই: নিচে ল্যাব চলতে থাকে, প্রতি ফ্রেমে ঝাপসা করা দামি */
+.picker { height: min(760px, calc(100dvh - 48px)); opacity: 0; scale: .95; transform-origin: var(--from, 80% 0); transition: opacity var(--quick) ease-in, scale var(--quick) ease-in, translate var(--mid) cubic-bezier(.4, 0, .9, .6), overlay var(--mid) allow-discrete, display var(--mid) allow-discrete; }
+.picker:not([open]) { pointer-events: none; }
+.picker[open] { opacity: 1; scale: 1; translate: none; transition-duration: var(--quick), var(--mid), 420ms, var(--mid), var(--mid); transition-timing-function: ease-out, var(--ease), cubic-bezier(.22, 1, .36, 1), ease, ease; @starting-style { opacity: 0; scale: .95; } }
+.picker::backdrop { background: rgb(6 8 16 / .68); backdrop-filter: none; opacity: 0; transition: opacity var(--mid) ease, overlay var(--mid) allow-discrete, display var(--mid) allow-discrete; }
+.picker[open]::backdrop { opacity: 1; @starting-style { opacity: 0; } }
+html:has(.picker[open]) { scrollbar-gutter: stable; }
+.picker:has(input:not(:placeholder-shown)) .picker-list :is(h3, li) { transition: opacity var(--mid) var(--ease); @starting-style { opacity: 0; } }
+.picker-list a { transition: background var(--quick), scale var(--mid) var(--spring); } .picker-list a:active { scale: .97; background: var(--well); transition-duration: var(--quick), 60ms; }
+@media (max-width: 760px) {
+  .picker { height: 88dvh; opacity: 1; scale: 1; translate: 0 100%; }
+  .picker[open] { @starting-style { opacity: 1; scale: 1; translate: 0 100%; } }
+}
+

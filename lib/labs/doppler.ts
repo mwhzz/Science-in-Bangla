@@ -1,6 +1,6 @@
 import { dot, glow, line, mod, poly, put, ring, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Ride = "pass" | "move" | "jet";
 export type Ear = { f: number; way: "in" | "side" | "out"; boom: boolean; heard: boolean };
@@ -83,3 +83,6 @@ export function makeDoppler(): Sim<DopplerP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<DopplerP>(makeDoppler, () => ({ step: "pass", kmh: 480, run: true, hear: no, tell: no }), 1.1, -0.02);

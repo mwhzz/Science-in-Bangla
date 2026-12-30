@@ -1,6 +1,6 @@
 import { glow, gridBack, line, poly, put, seg, type Stage } from "../draw";
 import { bn } from "../format";
-import { clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 /** w × h সেমি কাগজের চার কোণা থেকে x সেমি কেটে মুড়লে বাক্স */
 export type BoxP = { x: number; w: number; h: number; set: (x: number) => void };
@@ -41,3 +41,6 @@ export function makeBox(): Sim<BoxP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeBox, (t) => ({ x: 5 - 3.6 * Math.cos(t * 0.7), w: 30, h: 30, set: no }), 1.3, 0.05);

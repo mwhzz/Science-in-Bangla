@@ -11,8 +11,10 @@ import "katex/contrib/mhchem";
 const strut = (s: string) =>
   s.replace(/\\text\{[^}]*[\u0980-\u09ff][^}]*\}/g, (m) => `{${m}\\rule[-0.32em]{0pt}{1.3em}}`)
     .replace(/[০-৯.]*[০-৯](?![^{]*\}\\rule)/g, (m) => `{${m}\\rule[-0.08em]{0pt}{0.86em}}`);
+// MathML-এর ভেতরে মূল TeX-ও লেখা থাকে, পাতায় সেটা কোনো কাজে লাগে না
 const tex = (s: string, display = false) =>
-  katex.renderToString(strut(s), { displayMode: display, throwOnError: true, strict: false });
+  katex.renderToString(strut(s), { displayMode: display, throwOnError: true, strict: false })
+    .replace(/<annotation[^>]*>[^<]*<\/annotation>/g, "").replace(/<\/?semantics>/g, "");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** এক লাইনের লেখা: ফর্মুলা আর **মোটা** */

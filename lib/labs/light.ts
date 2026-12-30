@@ -1,6 +1,6 @@
 import { dot, glow, line, mod, poly, put, ring, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Trip = "in" | "out" | "pipe";
 export type LightP = { step: Trip; mat: number; deg: number; run: boolean; aim: (deg: number) => void };
@@ -103,3 +103,6 @@ export function makeLight(): Sim<LightP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<LightP>(makeLight, (t) => ({ step: "out", mat: 1, deg: 38 - 20 * Math.cos(t * 0.7), run: true, aim: no }), 1.02, -0.17);

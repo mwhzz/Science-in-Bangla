@@ -1,30 +1,33 @@
 /* ---------- আগে যেখানে থেমেছিলে ---------- */
 .cont { display: grid; grid-template: 1fr / minmax(0, 1fr); margin-top: var(--gap); }
 .cont > div { position: relative; min-height: 0; }
-.cont[data-late] { animation: cont-in .5s cubic-bezier(.3, .7, .2, 1); }
-@keyframes cont-in { from { grid-template-rows: 0fr; margin-top: 0; opacity: 0; overflow: clip; } to { overflow: clip; } }
+/* একই মাপের ফাঁকা জায়গা; জমানো কিছু না থাকলে নেই */
+.cont-hold { display: none; } .cont-hold:not([data-n]) + .sec { margin-top: 36px; }
+.cont-hold[data-n] { display: block; height: 100px; margin-top: var(--gap); }
+.cont[data-late] { animation: cont-in var(--slow) var(--ease); }
+@keyframes cont-in { from { opacity: 0; transform: translateY(8px); } }
 .cont ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
 .cont li { container-type: inline-size; }
-.cont .card { position: relative; display: grid; grid-template-columns: 136px minmax(0, 1fr) auto; column-gap: 18px; row-gap: 8px; align-items: center; padding: 10px 20px 10px 10px; transition: transform .2s, box-shadow .2s; }
+.cont .card { position: relative; display: grid; grid-template-columns: 136px minmax(0, 1fr) auto; column-gap: 18px; row-gap: 8px; align-items: center; padding: 10px 20px 10px 10px; }
 .cont .thumb { grid-row: 1 / 3; aspect-ratio: auto; height: 78px; border-radius: 15px; }
-.cont .thumb .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
 .cont-t { align-self: end; min-width: 0; }
 .cont h3 { font-size: 1.16rem; line-height: 1.34; display: -webkit-box; }
 .cont :is(h3, .cont-t p) { -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .cont-t p { display: none; color: var(--mute); font-size: .97rem; line-height: 1.45; }
 .cont-p { align-self: start; display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: .92rem; line-height: 1.5; white-space: nowrap; }
 .cont-bar { flex: 1; max-width: 200px; display: flex; gap: 3px; }
-.cont-bar i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(var(--c), var(--c)) 0 / calc(var(--v) * 100%) 100% no-repeat var(--well); }
+/* ভরাটটা শূন্য থেকে এগোয়, তাই চোখে পড়ে কতটা হয়েছে */
+.cont-bar i { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: var(--well); }
+.cont-bar i::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--c); transform: scaleX(var(--v)); transform-origin: 0 50%; transition: transform var(--slow) var(--ease); animation: cont-fill .8s .15s var(--ease) backwards; }
+.cont-bar i:nth-child(2)::before { animation-delay: .25s; } .cont-bar i:nth-child(3)::before { animation-delay: .35s; }
+@keyframes cont-fill { from { transform: scaleX(0); } }
 .cont .btn { grid-area: 1 / 3 / 3; }
 /* পুরো কার্ডটাই চাপা যায়। filter বা transform থাকলে ::after বোতামের ভেতরে আটকে যেত */
 .cont .btn::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
-.cont .btn:is(:hover, :active) { filter: none; transform: none; }
-.cont .btn svg { transition: translate .2s; }
-.cont .card:active { transform: scale(.995); }
+.cont .btn:is(:hover, :active) { filter: none; transform: none; scale: none !important; }
+.cont .btn svg { transition: translate var(--mid) var(--ease); }
 @media (hover: hover) {
-  .cont .card:hover { box-shadow: var(--hover); }
   .cont .card:hover .i-arrow { translate: 3px; }
-  .cont .card:hover .scene { scale: 1.04; }
 }
 /* একটাই থাকলে সারিটা চওড়া: নাম, অগ্রগতি আর বোতাম পাশাপাশি */
 @container (min-width: 820px) {
@@ -36,12 +39,13 @@
   .cont .btn { grid-area: 1 / 4; }
 }
 @container (max-width: 560px) { .cont .card { grid-template-columns: 96px minmax(0, 1fr) auto; column-gap: 14px; row-gap: 4px; padding-right: 14px; } }
+@container (max-width: 300px) { .cont .card { grid-template-columns: 66px minmax(0, 1fr) auto; column-gap: 12px; } }
 @container (max-width: 460px) {
   .cont .btn { width: 46px; padding: 0; }
   .cont .btn span { display: none; }
 }
 @media (max-width: 760px) {
-  .cont { --gap: 10px; }
+  .cont, .cont-hold { --gap: 10px; } .cont-hold[data-n] { height: 78px; } .cont-hold[data-n="2"] { height: 166px; }
   .cont ul { grid-auto-flow: row; }
   .cont .card { padding-block: 8px; padding-left: 8px; }
   .cont .thumb { height: 60px; border-radius: 13px; }

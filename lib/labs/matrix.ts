@@ -1,5 +1,5 @@
 import { arrow, glow, gridBack, line, MATH_FONT, poly, put, seg, text, zoom, type Stage } from "../draw";
-import { clamp, knob, mini, near, type Sim } from "./sim";
+import { clamp, knob, mini, near, no, tile, type Sim } from "./sim";
 
 /** [a, b, c, d]: î যায় (a, c)-তে, ĵ যায় (b, d)-তে */
 export type Mat = [number, number, number, number];
@@ -34,3 +34,7 @@ export function makeMatrix(): Sim<MatrixP> {
     },
   };
 }
+
+const TURNS: Mat[] = [[1, 0, 0, 1], [1, 1, 0, 1], [0, -1, 1, 0], [1.5, 0, 0, 1.5], [-1, 0, 0, 1]];
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeMatrix, (t) => ({ m: TURNS[Math.floor(t / 2) % TURNS.length], set: no }), 1.22, -0.02);

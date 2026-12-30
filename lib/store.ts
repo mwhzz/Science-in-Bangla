@@ -21,13 +21,21 @@ export type State = {
 const EMPTY: State = { name: "", level: "", cart: [], saved: [], enrolled: {}, done: {}, scores: {}, goals: [], labs: [] };
 const KEY = "banglay-biggan-v1";
 
+// নষ্ট বা পুরোনো ডেটায় পাতা যেন না ভাঙে: যে ঘরের ধরন মেলে শুধু সেটাই নেয়
+const words = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
+const nums = (v: unknown) => Object.fromEntries(v && typeof v === "object" && !Array.isArray(v) ? Object.entries(v).filter(([, n]) => Number.isFinite(n)) : []);
+export const clean = (d: unknown): State => {
+  const o = (d && typeof d === "object" ? d : {}) as Record<string, unknown>;
+  return Object.fromEntries(Object.entries(EMPTY).map(([k, e]) => [k, typeof e === "string" ? (typeof o[k] === "string" ? o[k] : "") : Array.isArray(e) ? words(o[k]) : nums(o[k])])) as State;
+};
+
 let cache: State | null = null;
 const subs = new Set<() => void>();
 
 function read(): State {
   if (cache) return cache;
   try {
-    cache = { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    cache = clean(JSON.parse(localStorage.getItem(KEY) || "{}"));
   } catch {
     cache = EMPTY;
   }

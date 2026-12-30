@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { NearLink as Link } from "./NearLink";
 import type { FlatLesson } from "@/content";
 import { bn, minutes } from "@/lib/format";
 import { useStore } from "@/lib/store";

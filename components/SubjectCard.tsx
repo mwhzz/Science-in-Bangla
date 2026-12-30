@@ -1,8 +1,9 @@
-import Link from "next/link";
+import { NearLink as Link } from "./NearLink";
 import { COURSES } from "@/content";
 import { bn } from "@/lib/format";
 import { LABS, type Subject } from "@/lib/site";
 import { Icon } from "./Icon";
+import { MorphLink } from "./Morph";
 import { SceneCanvas } from "./SceneCanvas";
 
 /** brief: হোমের ছোট রূপ, কয়েকটা শাখা আর ‘সব শাখা’। না দিলে সব শাখা দেখায় */
@@ -11,14 +12,14 @@ export function SubjectCard({ subject, brief = false }: { subject: Subject; brie
   const courses = COURSES.filter((c) => c.subject === id).length, labs = LABS.filter((l) => l.subject === id).length;
   return (
     <article className={`card subject s-${id}`} data-brief={brief || undefined}>
-      <Link href={href} className="glow">
+      <MorphLink name={`subject-${id}`} href={href} className="glow">
         <span className={`hero-bg bg-${id}`} data-now />
         <SceneCanvas scene={id} calm />
         <span className="hero-art" />
         <h3>{name}</h3>
         <span className="n"><span>{bn(courses)}টি কোর্স,</span> <span>{bn(labs)}টি ল্যাব</span></span>
         <i className="go"><Icon name="arrow" /></i>
-      </Link>
+      </MorphLink>
       <div className="in">
         {!brief && <p>{subject.blurb}</p>}
         <ul className="topics" aria-label={`${name}: শাখা`}>

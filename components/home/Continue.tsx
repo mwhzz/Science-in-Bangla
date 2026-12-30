@@ -21,12 +21,15 @@ const Row = ({ x }: { x: Item }) => (
   </li>
 );
 
+// React জাগার আগেই ব্রাউজার জায়গাটা রেখে দেয়, তাই সারিটা এলে নিচের পাতা লাফায় না। চাবিটা lib/store.ts-এর KEY
+const HOLD = `try{var s=JSON.parse(localStorage.getItem("banglay-biggan-v1")||"{}"),n=!!Object.keys(s.enrolled||{}).length+!!(s.labs||[]).length;if(n)document.currentScript.parentNode.dataset.n=n}catch(e){}`;
+
 /** ফেরত আসা শিক্ষার্থীর জন্য: শেষ কোর্স আর ল্যাব। নতুন কেউ এলে কিছুই দেখায় না */
 export function Continue({ courses }: { courses: CourseLite[] }) {
   const { enrolled, done, labs, goals } = useStore(), ready = useReady();
-  // পাতা প্রথমবার লোড হলে সারিটা পরে আসে, তখনই শুধু আস্তে খোলে। অন্য পাতা থেকে ফিরলে শুরু থেকেই থাকে
+  // পাতা প্রথমবার লোড হলে সারিটা পরে আসে, তখনই শুধু আস্তে ফোটে। অন্য পাতা থেকে ফিরলে শুরু থেকেই থাকে
   const [late] = useState(!ready);
-  if (!ready) return null;
+  if (!ready) return <div className="cont-hold" suppressHydrationWarning><script dangerouslySetInnerHTML={{ __html: HOLD }} /></div>;
 
   const mine = courses.filter((c) => enrolled[c.slug]).map((c) => {
     const at = Array.from({ length: c.lessons }, (_, i) => done[`${c.slug}/${i + 1}`] ?? 0);

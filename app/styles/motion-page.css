@@ -1,0 +1,30 @@
+/* ---------- নড়াচড়া: পাতা বদলানো ---------- */
+/* পুরোনো পাতা ৯০ms-এ মিলিয়ে যায়, নতুনটা ১২px উঠে বসে; সব মিলিয়ে ২৩০ms, ছবি বড় হলে ২৮০ms। থিমের গোলটা (type: theme) এর বাইরে, সেটা globals.css আর ThemeToggle-এ */
+.page-mark { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(.page) { display: none; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: 0 12px; } }
+html:active-view-transition:not(:active-view-transition-type(theme)) {
+  &::view-transition { background: var(--page); }
+  &::view-transition-old(root) { animation: page-out 90ms linear both; }
+  &::view-transition-new(root) { animation: page-in 200ms var(--ease) 30ms both; }
+  /* মেনু জায়গায় থাকে। নাম পায় শুধু পাতা বদলের সময়টুকু: সব সময় থাকলে হেডারের কাচ ঝাপসা হয় না, থিমের গোলটাও ভাঙে।
+     হেডার পর্দায় না থাকলে (লুকানো, বা ল্যাবের তালিকায় নিচে নামা) নাম পায় না, তখন নতুনটা ফুটে ওঠে */
+  .tabs { view-transition-name: tabs; }
+  .top:not([data-over]), .frame:not(:has(.labtools)) > .top:not([data-away]) { view-transition-name: top; }
+  /* কেনার কার্ডটা হিরোর ওপরে বসে, তাই বড় হতে থাকা ছবিরও ওপরে থাকে */
+  .cd-side { view-transition-name: buy; }
+}
+::view-transition-group(top), ::view-transition-group(tabs) { z-index: 3; animation: none; backdrop-filter: none; }
+::view-transition-old(top), ::view-transition-old(tabs), ::view-transition-old(buy) { animation: page-out 90ms linear both; mix-blend-mode: normal; }
+::view-transition-new(top), ::view-transition-new(tabs) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(top):only-child { animation: page-out 90ms linear reverse both; }
+::view-transition-group(buy) { z-index: 2; animation: none; } ::view-transition-new(buy) { animation: page-in 200ms var(--ease) 30ms both; mix-blend-mode: normal; }
+
+/* কার্ডের ছবি বড় হয়ে পাতার হিরো: পুরোনোটা চওড়ায় মেলে, নতুনটা পুরো ঘর ভরে, তাই ছবি চ্যাপ্টা হয় না আর লেখা ফুলে ওঠে না */
+::view-transition-group(.morph) { z-index: 1; overflow: clip; border-radius: 28px; animation-duration: 280ms; animation-timing-function: var(--ease); }
+::view-transition-old(.morph) { mix-blend-mode: normal; animation: none; }
+::view-transition-new(.morph) { height: 100%; object-fit: cover; object-position: 50% 0; mix-blend-mode: normal; animation: page-out 80ms linear reverse both; }
+
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

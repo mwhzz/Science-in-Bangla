@@ -7,9 +7,9 @@
 .how-steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + var(--space) / 2 - 6px); top: calc(var(--pic) / 2 - 4px); width: 8px; height: 8px; border: solid var(--line2); border-width: 1.7px 1.7px 0 0; rotate: 45deg; }
 
 /* ছোট ছবি: আসল পাতার মতোই কাগজ, তবে ছোঁয়া যায় না */
-.how-pic { height: var(--pic); overflow: hidden; border-radius: 18px; border: 1.5px solid var(--edge); background: linear-gradient(var(--card-top), var(--card)); box-shadow: var(--lift); font-size: .84rem; line-height: 1.5; user-select: none; cursor: default; }
+.how-pic { height: var(--pic); overflow: hidden; border-radius: 24px; border: 1.5px solid var(--edge); background: linear-gradient(var(--card-top), var(--card)); box-shadow: var(--lift); font-size: .84rem; line-height: 1.5; user-select: none; cursor: default; }
 .how-pic > b, .mini-lab b { display: block; font-weight: 500; }
-.mini-read { padding: 6px; display: flex; flex-direction: column; } .mini-read .cover { flex: 1; min-height: 0; border-radius: 12px; margin-bottom: 6px; }
+.mini-read { padding: 6px; display: flex; flex-direction: column; } .mini-read .cover { flex: 1; min-height: 0; border-radius: 17px; margin-bottom: 6px; }
 .mini-read > b { padding: 0 8px; font-size: 1.05rem; line-height: 1.4; } .mini-read p { margin: 1px 8px 5px; color: var(--ink2); }
 .mini-lab { container-type: inline-size; border: 0; color: #fff; } .mini-lab .hero-art { inset: 10px 44% 10px 0; }
 .mini-lab > div { position: absolute; inset: 10px 10px 10px auto; width: 43%; padding: 8px 10px 9px; border-radius: 12px; background: rgb(24 8 22 / .55); border: 1px solid rgb(255 255 255 / .12); display: flex; flex-direction: column; align-items: start; gap: 4px; }
@@ -28,7 +28,7 @@
 }
 /* সরু ঘরে ল্যাবের প্যানেল ছোট হয় */
 @container (max-width: 290px) { .mini-lab div span:last-child { display: none; } }
-@container (max-width: 245px) { .mini-lab > div { top: auto; width: auto; padding: 6px; } .mini-lab b { display: none; } }
+@container (max-width: 280px) { .mini-lab > div { top: auto; width: auto; padding: 6px; } .mini-lab b { display: none; } }
 @media (min-width: 761px) and (max-width: 999px) { .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .how-steps li:nth-child(2)::after { display: none; } }
 /* ফোনে পাশে সরানো যায়, পরের ধাপের কিনারা দেখা যায় */
 @media (max-width: 760px) {

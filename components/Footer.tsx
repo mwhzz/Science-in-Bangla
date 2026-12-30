@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NearLink as Link } from "./NearLink";
 import { bn } from "@/lib/format";
 import { classOf, LABS, LEVELS, SUBJECTS, type LabId } from "@/lib/site";
 import { Logo } from "./Logo";

@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { bn } from "@/lib/format";
-import { useStore } from "@/lib/store";
+import { play, SPRING, useGlide } from "@/lib/motion";
+import { useReady, useStore } from "@/lib/store";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -27,8 +28,19 @@ function focusSearch() {
 }
 
 export function Nav() {
-  const path = usePathname(), { cart, name } = useStore(), bar = useRef<HTMLElement>(null), wants = useRef(false);
+  const path = usePathname(), { cart, name } = useStore(), ready = useReady(), bar = useRef<HTMLElement>(null), wants = useRef(false);
+  const menu = useRef<HTMLElement>(null), tabs = useRef<HTMLElement>(null), badge = useRef<HTMLSpanElement>(null), had = useRef<number>(undefined);
   const on = (m: string[]) => (m.some((x) => (x === "/" ? path === "/" : path.startsWith(x))) ? "page" : undefined);
+
+  useGlide(menu, "[aria-current]", path);
+  useGlide(tabs, "[aria-current]", path);
+
+  // জমা থাকা কার্ট লোড হওয়ার সময় চুপ, পরে সংখ্যা বদলালে তবেই নড়ে
+  useLayoutEffect(() => {
+    if (!ready) return;
+    if (had.current !== undefined && had.current !== cart.length) play(badge.current, [{ scale: cart.length > had.current ? 0.4 : 0.8 }, { scale: 1 }], { duration: 480, easing: SPRING });
+    had.current = cart.length;
+  }, [ready, cart.length]);
 
   // নিচে নামলে হেডার সরে যায়, একটু ওপরে উঠলেই ফিরে আসে। ল্যাবের তালিকায় নিজের বার আটকে থাকে, তাই সেখানে হেডার আটকায় না (nav.css)
   useEffect(() => {
@@ -66,22 +78,22 @@ export function Nav() {
     <>
       <header className="top" ref={bar}>
         <Link href="/" className="logo"><Logo size={40} /></Link>
-        <nav className="menu" aria-label="প্রধান মেনু">
+        <nav className="menu" ref={menu} aria-label="প্রধান মেনু">
           {ITEMS.map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match)}>{i.name}</Link>)}
         </nav>
         <div className="tools">
           <ThemeToggle />
           <Link href="/courses/" className="round" aria-label="খোঁজো" onClick={search}><Icon name="search" size={21} /></Link>
           <Link href="/cart/" className="round" aria-label={cart.length ? `কার্ট, ${bn(cart.length)}টি কোর্স` : "কার্ট, এখন খালি"} aria-current={on(["/cart", "/checkout"])}>
-            <Icon name="cart" size={25} />{cart.length > 0 && <span className="badge">{bn(cart.length)}</span>}
+            <Icon name="cart" size={25} />{cart.length > 0 && <span className="badge" ref={badge}>{bn(cart.length)}</span>}
           </Link>
           <Link href={MY.href} className="me" aria-label={MY.name} aria-current={on(MY.match)}>
             <i>{name ? [...new Intl.Segmenter("bn").segment(name)][0].segment : <Icon name="user" />}</i><span>{MY.name}</span>
           </Link>
         </div>
       </header>
-      <nav className="tabs" aria-label="মোবাইল মেনু">
-        {[...ITEMS, MY].map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match)}><Icon name={i.icon} size={22} />{i.name}</Link>)}
+      <nav className="tabs" ref={tabs} aria-label="মোবাইল মেনু">
+        {[...ITEMS, MY].map((i) => <Link key={i.href} href={i.href} aria-current={on(i.match)} onClick={(e) => play(e.currentTarget.firstElementChild, [{ scale: 0.84 }, { scale: 1 }], { duration: 480, easing: SPRING })}><Icon name={i.icon} size={22} />{i.name}</Link>)}
       </nav>
     </>
   );

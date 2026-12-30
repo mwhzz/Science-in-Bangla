@@ -1,6 +1,6 @@
 import { dot, glow, gridBack, line, put, rnd, seg, TAU, zoom, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, mini, clamp, near, label, type Sim } from "./sim";
+import { box, mini, clamp, near, label, no, tile, type Sim } from "./sim";
 
 export type FractionP = { d: number; on: number[]; flip: (k: number) => void };
 export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
@@ -66,3 +66,6 @@ export function makeFraction(): Sim<FractionP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeFraction, (t) => { const n = Math.floor(t / 1.1) % 6; return { d: 6, on: Array.from({ length: n }, (_, i) => i), flip: no }; }, 1.42, 0.29);

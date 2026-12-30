@@ -1,6 +1,6 @@
 import { dot, glow, gridBack, line, put, seg, type Stage } from "../draw";
 import { bn, num } from "../format";
-import { clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 /** d: প্রতি ধাপে আন্দাজটা আসল মূল থেকে কত দূরে (x − √n)। দূরত্ব ধরে রাখলে খুব ছোট ভুলও হারায় না */
 export type NewtonP = { n: number; d: number[]; set: (x: number) => void };
@@ -37,3 +37,7 @@ export function makeNewton(): Sim<NewtonP> {
     },
   };
 }
+
+const NEAR = [[1.6]]; for (let i = 0; i < 3; i++) NEAR.push([...NEAR[i], next(2, NEAR[i][i])]);
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeNewton, (t) => ({ n: 2, d: NEAR[Math.floor(t / 1.8) % 3], set: no }), 1.05, 0.05);

@@ -4,6 +4,7 @@ import { CourseCard } from "@/components/CourseCard";
 import { Rest } from "@/components/Extra";
 import { Icon } from "@/components/Icon";
 import { LabCards } from "@/components/LabCards";
+import { Morph } from "@/components/Morph";
 import { SceneCanvas } from "@/components/SceneCanvas";
 import { LITE } from "@/content";
 import { bn } from "@/lib/format";
@@ -23,12 +24,12 @@ export default async function Page({ params }: P) {
   const list = LITE.filter((c) => c.subject === s.id), sets = LAB_GROUPS.filter((g) => g.subject === s.id);
   return (
     <div className={`s-${s.id}`}>
-      <div className="hero mini">
+      <Morph name={`subject-${s.id}`}><div className="hero mini">
         <div className={`hero-bg bg-${s.id}`} data-now />
         <SceneCanvas scene={s.id} />
         <div className="say"><span>{s.en}</span><h1>{s.name}</h1><p>{s.blurb}</p><Link className="btn white" href={`/courses/?subject=${s.id}`}>{bn(list.length)}টি কোর্স দেখো</Link></div>
         <div className="hero-art" />
-      </div>
+      </div></Morph>
       <section className="block" style={{ marginTop: 44 }}>
         <div className="block-head"><h2>শাখাগুলো</h2></div>
         <div className="topic-list">

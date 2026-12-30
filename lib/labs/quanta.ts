@@ -1,6 +1,6 @@
 import { arrow, ball, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Tiny = "slits" | "dots" | "tunnel";
 /** at: ইলেকট্রনের শক্তি (eV), দানার ব্যাস (nm) বা টিপের ফাঁক (nm) ; pick: তিন বোতামের কোনটা */
@@ -125,3 +125,6 @@ export function makeQuanta(): Sim<QuantaP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<QuantaP>(makeQuanta, () => ({ step: "slits", at: 160, pick: 0, run: true, set: no }), 1.2, 0);

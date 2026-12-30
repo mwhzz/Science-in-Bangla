@@ -1,6 +1,6 @@
 import { ball, dot, glow, gridBack, line, poly, put, ring, rnd, seg, starsBack, zoom, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, left, mini, near, type Sim } from "./sim";
+import { box, clamp, label, left, mini, near, no, tile, type Sim } from "./sim";
 
 /** ধাপ: সমান বেগ, বদলানো বেগ, ঠিক এই মুহূর্তের ত্বরণ */
 export type Step = "flat" | "far" | "rate";
@@ -104,3 +104,6 @@ export function makeRocket(): Sim<RocketP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<RocketP>(makeRocket, (t) => ({ t: Math.min(120, (t * 15) % 150), run: false, step: "far", n: 12, tell: no, hold: no, end: no }), 1.32, 0.17);

@@ -1,6 +1,6 @@
 import { arrow, ball, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Hot = "split" | "engine" | "race";
 /** at: তাপমাত্রা (K), ভোল্ট বা জ্বালানি (kg) ; pick: তিন বোতামের কোনটা */
@@ -99,3 +99,6 @@ export function makePlasma(): Sim<PlasmaP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<PlasmaP>(makePlasma, () => ({ step: "engine", at: 1100, pick: 0, run: true, set: no }), 1.25, 0);

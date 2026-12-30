@@ -1,0 +1,69 @@
+/* ---------- নড়াচড়া: স্ক্রলের সঙ্গে আসা ---------- */
+/* নিচ থেকে উঠে এসে বসে; সিকিভাগ পর্দায় ঢুকলেই পুরো স্পষ্ট। সবটা ব্রাউজার নিজে চালায়, JS নেই।
+   --go: arrive থাকলে নড়ে, না থাকলে জিনিসটা সাধারণভাবেই দেখা যায়। পাতা খুললে যা প্রথম পর্দায় পড়ে তাতে --go বসে না:
+   নিচের max-height গুলো ওই অংশ পাতার যত নিচে শুরু হয় (সব চওড়ায় মাপা) তার চেয়ে কম। ওপরে কিছু ছোট করলে আবার মাপতে হবে।
+   fill নেই: পর্দার নিচে থাকা অবস্থায় সব পুরো দেখা যায় (পুরো পাতার ছবি, প্রিন্ট), পর্দার ধার ছুঁলে তবে শুরু, বসে গেলে কিছু লেগে থাকে না, হোভার নিজের মতো চলে।
+   view()-এ 0px লেখা কারণ না দিলে scroll-padding (ফোনের নিচের মেনুর জায়গা) ধরে নেয়, তখন জিনিস আগে দেখা দিয়ে আবার মিলিয়ে যায়।
+   শুরু সবার entry 0%-এ, আগে-পরে হয় শুধু শেষটা। এক লাইনে animation: var() লিখলে বিল্ডে বাকি মান হারায়, তাই আলাদা করে লেখা */
+@keyframes arrive { from { opacity: 0; translate: 0 var(--up, 16px); } }
+@keyframes arrive-solid { from { translate: 0 var(--up, 16px); } }
+@keyframes arrive-next { from { opacity: 0; translate: -9px 0; } }
+
+@media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  /* শেষ হয় entry (--end + কলাম × --step)-এ */
+  :root { --end: 16%; --step: 5%; --soft: ease-out; --hold: linear(0, 0 50%, .64 74%, 1); }
+  :is(.sec, footer) { --go: none; --solid: none; --next: none; }
+  .sec > .sec-head, .hlab-box, .subj .subject, .crs :is(.courses > *, .all), .wond-card, .how-steps, .how-steps li, .how-start, .faqs > .card, .foot-brand, footer nav > div,
+  .filters ~ .courses > *, .block-head, .block > .courses > *, .topic-card, .labset > :is(h2, h3), .labset .labgrid > li, .grid > .subject:not([data-brief]) {
+    animation-name: var(--go, none); animation-timing-function: var(--soft); animation-timeline: view(block 0px); animation-range: entry 0% entry calc(var(--end) + var(--k, 0) * var(--step));
+  }
+  .hlab-box { --up: 24px; animation-name: var(--solid); } /* ভেতরে কাজ চলে, তাই শুধু ওঠে, আবছা হয় না */
+  .wond-card, .faqs > .card { --up: 20px; }
+  .sec > .sec-head, .block-head, .labset > :is(h2, h3), .how-start, .crs .all, .foot-brand, footer nav > div { --up: 12px; }
+  @media (min-width: 761px) { /* ছোট জিনিস: ১৬ শতাংশে মাপলে চোখেই পড়ত না */
+    .sec > .sec-head, .block-head, .labset > :is(h2, h3), .how-start, .crs .all { --end: 50%; } .foot-brand, footer nav > div { --end: 26%; }
+  }
+  /* ফোনে নিচের মেনু ৭২px ঢেকে রাখে: ততটা --hold-এ থেমে থাকে, মেনুর ওপরে উঠতে উঠতে বসে */
+  @media (max-width: 760px) { :root { --end: 108px; --step: 10px; --soft: var(--hold); } }
+
+  /* ---- কোথায় চলবে ---- */
+  @media (max-height: 1000px), (min-width: 1000px) and (max-height: 1080px) { .hlab { --go: arrive; --solid: arrive-solid; } }
+  @media (max-height: 1500px) { .subj { --go: arrive; } }
+  @media (max-height: 2100px) { .howto { --next: arrive-next; } .crs, .wond, .howto, .faqs, main:has(> .faqs, .topic-list, .labset ~ .labset ~ .labset, > .courses > :nth-child(25)) ~ footer { --go: arrive; } }
+  @media (max-height: 920px) {
+    .filters ~ .courses > :nth-child(n + 9), .labtools ~ .labset > .labgrid > li:nth-child(n + 7), .labtools ~ .labset ~ .labset, .block:has(> .topic-list) ~ .block { --go: arrive; }
+    @media (max-width: 1239px) { .filters ~ .courses > :nth-child(n + 7) { --go: arrive; } }
+  }
+  @media (max-height: 1290px) { .filters ~ .courses > :nth-child(n + 13), .labtools ~ .labset ~ .labset ~ .labset { --go: arrive; } }
+  @media (max-height: 1400px) { .block:has(> .topic-list) ~ .block :is(.labset ~ .labset, .courses) { --go: arrive; } }
+  @media (max-width: 760px) and (max-height: 860px) { .topic-card:nth-child(n + 5) { --go: arrive; } }
+  @media (max-width: 619px) and (max-height: 1040px) { .grid > .subject:not([data-brief]):nth-child(n + 3) { --go: arrive; } }
+
+  /* ---- এক সারিতে বাঁ থেকে ডানে: কলাম অনুযায়ী --step করে পরে ---- */
+  /* হোমের তালিকায় লুকানো কার্ড মাঝেও থাকে, তাই গোনার সময় সেগুলো বাদ */
+  @media (min-width: 1240px) { .courses > :nth-child(4n + 2) { --k: 1; } .courses > :nth-child(4n + 3) { --k: 2; } .courses > :nth-child(4n) { --k: 3; } }
+  @media (min-width: 1000px) and (max-width: 1239px) { .courses > :nth-child(3n + 2 of :not(.wide-only)) { --k: 1; } .courses > :nth-child(3n of :not(.wide-only)) { --k: 2; } }
+  @media (min-width: 620px) and (max-width: 999px) { .courses > :nth-child(2n of :not(.wide-only)) { --k: 1; } }
+  @media (min-width: 1000px) { .subj .subject:nth-child(2), .how-steps li:nth-child(2) { --k: 1; } .subj .subject:nth-child(3), .how-steps li:nth-child(3) { --k: 2; } .subj .subject:nth-child(4), .how-steps li:nth-child(4) { --k: 3; } }
+  @media (max-width: 999px) { .subj .subject:nth-child(even), .how-steps li:nth-child(even), .topic-card:nth-child(even) { --k: 1; } }
+  @media (min-width: 761px) {
+    .labgrid > li[data-wide]:nth-child(even) { --k: 1; } .labgrid > li:nth-child(3n + 2 of :not([data-wide])) { --k: 1; } .labgrid > li:nth-child(3n of :not([data-wide])) { --k: 2; }
+    footer nav > :nth-child(2) { --k: 1; } footer nav > :nth-child(3) { --k: 2; } footer nav > :nth-child(4) { --k: 3; }
+  }
+  @media (min-width: 1100px) { .labgrid[data-four] > li:nth-child(2) { --k: 1; } .labgrid[data-four] > li:nth-child(3) { --k: 2; } .labgrid[data-four] > li:nth-child(4) { --k: 3; } }
+
+  /* ---- ধাপ: আগে ছবি, তারপর পরের ধাপের তীর। ফোনে সারিটা পাশে সরে, তাই একসঙ্গে আসে ---- */
+  @media (min-width: 761px) {
+    .how-steps { animation-name: none; }
+    .how-steps li { view-timeline: --how-step block 0px; }
+    .how-steps li::after { animation-timing-function: var(--hold); animation-name: var(--next); animation-timeline: --how-step; animation-range: entry 0% entry calc(34% + var(--k, 0) * 5%); }
+  }
+  @media (max-width: 760px) { .how-steps li { animation-name: none; } }
+
+  /* ---- টিউব: ক্লাস যত ওপরে, তরল তত ওপরে ওঠে। পাতা খুলতেই পর্দায় থাকলে levels.css-এর মতো একবারে ভরে।
+     ফোনে নয়: ছোট টিউবে চোখে পড়ে কম, অথচ ১৫টা বাড়তি স্তর লাগে। ভরা শেষে fill রেখে দিলেও ওই স্তরগুলো থেকে যায়, তাই backwards ---- */
+  .rack .liquid { animation-fill-mode: backwards; }
+  @media (min-width: 761px) and (max-height: 750px), (min-width: 1000px) and (max-height: 820px) {
+    .rack .liquid { animation: pour ease-out; animation-timeline: view(block 0px); animation-range: entry 0% entry calc(100% + 40px + var(--i) * 14px); }
+  }
+} }

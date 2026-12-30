@@ -1,6 +1,6 @@
 import { dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Glass = "one" | "scope" | "laser";
 /** at: মোমবাতি কত সেমি দূরে, চোখের লেন্সের ফোকাস দূরত্ব (মিমি), বা লেজারের ধাপ; pick: তিন বোতামের কোনটা */
@@ -129,3 +129,6 @@ export function makeLens(): Sim<LensP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<LensP>(makeLens, (t) => ({ step: "one", at: 31 - 7 * Math.cos(t * 0.7), pick: 1, run: true, set: no }), 1.5, -0.02);

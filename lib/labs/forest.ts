@@ -1,6 +1,6 @@
 import { ball, dot, glow, line, motesBack, put, rnd, seg, TAU, type C } from "../draw";
 import { bn } from "../format";
-import { box, mini, clamp, near, label, type Sim } from "./sim";
+import { box, mini, clamp, near, label, no, tile, type Sim } from "./sim";
 
 /** বনের সরল মডেল (লটকা-ভোলটেরা, তিন ধাপের খাদ্যশৃঙ্খল)। g: ঘাস ০-১, d: হরিণ, k: বাঘ, dry: খরার বাকি সময় (বছর) */
 export type Wood = { g: number; d: number; k: number; dry: number };
@@ -77,3 +77,6 @@ export function makeForest(): Sim<ForestP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeForest, () => ({ poke: { id: 0 }, run: true, tell: no }), 1.35, 0);

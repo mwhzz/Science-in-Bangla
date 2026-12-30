@@ -1,9 +1,8 @@
 /* ---------- কোর্সের কার্ড ও তালিকা ---------- */
 .courses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-.course { position: relative; padding: 8px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.course { position: relative; padding: 8px; display: flex; flex-direction: column; }
 .thumb { aspect-ratio: 16 / 9; }
 :is(.thumb, .cover) .hero-art { position: absolute; inset: 0; min-height: 0; }
-.thumb .scene { transition: scale .6s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
 .course .in { padding: 14px 12px 10px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .course h3 { font-size: 1.22rem; line-height: 1.35; }
 .course h3 a { outline: 0; }
@@ -21,14 +20,7 @@
 .course .course-bar i { display: block; height: 100%; border-radius: 4px; background: var(--c); }
 /* ছবির ওপর থাকলে কাচের মতো শান্ত, জমা হলে সাদার ওপর ভরা হৃদয় */
 .heart[aria-pressed="true"] { color: var(--heart, #e0246f); }
-.heart[aria-pressed="true"] svg { animation: beat .3s cubic-bezier(.2, .8, .2, 1); }
-@keyframes beat { from { transform: scale(.6); } 60% { transform: scale(1.18); } }
 .save { position: absolute; z-index: 1; top: 14px; right: 14px; width: 40px; height: 40px; }
-@media (hover: hover) {
-  .course:hover { transform: translateY(-3px); box-shadow: var(--hover); }
-  .course:hover .scene { scale: 1.04; }
-}
-.course:has(h3 a:active) { transform: none; }
 /* ভরাট কার্ডটা যেন পাশের কোর্সের চেয়ে লম্বা না হয়; সরু ঘরে বাছাই থাকলে ছবিটা পেছনে আবছা হয়ে যায় */
 .courses > .rest .hero-art { min-height: 90px; }
 @container (max-width: 419px) {
@@ -42,6 +34,8 @@
   .course .save:hover { background: rgb(8 10 18 / .6); border-color: rgb(255 255 255 / .45); }
   .course .save[aria-pressed="true"] { background: #fff; border-color: #fff; color: #e0246f; }
   .course .save:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  /* জমা হলে বোতামটা সাদা, তাই তখন দাগটা হৃদয়ের রঙে */
+  .course .save[aria-pressed="true"]:focus-visible { outline-color: #c2185b; }
 }
 @media (min-width: 1000px) and (max-width: 1239px) {
   .courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -66,12 +60,12 @@
   .course-facts p { display: contents; }
   .course-facts b { display: none; }
   .course-facts b + span::before { content: none !important; }
-  .course-facts .haslab { order: 1; }
+  .course-facts .haslab { display: none; }
   .course-facts p + p > :first-child::before { content: "·"; margin: 0 6px; color: var(--faint); }
   .course .price { margin-top: auto; padding: 4px 0 2px; font-size: 1.15rem; }
   .course .price.own { padding: 0 0 3px; font-size: .95rem; line-height: 1.3; }
   .course .course-bar { position: static; order: 1; flex: none; width: calc(100% - 44px); margin-bottom: 3px; }
-  .course .save { top: auto; right: 5px; bottom: 5px; width: 42px; height: 42px; border-color: transparent; background: none; color: var(--faint); }
+  .course .save { top: auto; right: 5px; bottom: -1px; width: 42px; height: 42px; border-color: transparent; background: none; color: var(--faint); }
   .course .save[aria-pressed="true"] { color: var(--heart, #e0246f); }
   .courses > .rest { min-height: 0; border-radius: 20px; padding: 20px; }
 }
@@ -83,13 +77,15 @@
 .crs .rest h3 { font-size: 1.3rem; }
 @media (max-width: 1239px) { .crs :is(.wide-only, .rest) { display: none; } }
 @media (max-width: 619px) { .crs .not-phone { display: none; } }
-.crs .all { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; margin-top: var(--gap); border-radius: 18px; border: 1.5px solid var(--line); font-weight: 500; transition: background .15s, border-color .15s; }
-.crs .all svg { transition: transform .2s; }
-.crs .all:hover { background: var(--sf); border-color: var(--line2); }
-.crs .all:hover svg { transform: translateX(4px); }
+.crs .all { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 46px; margin: 20px auto 0; padding: 9px 22px; border-radius: 14px; background: var(--well); font-weight: 500; transition: background var(--quick), scale var(--mid) var(--ease); }
+.crs .all svg { transition: translate var(--mid) var(--ease); }
+@media (hover: hover) { .crs .all:hover { background: var(--well2); } .crs .all:hover svg { translate: 3px; } }
+.crs .all:active { background: var(--well2); scale: .97; transition-duration: 70ms; }
 @media (max-width: 760px) {
   /* পাঁচটা বোতামই ৩৬০px-এ আঁটে, পাশে টানতে হয় না */
   :is(.crs, .filters) .seg { display: flex; width: 100%; }
   :is(.crs, .filters) .seg button { flex: 1 1 auto; min-height: 40px; padding: 6px 4px; font-size: .92rem; }
-  .crs .all { min-height: 48px; margin-top: 10px; border-radius: 14px; }
+  .crs .all { width: auto; min-height: 48px; margin-top: 10px; }
 }
+/* ৩২০px-এ মিনিটটা আঁটে না, তাই সব কার্ডেই বাদ */
+@media (max-width: 340px) { .course-facts p + p > span + span { display: none; } }

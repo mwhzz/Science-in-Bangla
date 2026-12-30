@@ -1,6 +1,6 @@
 import { dot, glow, line, poly, put, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Make = "shake" | "spin" | "drop";
 export type Volt = { peak: number; moving: boolean };
@@ -131,3 +131,6 @@ export function makeMagnet(): Sim<MagnetP> {
     label(c, "৩০ সেমি নল, চওড়া করে আঁকা", f.x, f.y + v * 0.92, s * 0.048, "rgb(255 238 216 / .7)", INK);
   }
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<MagnetP>(makeMagnet, () => ({ step: "shake", at: 1.5, n: 400, metal: 2, run: true, kick: 0, hold: no, tell: no }), 1.12, -0.04);

@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Sway = "tank" | "quake" | "bridge";
 /** at: ট্যাংকে কত টন পানি, মাটি সেকেন্ডে কতবার কাঁপে, বা ড্যাম্পার কত মিটারে; pick: তিন বোতামের কোনটা */
@@ -108,3 +108,6 @@ export function makeShake(): Sim<ShakeP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<ShakeP>(makeShake, () => ({ step: "bridge", at: 0, pick: 1, run: true, set: no }), 1.15, 0);

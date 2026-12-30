@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, ring, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, tall, no, tile, type Sim } from "./sim";
 
 export type Shove = "throw" | "lift" | "orbit";
 /** at: ছোড়ার বেগ (m/s), সেকেন্ডে কত কেজি গ্যাস, বা জ্বালানি মোট ভরের কত % ; pick: তিন বোতামের কোনটা */
@@ -90,3 +90,6 @@ export function makeThrust(): Sim<ThrustP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<ThrustP>(makeThrust, () => ({ step: "lift", at: 2600, pick: 1, run: true, set: no }), 1.2, 0);

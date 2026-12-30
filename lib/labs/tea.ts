@@ -1,6 +1,6 @@
 import { dot, glow, gridBack, line, put, rnd, seg, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, SOFT, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, SOFT, tall, no, tile, type Sim } from "./sim";
 
 export type Cup = "open" | "lid" | "flask";
 export type TeaP = { t: number; run: boolean; cup: Cup; tell: (t: number) => void; hold: () => void; end: () => void };
@@ -56,3 +56,6 @@ export function makeTea(): Sim<TeaP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<TeaP>(makeTea, (t) => ({ t: Math.min(60, (t * 7) % 75), run: false, cup: "open", tell: no, hold: no, end: no }), 1.3, 0.12);

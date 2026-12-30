@@ -4,6 +4,7 @@ import { HomeCourses } from "@/components/home/HomeCourses";
 import { HomeLab } from "@/components/home/HomeLab";
 import { How } from "@/components/home/How";
 import { Levels } from "@/components/home/Levels";
+import { Settle } from "@/components/home/Settle";
 import { Subjects } from "@/components/home/Subjects";
 import { Wonder } from "@/components/home/Wonder";
 import { Hero, type Slide } from "@/components/Hero";
@@ -33,6 +34,7 @@ export default function Home() {
       <Wonder />
       <How />
       <Faq />
+      <Settle />
     </>
   );
 }

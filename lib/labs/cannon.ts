@@ -1,7 +1,7 @@
 import { arrow, ball, dot, glow, line, put, seg, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { land, PLACES } from "./pendulum";
-import { box, mini, clamp, near, label, type Sim } from "./sim";
+import { land, PLACES } from "./places";
+import { box, mini, clamp, near, label, no, tile, type Sim } from "./sim";
 
 const RAD = Math.PI / 180, X0 = -0.9, WIDE = 1.9, GY = 0.46;
 /** একেক গ্রহে মাঠটা কত মিটার চওড়া দেখাবে */
@@ -58,3 +58,6 @@ export function makeCannon(): Sim<CannonP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeCannon, (t) => { const shot = Math.floor(t / 2.8); return { deg: [38, 52, 62][shot % 3], v: 28, place: 0, shot, target: 77.5, aim: no, landed: no }; }, 1.15, 0.12);

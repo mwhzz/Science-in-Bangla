@@ -1,6 +1,6 @@
 import { dot, glow, gridBack, line, mod, poly, put, rnd, seg, TAU, type Stage } from "../draw";
 import type { Mix } from "./fourier";
-import { clamp, knob, label, mini, tall, type Sim } from "./sim";
+import { clamp, knob, label, mini, tall, tile, type Sim } from "./sim";
 
 export type Job = "sample" | "level" | "smooth";
 /** at: ধাপ ভেদে সেকেন্ডে কয়বার মাপা, কত বিট, বা পাশাপাশি কয়টার গড় */
@@ -80,3 +80,6 @@ export function makeSignal(): Sim<SignalP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<SignalP>(makeSignal, (t) => ({ step: "sample", at: [6, 9, 11, 16][Math.floor(t / 1.8) % 4], f: 4, noise: 0, run: true }), 1.04, 0);

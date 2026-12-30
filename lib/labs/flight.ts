@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, mod, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Fly = "wing" | "rise" | "glide";
 /** at: ডানার কোণ (°) বা ইঞ্জিনের জোর (%); pick: তিন বোতামের কোনটা */
@@ -103,3 +103,6 @@ export function makeFlight(): Sim<FlightP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<FlightP>(makeFlight, (t) => ({ step: "wing", at: Math.round(6 - 4 * Math.cos(t * 0.8)), pick: 1, run: true, set: no }), 1.5, 0);

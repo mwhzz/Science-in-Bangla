@@ -4,42 +4,78 @@
 .hero::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(0 0 0 / .34)); pointer-events: none; }
 /* ঢেউটা ধারে কাটা পড়ে না, মিলিয়ে যায় */
 .hero .scene { mask-image: linear-gradient(90deg, #000 calc(100% - 150px), transparent calc(100% - 18px)); }
+.hero:not(.mini) { touch-action: pan-y pinch-zoom; }
 .hero .say { align-self: center; padding-bottom: 24px; }
 .hero :is(h1, h2) { font-weight: 500; font-size: clamp(2.6rem, 1.3rem + 2.8vw, 3.65rem); line-height: 1.24; letter-spacing: -.015em; }
 .hero :is(h1, h2) span { display: block; }
 .hero .say p { margin: 16px 0 30px; font-size: 1.18rem; line-height: 1.6; max-width: 524px; text-wrap: pretty; }
 .hero :focus-visible { outline-color: #fff; }
-.ask { display: flex; align-items: center; gap: 8px; height: 58px; background: var(--sf); color: var(--ink); border-radius: 18px; padding: 6px 6px 6px 18px; max-width: var(--col); box-shadow: 0 14px 28px -18px rgb(0 0 0 / .6); }
+.ask { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; height: 58px; background: var(--sf); color: var(--ink); border-radius: 18px; padding: 6px 6px 6px 18px; max-width: var(--col); box-shadow: 0 14px 28px -18px rgb(0 0 0 / .6); }
 .ask input { flex: 1; min-width: 0; align-self: stretch; border: 0; outline: 0; background: none; padding: 0 4px; }
 .ask input:placeholder-shown { text-overflow: ellipsis; }
-.ask svg { flex: none; }
-.ask:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
-.hero .ask .btn { background: var(--ct); box-shadow: none; border-radius: 13px; transition: background .6s, filter .15s; }
+.ask > svg { flex: none; color: var(--mute); transition: color var(--mid), scale var(--mid) var(--spring); }
+.ask:focus-within > svg { color: inherit; scale: 1.14; }
+/* ফোকাসে সাদা বেড়টা ঘর থেকে বেরিয়ে আসে */
+.ask { outline: 3px solid transparent; outline-offset: -3px; transition: outline-color var(--quick), outline-offset var(--mid) var(--ease); }
+.ask:focus-within { outline-color: #fff; outline-offset: 3px; }
+.ask input::placeholder { transition: opacity var(--mid); } .ask input:focus::placeholder { opacity: .62; }
+.hero .ask .btn { background: var(--ct); box-shadow: none; border-radius: 13px; transition: background var(--mid), filter .15s, scale var(--quick); } .hero .ask .btn:active { transform: none; scale: .96; }
+/* মিলে যাওয়া জিনিস: ঘরের নিচ থেকে খোলে, ফেরে একটু তাড়াতাড়ি */
+.hits { position: absolute; inset: calc(100% + 10px) 0 auto; display: grid; padding: 6px; border-radius: 18px; background: var(--sf); color: var(--ink); box-shadow: 0 22px 40px -18px rgb(0 0 0 / .7); clip-path: inset(-20px -40px -60px); transition: opacity var(--mid) var(--ease), translate var(--mid) var(--ease), clip-path var(--mid) var(--ease), display var(--mid) allow-discrete; }
+.hits[hidden] { display: none; opacity: 0; translate: 0 -6px; clip-path: inset(-20px -40px 70%); transition-duration: var(--quick); }
+@starting-style { .hits:not([hidden]) { opacity: 0; translate: 0 -12px; clip-path: inset(-20px -40px 100%); } }
+.hits a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 13px; white-space: nowrap; }
+.hits a svg { flex: none; color: var(--ct); } .hits a span { overflow: hidden; text-overflow: ellipsis; font-weight: 500; } .hits small { margin-left: auto; color: var(--mute); font-size: .9rem; }
+.hits a:active, .hits a[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); } @media (hover: hover) { .hits a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
 .hero .say .tries { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: 8px; max-width: none; margin: 16px 0 0; font-size: 1rem; }
 .tries span { opacity: .86; margin-right: 6px; }
-.tries a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .26); background: rgb(255 255 255 / .09); font-weight: 500; transition: background .15s; }
-.tries a:hover { background: rgb(255 255 255 / .2); } .tries a:active { background: rgb(255 255 255 / .28); }
+.tries a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .26); background: rgb(255 255 255 / .09); font-weight: 500; transition: background .15s, scale var(--quick); }
+@media (hover: hover) { .tries a:hover { background: rgb(255 255 255 / .2); } } .tries a:active { background: rgb(255 255 255 / .28); scale: .97; }
 .show { display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: 0; }
 .show-ex { display: grid; justify-items: center; align-content: end; gap: 8px; text-align: center; text-wrap: balance; }
 .show-f { font-size: 1.5rem; line-height: 1.2; white-space: nowrap; }
 .show-n { font-size: 1rem; opacity: .86; }
+/* ---------- বিষয় বদল ----------
+   সব একসঙ্গে এক দিকে সরে, ৬০০ms-এর মধ্যে শেষ। data-now আসে, data-was যায়; --d: ১ হলে নিচ থেকে ওপরে, -১ হলে উল্টো।
+   প্রথম ছবিতে data-was নেই, তাই শুরুতে কিছু লুকানো বা নড়ে না।
+   শুধু opacity আর translate নড়ে; visibility-তে দেরি দিলে প্রতি ফ্রেমে পাতা আবার হিসাব হয়, তাই data-was স্বচ্ছ হয়েই থেকে যায় (inert)। */
+.hero > .hero-bg { transition: none; } .hero > .hero-bg[data-now] { transition: opacity .46s cubic-bezier(.3, .4, .5, 1); }
+/* আগের রংটা নিচে পুরো থাকে, নতুনটা তার ওপর ভেসে ওঠে; নইলে মাঝপথে পাতার সাদা দেখা যেত */
+.hero > .hero-bg[data-was] { z-index: -4; opacity: 1; transition: opacity .2s; }
+.hero .layers { transition: translate var(--mid) var(--ease); } .hero[data-pull] .layers { transition: none; }
+.hero .swap { opacity: 1; transform: none; transition: none; } .hero .swap[data-was] { visibility: visible; }
+.hero h2 > span { clip-path: inset(-.1em -1em -.06em); }
+.hero .ln { translate: 0 calc(var(--d, 1) * 112%); }
+.swap[data-was] .ln { opacity: 0; translate: 0 calc(var(--d, 1) * -112%); transition: translate .4s var(--ease), opacity .12s linear; }
+.swap[data-now] .ln { translate: 0; transition: translate .44s var(--ease) calc(58ms - var(--d, 1) * 28ms), opacity .12s; } .swap[data-now] .ln2 { transition-delay: calc(58ms + var(--d, 1) * 28ms), 0s; }
+.hero .swap > p, .hero .tries, .show-f, .show-n { --y: 12px; opacity: 0; translate: 0 calc(var(--d, 1) * var(--y)); } .show-f { --y: 20px; }
+.hero .swap[data-was] > p, .hero .tries[data-was], .swap[data-was] > .show-f, .swap[data-was] > .show-n { translate: 0 calc(var(--d, 1) * -8px); transition: opacity .13s linear, translate .2s ease-in; }
+.hero .swap[data-now] > p, .hero .tries[data-now], .swap[data-now] > .show-f, .swap[data-now] > .show-n { --w: 90ms; opacity: 1; translate: 0; transition: opacity .3s ease-out var(--w), translate .4s var(--ease) var(--w); }
+.hero .tries[data-now], .swap[data-now] > .show-f { --w: 130ms; } .swap[data-now] > .show-n { --w: 180ms; opacity: .86; }
 /* বিষয় বদলানোর সারি */
 .hero-nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .hero-pick { flex: 0 0 var(--col); min-width: 0; display: flex; gap: 4px; padding: 5px; border-radius: 18px; background: rgb(0 0 0 / .24); border: 1px solid rgb(255 255 255 / .13); }
-.hero-picks { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 4px; }
-.hero-pick button { position: relative; min-height: 44px; border-radius: 13px; font-weight: 500; white-space: nowrap; color: rgb(255 255 255 / .84); transition: background .2s, color .2s; }
-.hero-pick button:hover { background: rgb(255 255 255 / .1); color: #fff; } .hero-pick button:active { background: rgb(255 255 255 / .2); }
-.hero-pick button[aria-pressed="true"] { background: rgb(255 255 255 / .19); color: #fff; }
+.hero-picks { flex: 1; min-width: 0; isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 4px; }
+.hero-pick button { position: relative; min-height: 44px; border-radius: 13px; font-weight: 500; white-space: nowrap; color: rgb(255 255 255 / .84); transition: background .2s, color .2s, scale var(--quick); }
+@media (hover: hover) { .hero-pick button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / .1); color: #fff; } } .hero-pick button:active { scale: .96; }
+.hero-pick button[aria-pressed="true"] { color: #fff; }
+/* বাছাইয়ের দাগ সব সময় নিজের বোতামের ভেতরেই থাকে, শুধু আসার সময় আগের বোতামের জায়গা থেকে পিছলে আসে; তাই মাপ বদলালেও ভুল হয় না */
+.glide { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(255 255 255 / .19); transform-origin: 0; transition: translate .42s var(--ease), scale .42s var(--ease); }
+@starting-style { .glide { translate: var(--from, 0); scale: var(--wide, 1) 1; } }
 .hero-pick button:focus-visible { outline-offset: 0; }
 .line { position: absolute; left: 14px; right: 14px; bottom: 4px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .26); overflow: hidden; transition: opacity .2s; }
 .line i { display: block; height: 100%; background: #fff; border-radius: inherit; transform-origin: left; animation: fill 9s linear both; }
 .hero[data-stop] .line { opacity: 0; }
-.hero[data-stop] .line i, .hero:has(:focus-visible:not(.hold)) .line i { animation-play-state: paused; }
-@media (hover: hover) { .hero:has(.tries:hover, .hero-picks:hover) .line i { animation-play-state: paused; } }
-.hero-pick .hold { flex: none; width: 44px; display: grid; place-items: center; }
+.hero:is([data-stop], :not([data-live]), [data-pull], :has(:focus-visible:not(.hold))) .line i { animation-play-state: paused; }
+/* পড়া বা বাছার সময় থামে; থামানোর বোতাম আর ছবির ওপর মাউস থাকলে চলে */
+@media (hover: hover) { .hero:has(.say:hover, .hero-picks:hover, .hero-go:hover) .line i { animation-play-state: paused; } }
+.hero-pick .hold { flex: none; width: 44px; display: grid; place-items: center; } .hold path { transition: d var(--mid) var(--ease); }
 .hero-go { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px 0 12px; border-radius: 12px; font-weight: 500; }
-.hero-go svg { transition: transform .2s; } .hero-go:hover svg { transform: translateX(4px); }
-.hero-go:hover { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .5); text-underline-offset: 6px; }
+.hero-go > span { transition: opacity .3s ease-out .09s, translate .4s var(--ease) .09s; } @starting-style { .hero[style] .hero-go > span { opacity: 0; translate: 0 calc(var(--d, 1) * 12px); } }
+.hero-go svg { transition: translate var(--quick); } .hero-go:active svg { translate: 4px; }
+/* তীরটা ডানে বেরিয়ে যায়, আবার বাঁ থেকে ফেরে */
+@media (hover: hover) { .hero-go:hover { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .5); text-underline-offset: 6px; } .hero-go:hover svg { animation: away .36s var(--ease); } }
+@keyframes away { 45% { translate: 12px; opacity: 0; } 46% { translate: -10px; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-pick .hold, .line { display: none; } }
 .hero.mini { height: auto; min-height: 440px; grid-template-rows: auto; padding: 40px 48px; border: 0; border-radius: 30px; background: none; font-size: 1rem; line-height: 1.65; user-select: auto; }
 .hero.mini .say { padding-bottom: 0; }
@@ -71,7 +107,7 @@
 @media (max-width: 345px) { .hero-pick button { padding: 0 2px; font-size: .84rem; } .hero-pick .hold { width: 34px; } }
 @media screen {
   [data-theme="dark"] .hero { box-shadow: 0 1px 0 rgb(255 255 255 / .14) inset; }
-  [data-theme="dark"] .hero .ask { background: rgb(8 9 14 / .55); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / .16); }
+  [data-theme="dark"] .hero .ask { background: rgb(8 9 14 / .74); border: 1px solid rgb(255 255 255 / .16); }
   [data-theme="dark"] .hero .ask input::placeholder { color: rgb(255 255 255 / .7); }
   [data-theme="dark"] .hero .ask .btn { background: #fff; color: #14161c; }
 }

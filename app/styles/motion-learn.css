@@ -1,0 +1,73 @@
+/* ---------- নড়াচড়া: কোর্স আর লেসন ---------- */
+/* কোর্সের তালিকা: বিষয় বাছলে শাখার ঘরটা ফোটে */
+.select.late { transition: border-color var(--quick), box-shadow var(--mid) var(--ease), opacity var(--mid), translate var(--mid) var(--ease); }
+@starting-style { .select.late { opacity: 0; translate: -10px 0; } }
+.empty[data-new] > * { animation: settle 300ms var(--ease) both; } .empty h2:focus { outline: none; }
+.won-mark { border: 0; width: 56px; height: 56px; color: #fff; --glow: #17a932; } .won-mark, [data-theme="dark"] .won-mark { background: #128a29; }
+.empty[data-new] > .won-mark { animation: bloom var(--slow) var(--spring) both, ripple 900ms 160ms var(--ease) both; } .empty[data-new] > .won-mark svg { animation: tick 320ms 200ms var(--ease) both; }
+
+/* অধ্যায় খোলা আর বন্ধ */
+.path { interpolate-size: allow-keywords; }
+.path details::details-content { height: 0; opacity: 0; overflow: clip; overflow-clip-margin: 6px; transition: height var(--mid) var(--ease), opacity var(--mid), content-visibility var(--mid) allow-discrete; }
+.path details[open]::details-content { height: auto; opacity: 1; }
+.path summary > svg { transition: transform var(--mid) var(--ease); } .path summary { transition: background var(--quick); -webkit-tap-highlight-color: transparent; } .path summary:active { background: var(--well); }
+.path li > a:active { background: color-mix(in srgb, var(--cs) 70%, var(--mix)); }
+@media (hover: hover) { .path summary:hover { background: color-mix(in srgb, var(--well) 60%, transparent); } .path li > a .i-arrow { transition: translate var(--mid) var(--ease); } .path li > a:hover .i-arrow { translate: 3px; } }
+/* মূল পয়েন্ট পর্দায় ঢুকতে ঢুকতে জায়গায় বসে; লেখা কখনো পুরো অদৃশ্য নয় */
+@media screen and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .points div > * { animation: point linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+} }
+@keyframes point { from { opacity: .3; translate: 0 14px; } }
+
+/* পাঠের পাশের তালিকা: খোলা পাঠের দাগ আগের পাঠ থেকে সরে আসে */
+.side { isolation: isolate; } .side .item { position: relative; transition: background var(--quick); }
+.side .item[aria-current] { background: none; box-shadow: none; } .side .item[aria-current]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sf); box-shadow: var(--pop); }
+.side .item:not([aria-current]):active { background: var(--well2); }
+@media (hover: none) { .side .item:not(:active):hover { background: none; } }
+.mark[data-new] { animation: ripple 700ms var(--ease) both; } .mark[data-new] svg { animation: tick 320ms var(--ease) both; }
+.stage h1:focus { outline: none; }
+/* ছোট পর্দায় তালিকা পাতার একদম নিচে, তাই কত দূর এগোলে সেটা শিরোনামের ওপরে */
+.sofar { display: none; }
+@media (max-width: 999px) { .sofar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 24px; margin-top: 10px; } .sofar .bar { height: 9px; } }
+
+/* পাঠ শেষ আর এরপর কী */
+.next { align-items: center; } .ahead { flex: 1 1 250px; min-width: 0; display: flex; align-items: center; gap: 13px; }
+.ahead p { display: grid; line-height: 1.45; } .ahead b { font-weight: 500; }
+.ahead[data-new] .node { animation: bloom var(--slow) var(--spring) both, ripple 800ms 80ms var(--ease) both; } .ahead[data-new] .node svg { animation: tick 320ms 140ms var(--ease) both; } .ahead[data-new] p { animation: settle 300ms 60ms var(--ease) both; }
+.side > .btn { transition: scale var(--mid) var(--ease), filter var(--quick); }
+
+/* কুইজ: ঠিক হলে উষ্ণ আভা, ভুল হলে শুধু রং বদল; কিছু কাঁপে না */
+.opt { transition: scale var(--mid) var(--ease), border-color var(--quick), background-color var(--mid), box-shadow var(--quick); -webkit-tap-highlight-color: transparent; }
+fieldset:not(:disabled) > .opt:active { scale: .985; transition-duration: 70ms; }
+.q:disabled .opt { cursor: default; } .q:disabled .opt:hover:not(.right, .wrong) { border-color: var(--line); }
+.q:disabled .opt:is(.right, .wrong) { border-color: #17a932; box-shadow: none; } .q:disabled .opt.wrong { background: var(--note); border-color: #c98a1e; } .opt.wrong em { color: var(--note-ink); }
+.opt em { display: inline-flex; align-items: center; gap: 5px; }
+.opt.right { --glow: #f0a52a; animation: ripple 800ms calc(var(--i) * 70ms) var(--ease) both; } .opt.right em { color: var(--ink); } .opt.right svg { stroke-width: 2.2; animation: tick 320ms calc(var(--i) * 70ms + 60ms) var(--ease) both; }
+.why { animation: settle 300ms calc(var(--i) * 70ms) var(--ease) both; }
+.result > span { flex: 1 1 190px; } .result { position: relative; overflow: hidden; animation: settle 300ms var(--ease) both; } .result:focus { outline: none; } .result b { animation: bloom var(--slow) 80ms var(--spring) both; }
+.result[data-full]::after, .cert[data-new]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 28%, color-mix(in srgb, var(--c) 13%, transparent) 42%, rgb(255 255 255 / .85) 50%, color-mix(in srgb, var(--c) 13%, transparent) 58%, transparent 72%); animation: sweep 1s 260ms ease-in-out both; }
+
+.result[data-full]::after { opacity: .6; }
+
+/* সনদ */
+.cert { position: relative; overflow: hidden; } .cert[data-new] { animation: paper var(--slow) var(--ease) both; } .cert[data-new]::after { animation-duration: 1.3s; }
+@keyframes paper { from { opacity: 0; translate: 0 14px; scale: .985; } }
+@media screen { [data-theme="dark"] :is(.result[data-full], .cert[data-new])::after { background: linear-gradient(105deg, transparent 32%, rgb(255 255 255 / .16) 50%, transparent 68%); } }
+@media print, (prefers-reduced-motion: reduce) { .result::after, .cert::after { display: none !important; } }
+
+/* ---------- খোঁজায় মেলা ল্যাব ---------- */
+.labhits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: auto; gap: 10px; align-items: center; height: 66px; margin-bottom: 18px; }
+.labhits > a { display: flex; align-items: center; gap: 12px; height: 66px; min-width: 0; padding: 0 14px 0 11px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--edge); box-shadow: var(--lift); transition: scale var(--mid) var(--ease), border-color var(--quick), opacity var(--mid), translate var(--mid) var(--ease); }
+.labhits i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--cs); color: var(--ct); } .labhits span { min-width: 0; display: grid; line-height: 1.4; } .labhits :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .labhits b { font-weight: 500; } .labhits small { font-size: .88rem; color: var(--mute); }
+.labhits > .more { gap: 6px; padding: 0 8px; border: 0; background: none; box-shadow: none; font-weight: 500; white-space: nowrap; } .labhits p { grid-column: 1 / -1; } .labhits p a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.labhits > a:active { scale: .98; } @media (hover: hover) { .labhits > a:not(.more):hover { border-color: color-mix(in srgb, var(--c) 40%, var(--edge)); } }
+@starting-style { .labhits > a { opacity: 0; translate: 0 8px; } }
+@media (max-width: 1099px) { .labhits { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -24px; padding-inline: 24px; height: 78px; margin-block: -6px 12px; } .labhits > a { flex: none; max-width: 270px; } }
+@media (max-width: 760px) { .labhits { margin-inline: -12px; padding-inline: 12px; } }
+
+/* ---------- আমার শেখা ---------- */
+.running + .stats { margin-top: 32px; } .running .block-head { margin-bottom: 14px; }
+@media (min-width: 620px) { .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+@media (max-width: 760px) { .running .block-head { gap: 2px 16px; } }
+/* ফোনে গোনাটা নিজের সারিতে, তাই শাখার ঘর এলে বা সংখ্যা বড় হলে নিচের তালিকা নড়ে না */
+@media (max-width: 619px) { .filters .count { flex: 1 1 100%; margin: 0; line-height: 1.5; } .filters { margin-bottom: 14px; } }

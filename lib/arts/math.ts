@@ -1,4 +1,4 @@
-import { ball, dot, glow, gridBack, label, line, MATH_FONT, mod, poly, put, ring, rnd, seg, soft, spot, TAU, text, type Scene } from "../draw";
+import { ball, dot, glow, gridBack, label, line, MATH_FONT, mod, poly, put, ring, rnd, seg, snug, soft, spot, TAU, text, type Scene } from "../draw";
 
 const SKY = "120 180 255", ICE = "190 224 255";
 const pearl = () => ball("#ffffff", "#9cc8ff", "#1d4fa8");
@@ -20,12 +20,12 @@ const count: Scene = (c, f, t) => {
     }
     const [x, y] = iso(0.5, i + 0.5, 5 - i); put(c, glow(ICE), x, y - u * 0.62, u * (0.8 + lit * 0.7), 0.35 + lit * 0.6); label(c, "৫৪৩২১"[i], x, y - u * 0.6, u * (0.62 + lit * 0.16), "#fff");
   }
-  for (let i = 0; i < 3; i++) { const [x, y] = P(-1.3 + i * 0.3, -0.5 + 0.22 * i + 0.04 * Math.sin(t + i)); put(c, pearl(), x, y, s * (0.075 + i * 0.012), 0.85); }
+  if (!f.slim) for (let i = 0; i < 3; i++) { const [x, y] = P(-1.3 + i * 0.3, -0.5 + 0.22 * i + 0.04 * Math.sin(t + i)); put(c, pearl(), x, y, s * (0.075 + i * 0.012), 0.85); }
 };
 
 /** ছয় সমান ভাগের পিৎজা, এক টুকরো আলাদা হচ্ছে */
 const pie: Scene = (c, f, t) => {
-  gridBack(c, f); const { X, Y, s } = spot(f), cx = X - s * 0.22, R = s * 0.8, out = 0.13 + 0.09 * (0.5 - 0.5 * Math.cos(t * 0.9));
+  gridBack(c, f); const { X, Y, s } = spot(snug(f, 0.95, 0.1)), cx = X - s * 0.22, R = s * 0.8, out = 0.13 + 0.09 * (0.5 - 0.5 * Math.cos(t * 0.9));
   put(c, glow(SKY), cx, Y, s * 1.7, 0.5); c.fillStyle = "rgb(3 14 52 / .32)"; c.beginPath(); c.ellipse(cx, Y + s * 0.09, R * 1.03, R * 1.01, 0, 0, TAU); c.fill();
   dot(c, cx, Y, R * 1.09, "rgb(255 255 255 / .1)"); line(c, "rgb(255 255 255 / .4)", 1.4); ring(c, cx, Y, R * 1.09);
   for (let k = 0; k < 6; k++) {
@@ -37,12 +37,13 @@ const pie: Scene = (c, f, t) => {
     for (let i = 0; i < 7; i++) { const q = a + 0.16 + rnd(i + k * 9, 3.7) * (TAU / 6 - 0.32), r = R * (0.26 + 0.5 * rnd(i + k * 9, 8.3)); if (i < 3) { dot(c, x + Math.cos(q) * r, y + Math.sin(q) * r, s * 0.062, "#3f78d2"); dot(c, x + Math.cos(q) * r - s * 0.01, y + Math.sin(q) * r - s * 0.012, s * 0.048, "#6d9fec"); } else dot(c, x + Math.cos(q) * r, y + Math.sin(q) * r, s * 0.018, "rgb(255 255 255 / .85)"); }
     c.restore(); wedge(R); line(c, "rgb(10 34 105 / .75)", 2.4); c.stroke();
   }
+  if (f.slim) return;
   const x = X + s * 1.2, y = Y + s * 0.24, p = s * 0.3; label(c, "১", x, y - p * 0.62, p, "#fff"); line(c, "#fff", 2.6); c.lineCap = "round"; seg(c, x - p * 0.45, y, x + p * 0.45, y); label(c, "৬", x, y + p * 0.74, p, "#fff");
 };
 
 /** দাঁড়িপাল্লা: একদিকে অজানা x, অন্যদিকে তিনটা বল */
 const balance: Scene = (c, f, t) => {
-  gridBack(c, f); const { X, Y, s, P } = spot(f), q = 0.075 * Math.sin(t * 1.1) * (0.6 + 0.4 * Math.sin(t * 0.37)), L = s * 0.92, py = Y - s * 0.56;
+  gridBack(c, f); const { X, Y, s, P } = spot(snug(f, 0.75)), q = 0.075 * Math.sin(t * 1.1) * (0.6 + 0.4 * Math.sin(t * 0.37)), L = s * 0.92, py = Y - s * 0.56;
   put(c, glow(SKY), X, Y - s * 0.1, s * 1.8, 0.5); c.lineCap = "round"; c.lineJoin = "round";
   c.fillStyle = "rgb(3 14 52 / .3)"; c.beginPath(); c.ellipse(X, Y + s * 0.82, s * 0.62, s * 0.06, 0, 0, TAU); c.fill();
   const g = c.createLinearGradient(X - s * 0.06, 0, X + s * 0.06, 0); g.addColorStop(0, "#5f9bee"); g.addColorStop(0.4, "#fff"); g.addColorStop(1, "#3f78d2");
@@ -60,7 +61,7 @@ const balance: Scene = (c, f, t) => {
 
 /** ছায়া মেপে গাছের উচ্চতা: সূর্য, গাছের মাথা আর ছায়ার শেষ মাথা সবসময় এক রেখায় */
 const triangle: Scene = (c, f, t) => {
-  gridBack(c, f); const { s, P } = spot(f), gy = 0.66, tx = 0.42, H = 1.02, q = 0.62 + 0.13 * Math.sin(t * 0.4), sh = H / Math.tan(q), tip = tx - sh, top = gy - H, sun = P(tx + 0.64 * Math.cos(q), top - 0.64 * Math.sin(q));
+  gridBack(c, f); const { s, P } = spot(snug(f, 0.82, 0.19)), gy = 0.66, tx = 0.42, H = 1.02, q = 0.62 + 0.13 * Math.sin(t * 0.4), sh = H / Math.tan(q), tip = tx - sh, top = gy - H, sun = P(tx + 0.64 * Math.cos(q), top - 0.64 * Math.sin(q));
   put(c, glow("255 240 200"), ...sun, s * 0.62, 0.9); put(c, ball("#fffef6", "#fff0c4", "#ffd886"), ...sun, s * 0.12);
   c.fillStyle = "rgb(3 14 52 / .3)"; c.fillRect(0, P(0, gy)[1], f.w, f.h); line(c, "rgb(255 255 255 / .75)", 2); seg(c, 0, P(0, gy)[1], f.w, P(0, gy)[1]);
   poly(c, [P(tip, gy), P(tx, gy), P(tx, top)]); const g = c.createLinearGradient(...P(tip, 0), ...P(tx, 0)); g.addColorStop(0, "rgb(190 224 255 / .5)"); g.addColorStop(1, "rgb(190 224 255 / .06)"); c.fillStyle = g; c.fill();
@@ -70,13 +71,13 @@ const triangle: Scene = (c, f, t) => {
   for (const [x, y, r] of [[-0.17, 0.56, 0.17], [0.17, 0.56, 0.17], [-0.1, 0.72, 0.18], [0.12, 0.74, 0.17], [0, 0.84, 0.18]]) put(c, ball("#f3f9ff", "#7fb4f7", "#1b4aa6"), ...P(tx + x + 0.008 * Math.sin(t * 1.3 + x * 9), gy - y), s * r);
   line(c, "rgb(255 240 200 / .95)", 2.2); c.setLineDash([7, 6]); c.lineDashOffset = t * -14; seg(c, ...sun, ...P(tip, gy)); c.setLineDash([]);
   const o = P(tip, gy), r = s * 0.34; c.beginPath(); c.moveTo(...o); c.arc(...o, r, -q, 0); c.closePath(); c.fillStyle = "rgb(255 240 200 / .28)"; c.fill(); line(c, "#fff", 1.8); c.beginPath(); c.arc(...o, r, -q, 0); c.stroke(); text(c, "θ", o[0] + r * 1.36 * Math.cos(q / 2), o[1] - r * 1.36 * Math.sin(q / 2), s * 0.17, "#fff", MATH_FONT);
-  const hx = tx + 0.52; line(c, "rgb(255 255 255 / .85)", 1.5); seg(c, ...P(hx, gy - 0.02), ...P(hx, top)); seg(c, ...P(hx - 0.05, top), ...P(hx + 0.05, top)); text(c, "h", ...P(hx + 0.13, gy - H / 2), s * 0.19, "#fff", MATH_FONT); seg(c, ...P(tip, gy + 0.13), ...P(tx, gy + 0.13)); seg(c, ...P(tip, gy + 0.09), ...P(tip, gy + 0.17)); seg(c, ...P(tx, gy + 0.09), ...P(tx, gy + 0.17));
+  const hx = tx + 0.52; line(c, "rgb(255 255 255 / .85)", 1.5); if (!f.slim) { seg(c, ...P(hx, gy - 0.02), ...P(hx, top)); seg(c, ...P(hx - 0.05, top), ...P(hx + 0.05, top)); text(c, "h", ...P(hx + 0.13, gy - H / 2), s * 0.19, "#fff", MATH_FONT); } seg(c, ...P(tip, gy + 0.13), ...P(tx, gy + 0.13)); seg(c, ...P(tip, gy + 0.09), ...P(tip, gy + 0.17)); seg(c, ...P(tx, gy + 0.09), ...P(tx, gy + 0.17));
   dot(c, ...o, 5, "#fff");
 };
 
 /** বক্ররেখা, তার স্পর্শক আর নিচের ক্ষেত্রফল */
 const curve: Scene = (c, f, t) => {
-  gridBack(c, f); const { s, P } = spot(f), y = (x: number) => 0.62 - 0.26 * (x + 1.15) ** 2 * 0.86, x0 = 0.05 + 0.62 * Math.sin(t * 0.55), slope = -0.52 * 0.86 * (x0 + 1.15), n = 13, a = -1.15, b = 1.05;
+  gridBack(c, f); const { s, P } = spot(snug(f, 0.77, -0.04)), y = (x: number) => 0.62 - 0.26 * (x + 1.15) ** 2 * 0.86, x0 = 0.05 + 0.62 * Math.sin(t * 0.55), slope = -0.52 * 0.86 * (x0 + 1.15), n = 13, a = -1.15, b = 1.05;
   put(c, glow(SKY), ...P(0.4, 0.1), s * 1.6, 0.5); line(c, "rgb(255 255 255 / .55)", 1.8); c.lineCap = "round"; seg(c, ...P(-1.32, 0.66), ...P(1.4, 0.66)); seg(c, ...P(-1.2, 0.78), ...P(-1.2, -0.86));
   for (let i = 0; i < n; i++) { const w = (b - a) / n, x = a + i * w, h = y(x + w / 2), [px, py] = P(x, h), H = P(0, 0.65)[1] - py, lit = soft(1 - Math.abs(x + w / 2 - x0) * 2.2), g = c.createLinearGradient(0, py, 0, py + H); g.addColorStop(0, `rgb(190 224 255 / ${0.42 + lit * 0.45})`); g.addColorStop(1, "rgb(120 180 255 / .1)"); c.fillStyle = g; c.fillRect(px + 1, py, w * s - 2, H); line(c, "rgb(255 255 255 / .34)", 1); c.strokeRect(px + 1, py, w * s - 2, H); }
   const trace = () => { c.beginPath(); for (let x = -1.15; x <= 1.3; x += 0.05) c.lineTo(...P(x, y(x))); }; trace(); line(c, "rgb(140 196 255 / .3)", 12); c.stroke(); trace(); line(c, "#fff", 3.6); c.stroke();
@@ -105,7 +106,7 @@ const compass: Scene = (c, f, t) => {
 
 /** গ্যালটন বোর্ড: এলোমেলো পড়া বল থেকে ঘণ্টার মতো রেখা */
 const galton: Scene = (c, f, t) => {
-  gridBack(c, f); const { s, P } = spot(f), rows = 8, g = 0.155, top = -0.86, step = 0.105, base = 0.86, B = [1, 8, 28, 56, 70, 56, 28, 8, 1]; put(c, glow(SKY), ...P(0, 0), s * 1.6, 0.5);
+  gridBack(c, f); const { s, P } = spot(snug(f, 0.95)), rows = 8, g = 0.155, top = -0.86, step = 0.105, base = 0.86, B = [1, 8, 28, 56, 70, 56, 28, 8, 1]; put(c, glow(SKY), ...P(0, 0), s * 1.6, 0.5);
   for (let r = 0; r < rows; r++) for (let k = 0; k <= r; k++) { const p = P((k - r / 2) * g, top + r * step); dot(c, ...p, s * 0.02, "rgb(255 255 255 / .85)"); }
   const H = (v: number) => (v / 70) * 0.62;
   B.forEach((v, i) => { const [x, y] = P((i - 4) * g - g * 0.42, base - H(v)), h = H(v) * s, q = c.createLinearGradient(0, y, 0, y + h); q.addColorStop(0, "#e6f2ff"); q.addColorStop(1, "#3f7fe4"); c.fillStyle = q; c.beginPath(); c.roundRect(x, y, g * 0.84 * s, h, [s * 0.025, s * 0.025, 0, 0]); c.fill(); });
@@ -114,5 +115,5 @@ const galton: Scene = (c, f, t) => {
   for (let i = 0; i < 7; i++) { const life = t * 0.32 + i / 7, id = Math.floor(life) * 7 + i, p = mod(life, 1) * (rows + 3), r = Math.min(rows, Math.floor(p)), u = p - Math.floor(p); let k = 0; for (let j = 0; j < r; j++) if (rnd(id * 13 + j, 5.17) > 0.5) k++; let x = (k - r / 2) * g, y = top - 0.09 + r * step; if (p < rows) { const d = rnd(id * 13 + r, 5.17) > 0.5 ? 1 : -1; x += (d * g * u) / 2; y += step * u * u - 0.05 * Math.sin(u * Math.PI); } else y += ((p - rows) / 3) ** 2 * (base - H(B[k]) - y - 0.04); const a = p > rows + 2.7 ? (rows + 3 - p) / 0.3 : 1; put(c, glow(ICE), ...P(x, y), s * 0.1, 0.7 * a); put(c, pearl(), ...P(x, y), s * 0.042, a); }
 };
 
-export const MATH: Record<string, Scene> = { count, pie, balance, triangle, curve, primes, compass, galton };
+export const MATH = { count, pie, balance, triangle, curve, primes, compass, galton } satisfies Record<string, Scene>;
 

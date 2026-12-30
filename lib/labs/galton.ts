@@ -1,6 +1,6 @@
 import { ball, dot, glow, gridBack, line, put, seg, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, label, mini, SOFT, tall, type Sim } from "./sim";
+import { box, label, mini, SOFT, tall, no, tile, type Sim } from "./sim";
 
 export const ROWS = 10;
 /** k টা ঘর ডানে যাওয়ার সম্ভাবনা: C(n, k) pᵏ (1−p)ⁿ⁻ᵏ */
@@ -35,3 +35,6 @@ export function makeGalton(): Sim<GaltonP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeGalton, (t) => ({ p: 50, want: Math.floor(t / 2) * 25, wipe: Math.floor(t / 30), tell: no }), 1.1, 0.02);

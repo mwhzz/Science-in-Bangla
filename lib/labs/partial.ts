@@ -1,6 +1,6 @@
 import { glow, gridBack, line, poly, put, ring, seg, soft, dot, rnd, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { clamp, label, mini, near, tall, type Sim } from "./sim";
+import { clamp, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Way = "x" | "y" | "top";
 /** pour: কতবার পানি ঢালা হয়েছে */
@@ -114,3 +114,6 @@ function walker(c: C, x: number, y: number, r: number, t: number, on: boolean, f
   c.fillStyle = "#4b7fe0"; c.beginPath(); c.roundRect(x - r * 0.36, y - r * 0.92, r * 0.24, r * 0.42, r * 0.08); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.roundRect(x - r * 0.19, y - r * 0.98, r * 0.38, r * 0.6, r * 0.15); c.fill(); dot(c, x, y - r * 1.18, r * 0.2, "#ffe1c4"); c.fillStyle = "#4b7fe0"; c.beginPath(); c.arc(x, y - r * 1.21, r * 0.215, Math.PI, 0); c.fill();
   if (small) return; const k = 0.5 + 0.5 * Math.sin(t * 4); line(c, `rgb(255 255 255 / ${on ? 0.9 : 0.2 + 0.3 * k})`, 1.8); ring(c, x, y - r * 0.62, r * 1.05);
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<HillP>(makeHill, (t) => ({ step: "x", x: Math.round(0.5 - 3.6 * Math.cos(t * 0.8)), y: -2, pour: 0, set: no }), 1.15, 0.06);

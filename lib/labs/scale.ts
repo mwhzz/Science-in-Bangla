@@ -1,5 +1,5 @@
 import { ball, dot, glow, gridBack, line, poly, put, seg, type C, type Stage } from "../draw";
-import { box, clamp, label, near, tall, type Sim } from "./sim";
+import { box, clamp, label, near, tall, no, tile, type Sim } from "./sim";
 
 /** বাঁয়ে a টা x-বাক্স আর b টা গুটি, ডানে c টা গুটি। x হলো বাক্সের ভেতরের আসল সংখ্যা */
 export type ScaleP = { a: number; b: number; c: number; x: number; take: (left: boolean) => void };
@@ -45,3 +45,6 @@ export function makeScale(): Sim<ScaleP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makeScale, (t) => { const k = Math.min(3, Math.floor(t % 7)), one = t % 7 > 4 && t % 7 < 5; return { a: 1, b: 3 - k, c: 10 - k + (one && k < 3 ? 1 : 0), x: 7, take: no }; }, 1.02, 0.02);

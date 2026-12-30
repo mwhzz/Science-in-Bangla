@@ -1,6 +1,6 @@
 import { dot, glow, gridBack, line, mod, poly, put, ring, seg, TAU, type Stage } from "../draw";
 import { bn } from "../format";
-import { clamp, knob, label, mini, near, tall, type Sim } from "./sim";
+import { clamp, knob, label, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Way = "join" | "split" | "sift";
 export type Shape = "square" | "tri" | "saw";
@@ -74,3 +74,6 @@ export function makeFourier(): Sim<FourierP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<FourierP>(makeFourier, (t) => { const at = 1 + (Math.floor(t / 1.6) % 6); return { step: "join", mix: series("square", at), shape: "square", at, seen: [], run: true, set: no }; }, 1.04, 0);

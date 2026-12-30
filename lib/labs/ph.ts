@@ -1,6 +1,6 @@
 import { ball, dot, glow, hexBack, line, put, ring, rnd, seg, TAU, text, zoom, type C } from "../draw";
 import { bn } from "../format";
-import { box, clamp, near, label, type Sim } from "./sim";
+import { box, clamp, near, label, tile, type Sim } from "./sim";
 
 /** ইচ্ছে করেই এলোমেলো সাজানো, যাতে আগে অনুমান করতে হয় */
 export const THINGS = [
@@ -108,3 +108,6 @@ export function makePh(): Sim<PhP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile(makePh, (t) => { const turn = Math.floor(t / 3), x = THINGS[[3, 2, 5, 0][turn % 4]]; return { v: x.v, art: x.art, turn, tried: [] }; }, 1.3, 0.04);

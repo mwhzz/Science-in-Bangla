@@ -28,3 +28,6 @@ export const Range = (p: { min: string; max: string | number; step?: string; val
 
 const quiet = () => matchMedia("(prefers-reduced-motion: reduce)");
 export const useQuiet = () => useSyncExternalStore((f) => { const m = quiet(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, () => quiet().matches, () => false);
+
+/** ওপর-নিচ করে লেখা ভগ্নাংশ */
+export const Frac = ({ n, d }: { n: number | string; d: number | string }) => <span className="fr"><span>{bn(n)}</span><span className="sr">/</span><span>{bn(d)}</span></span>;

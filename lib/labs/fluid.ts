@@ -1,6 +1,6 @@
 import { arrow, dot, glow, line, poly, put, rnd, seg, starsBack, TAU, type C, type Stage } from "../draw";
 import { bn } from "../format";
-import { box, clamp, knob, label, left, mini, near, tall, type Sim } from "./sim";
+import { box, clamp, knob, label, left, mini, near, tall, no, tile, type Sim } from "./sim";
 
 export type Flow = "deep" | "press" | "pipe";
 /** at: কত মিটার গভীরে, কত নিউটন ঠেলা, বা সরু জায়গার ব্যাস মূলের কত % ; pick: তিন বোতামের কোনটা */
@@ -79,3 +79,6 @@ export function makeFluid(): Sim<FluidP> {
     },
   };
 }
+
+/** ছোট কার্ডের ছবি */
+export const TILE = tile<FluidP>(makeFluid, () => ({ step: "pipe", at: 48, pick: 1, run: true, set: no }), 1.15, 0);
